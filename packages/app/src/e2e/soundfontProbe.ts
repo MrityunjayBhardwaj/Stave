@@ -56,6 +56,25 @@ export interface SoundfontProbe {
   storeRemove(name: string): Promise<void>
 
   /**
+   * #2663 — register `sf_<name>` and offline-render EACH midi note on it on one
+   * engine, returning the raw WAV per note. The pitch maths lives in the spec:
+   * it decodes each WAV and detects the note's fundamental, to prove the font
+   * plays IN TUNE across the keyboard (the real risk in a sample-tuned font is
+   * an octave/semitone error from the playbackRate maths, not a few cents), not
+   * merely that it makes a sound.
+   */
+  renderNotes(
+    sf2Base64: string,
+    name: string,
+    midis: number[],
+  ): Promise<{
+    ok: boolean
+    key?: string
+    renders?: { midi: number; wav: string; played: number }[]
+    error?: string
+  }>
+
+  /**
    * #2661 — boot a FRESH engine and let its `init()` re-register fonts from the
    * store, WITHOUT this probe registering anything itself. Reports whether
    * `sf_<name>` ended up in the live registry (and the picker-visible global),
@@ -136,6 +155,28 @@ export function installSoundfontProbe(): () => void {
           skipped: report.skipped,
           wav: await blobToBase64(report.blob),
         }
+      } catch (e) {
+        return { ok: false, error: String(e) }
+      }
+    },
+
+    async renderNotes(sf2Base64, name, midis) {
+      try {
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        const mod: any = await import('@stave/editor')
+        const engine = new mod.StrudelEngine()
+        await engine.init()
+
+        const bytes = base64ToBytes(sf2Base64)
+        const { key } = await mod.registerUserSoundfontFromBytes(name, bytes)
+
+        const renders: { midi: number; wav: string; played: number }[] = []
+        for (const midi of midis) {
+          // One note, held long enough to have a stable sustain to track.
+          const report = await engine.renderOfflineReport(`note("${midi}").s("${key}")`, 2)
+          renders.push({ midi, wav: await blobToBase64(report.blob), played: report.played })
+        }
+        return { ok: true, key, renders }
       } catch (e) {
         return { ok: false, error: String(e) }
       }
