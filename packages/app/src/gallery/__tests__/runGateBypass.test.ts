@@ -76,6 +76,10 @@ const KNOWN: Record<string, { calls: Record<string, number>; why: string }> = {
     calls: { evaluate: 4, renderOffline: 7, setLoopRange: 4, seekTo: 1, bounce: 3, runtimePlayOrRecord: 1 },
     why: "browser-test probe; installed only in an E2E build, compiled out of a real one",
   },
+  "e2e/soundfontProbe.ts": {
+    calls: { renderOffline: 3 },
+    why: "custom-soundfont (#2659) browser-test probe; installed only under __STAVE_E2E__ and compiled out of a real build. It offline-renders a user .sf2 on an engine of its own to observe routing/pitch — run, renderNotes and bootRegistersFromStore — never a project file",
+  },
   "useVizRefWatcher.ts": {
     calls: { registerViz: 1 },
     why: "re-registers a referenced viz file on edit; skips a gallery file nobody agreed to run",

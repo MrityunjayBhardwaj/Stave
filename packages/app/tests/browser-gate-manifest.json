@@ -7,6 +7,30 @@
     "runs": "gate",
     "why": "collected by the gate \u2014 it runs the whole chromium project"
   },
+  "_2658-soundfont-spike.spec.ts": {
+    "runs": "gate",
+    "why": "collected by the gate \u2014 the custom-soundfont spike runs on the chromium project (uses the vintage-dreams.sf2 fixture)"
+  },
+  "_2659-soundfont-routing.spec.ts": {
+    "runs": "gate",
+    "why": "collected by the gate \u2014 custom-soundfont routing on the chromium project (uses the vintage-dreams.sf2 fixture)"
+  },
+  "_2660-soundfont-store.spec.ts": {
+    "runs": "gate",
+    "why": "collected by the gate \u2014 custom-soundfont IndexedDB store on the chromium project (uses the vintage-dreams.sf2 fixture)"
+  },
+  "_2661-soundfont-reregister.spec.ts": {
+    "runs": "gate",
+    "why": "collected by the gate \u2014 custom-soundfont boot re-register on the chromium project (uses the vintage-dreams.sf2 fixture)"
+  },
+  "_2662-soundfont-upload.spec.ts": {
+    "runs": "gate",
+    "why": "collected by the gate \u2014 custom-soundfont Library upload on the chromium project (uses the vintage-dreams.sf2 fixture)"
+  },
+  "_2663-soundfont-end-to-end.spec.ts": {
+    "runs": "gate",
+    "why": "collected by the gate \u2014 custom-soundfont end-to-end + tuning on the chromium project (uses the vintage-dreams.sf2 fixture)"
+  },
   "asset-doc-reload.spec.ts": {
     "runs": "gate",
     "why": "collected by the gate \u2014 it runs the whole chromium project"
