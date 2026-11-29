@@ -1116,3 +1116,31 @@ export { STRUDEL_DOCS_INDEX } from './monaco/strudelDocs'
 
 // #1800 — which code editor ⌘Z means for the focused panel.
 export { CODE_UNDO_ATTR, codeEditorForFocus, codeUndoForFocus } from './workspace/codeUndo'
+
+// #2659 — register a user-supplied .sf2 as a first-class, routable, recordable
+// `s("sf_<name>")` sound. `registerUserSoundfontFromBytes` is a back-compat alias
+// for the #2658 spike probe/spec.
+export {
+  registerUserSoundfont,
+  registerUserSoundfontFromBytes,
+  sanitizeSoundfontName,
+  DEFAULT_MAX_SF2_BYTES,
+} from './soundfont/registerUserSoundfont'
+export type {
+  RegisterUserSoundfontResult,
+  RegisterUserSoundfontOptions,
+} from './soundfont/registerUserSoundfont'
+
+// #2660 — persist uploaded .sf2 bytes in an IndexedDB blob store, keyed by name.
+// The single source of truth the engine re-registration (#2661) reads on boot.
+export {
+  SOUNDFONT_DB_NAME,
+  putSoundfont,
+  getSoundfont,
+  deleteSoundfont,
+  listSoundfonts,
+} from './soundfont/soundfontStore'
+export type {
+  StoredSoundfont,
+  StoredSoundfontMeta,
+} from './soundfont/soundfontStore'
