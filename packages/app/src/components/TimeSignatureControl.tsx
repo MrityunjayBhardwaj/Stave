@@ -1,7 +1,8 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 
+import { getResolvedTheme, onThemeChange, type ResolvedTheme } from "@stave/editor";
 import { useDisplayMeter, setDisplayMeter } from "../state/displayMeter";
 import { BEAT_UNITS, MAX_BEATS_PER_BAR } from "../lib/meter";
 
@@ -70,20 +71,47 @@ const select: React.CSSProperties = {
 
 const slash: React.CSSProperties = { color: "#6f6fa0", fontSize: 12, fontWeight: 600 };
 
+/**
+ * Light-theme variants (#2668). The control is styled inline, so a CSS
+ * `[data-stave-theme="light"]` override can't reach it (inline wins) — it reads
+ * the resolved theme in JS instead, mirroring the sibling TransportLCD's light
+ * palette so the two read as one cluster in both themes.
+ */
+const wrapLight: React.CSSProperties = {
+  ...wrap,
+  background: "linear-gradient(180deg, #ffffff, #e9ebf3)",
+  border: "1px solid #c4c4d4",
+  boxShadow:
+    "inset 0 1px 0 rgba(255,255,255,0.7), inset 0 0 10px rgba(80,90,200,0.05), 0 0 0 1px rgba(90,90,160,0.08), 0 1px 2px rgba(20,20,40,0.12)",
+};
+const labelLight: React.CSSProperties = { ...label, color: "#55556e" };
+const selectLight: React.CSSProperties = { ...select, color: "#3a3a8c", textShadow: "none" };
+const slashLight: React.CSSProperties = { ...slash, color: "#55556e" };
+
 const BEAT_COUNTS = Array.from({ length: MAX_BEATS_PER_BAR }, (_, i) => i + 1);
+
+/** Tracks the resolved app theme (#2668); re-renders on a dark⇄light flip. */
+function useResolvedTheme(): ResolvedTheme {
+  const [theme, setTheme] = useState<ResolvedTheme>(() =>
+    typeof window === "undefined" ? "dark" : getResolvedTheme(),
+  );
+  useEffect(() => onThemeChange(setTheme), []);
+  return theme;
+}
 
 export function TimeSignatureControl(): React.ReactElement {
   const meter = useDisplayMeter();
+  const light = useResolvedTheme() === "light";
 
   return (
     <div
-      style={wrap}
+      style={light ? wrapLight : wrap}
       data-stave-time-signature
       title="Time signature — how bars and beats are counted and drawn. A bar is always one cycle: this changes the reading, never what is played."
     >
-      <span style={label}>Sig</span>
+      <span style={light ? labelLight : label}>Sig</span>
       <select
-        style={select}
+        style={light ? selectLight : select}
         aria-label="Beats per bar"
         data-stave-sig-beats
         value={meter.beatsPerBar}
@@ -95,9 +123,9 @@ export function TimeSignatureControl(): React.ReactElement {
           </option>
         ))}
       </select>
-      <span style={slash}>/</span>
+      <span style={light ? slashLight : slash}>/</span>
       <select
-        style={select}
+        style={light ? selectLight : select}
         aria-label="Beat unit"
         data-stave-sig-unit
         value={meter.beatUnit}
