@@ -20,7 +20,8 @@
 'use client'
 
 import * as React from 'react'
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { getResolvedTheme, onThemeChange, type ResolvedTheme } from '@stave/editor'
 import type { TimelineScene } from './musicalTimeline/timelineScene'
 import type { LaneLayout } from './musicalTimeline/laneLayout'
 import { drawTimeline, type DrawTheme, type WaveformSource } from './musicalTimeline/drawTimeline'
@@ -72,6 +73,45 @@ export const DEFAULT_THEME: DrawTheme = {
   automationLine: 'rgba(140,200,255,0.75)',
 }
 
+/** Light-theme counterpart of {@link DEFAULT_THEME} (#2668). A canvas can't read
+ *  the `--bg-*`/`--text-*` tokens the DOM chrome themes with, so the light
+ *  palette is spelled out here too: an opaque pale surface, and the translucent
+ *  furniture flipped from white-on-dark to black-on-light so the same overlays
+ *  read as subtle on a light background. The automation stroke is deepened to a
+ *  darker blue so it stays visible over the pale lanes. Kept in step with the
+ *  `[data-stave-theme="light"]` tokens in globals.css by eye. */
+export const LIGHT_THEME: DrawTheme = {
+  background: '#e9e9f0',
+  rowAlt: 'rgba(0,0,0,0.025)',
+  section: 'rgba(0,0,0,0.045)',
+  sectionAlt: 'rgba(0,0,0,0.075)',
+  gridline: 'rgba(0,0,0,0.09)',
+  clipFill: 'rgba(0,0,0,0.05)',
+  clipCaption: 'rgba(0,0,0,0.5)',
+  clipBorder: 'rgba(0,0,0,0.2)',
+  automationLine: 'rgba(40,100,200,0.85)',
+}
+
+/** The timeline palette for a resolved theme (#2668). Both the canvas and the
+ *  DOM overlays that must match it (the caption/automation editor colour, which
+ *  reads `.automationLine`) resolve through this one place, so the two never
+ *  disagree on which theme they are drawing. */
+export function timelineThemeFor(resolved: ResolvedTheme): DrawTheme {
+  return resolved === 'light' ? LIGHT_THEME : DEFAULT_THEME
+}
+
+/** Tracks the resolved app theme and returns the matching timeline palette,
+ *  re-rendering the caller when the theme flips (#2668). Seeds from
+ *  `getResolvedTheme()` and subscribes to `onThemeChange` for the life of the
+ *  component. SSR-safe: defaults to dark where there is no window. */
+export function useResolvedTimelineTheme(): DrawTheme {
+  const [resolved, setResolved] = useState<ResolvedTheme>(() =>
+    typeof window === 'undefined' ? 'dark' : getResolvedTheme(),
+  )
+  useEffect(() => onThemeChange(setResolved), [])
+  return timelineThemeFor(resolved)
+}
+
 /** Cap the backing-store DPR — 2D fills are cheap, but matching the viz
  *  `maxDpr` discipline keeps memory bounded on Retina. */
 const MAX_DPR = 2
@@ -83,6 +123,9 @@ export function SongTimelineCanvas(props: SongTimelineCanvasProps): React.ReactE
   // The beat grid's subdivision (#1568), from the store the ruler above the
   // canvas reads — one meter, or the grid and the ruler draw different bars.
   const meter = useDisplayMeter()
+  // #2668 — the palette tracks the app theme; the effect below lists `theme` in
+  // its deps so a dark⇄light flip repaints the canvas (it can't read CSS vars).
+  const theme = useResolvedTimelineTheme()
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -99,7 +142,7 @@ export function SongTimelineCanvas(props: SongTimelineCanvasProps): React.ReactE
       const ctx = canvas.getContext('2d')
       if (!ctx) return
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0) // draw in CSS px
-      drawTimeline(ctx, scene, { scrollLeft, contentWidth, viewportWidth: cssW, meter }, DEFAULT_THEME, layout, silencedNames, waveforms)
+      drawTimeline(ctx, scene, { scrollLeft, contentWidth, viewportWidth: cssW, meter }, theme, layout, silencedNames, waveforms)
     })
     return () => cancelAnimationFrame(raf)
     // ⚠ `meter` belongs in these deps, not only in the transform: the canvas
@@ -107,7 +150,7 @@ export function SongTimelineCanvas(props: SongTimelineCanvasProps): React.ReactE
     // leaves the beat grid drawn in the old signature until something else
     // happens to move — the exact silent disagreement this setting exists to
     // prevent.
-  }, [scene, scrollLeft, contentWidth, viewportWidth, layout, height, silencedNames, waveforms, waveformsEpoch, meter])
+  }, [scene, scrollLeft, contentWidth, viewportWidth, layout, height, silencedNames, waveforms, waveformsEpoch, meter, theme])
 
   return (
     <canvas

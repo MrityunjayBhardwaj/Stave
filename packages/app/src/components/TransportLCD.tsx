@@ -40,8 +40,10 @@ import { transportReadout } from "./transportReadout";
  * `CYC 042.3 · 0.50 CPS`, BARS shows `BAR 011.3.1 · 120 BPM` — and clicking
  * the screen flips it, keeping the LCD and the timeline ruler in agreement.
  *
- * The screen palette is fixed dark in both themes: a backlit display reads as
- * a screen, not a themed card. The bezel/labels ride the chrome tokens.
+ * The screen palette follows the app theme (#2668): a dark backlit readout in
+ * dark mode, a pale panel with dark text and deepened status hues in light
+ * mode. It is keyed off `data-stave-theme` on the document root, so the CSS
+ * flips with the rest of the chrome and needs no JS subscription of its own.
  */
 
 interface TransportLCDProps {
@@ -133,6 +135,44 @@ function ensureLcdStyles(): void {
     .stave-lcd-lamp.err .stave-lcd-dot { background: #ff8080; box-shadow: 0 0 6px rgba(255,128,128,0.6); }
     .stave-lcd-lamp.err .stave-lcd-state { color: #ff8080; }
     @media (prefers-reduced-motion: reduce) { .stave-lcd.run .stave-lcd-dot, .stave-lcd.load .stave-lcd-dot { animation: none; } }
+
+    /* Light theme (#2668): the readout tracks the app theme instead of staying
+       a fixed dark screen — a pale panel with dark text, the status hues
+       deepened so green/amber/red still read on a light background. Keyed on
+       the root's data-stave-theme, so this flips with no JS. */
+    [data-stave-theme="light"] .stave-lcd,
+    [data-stave-theme="light"] .stave-lcd-lamp {
+      background: linear-gradient(180deg, #ffffff, #e9ebf3);
+      border: 1px solid #c4c4d4;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.7),
+                  inset 0 0 10px rgba(80,90,200,0.05),
+                  0 0 0 1px rgba(90,90,160,0.08), 0 1px 2px rgba(20,20,40,0.12);
+    }
+    [data-stave-theme="light"] .stave-lcd::after {
+      background: repeating-linear-gradient(0deg, transparent 0, transparent 2px, rgba(40,44,90,0.05) 3px);
+      opacity: .6;
+    }
+    [data-stave-theme="light"] .stave-lcd-seg + .stave-lcd-seg { box-shadow: inset 1px 0 0 rgba(40,44,90,0.10); }
+    [data-stave-theme="light"] .stave-lcd-label,
+    [data-stave-theme="light"] .stave-lcd-state,
+    [data-stave-theme="light"] .stave-lcd-audio { color: #55556e; }
+    [data-stave-theme="light"] .stave-lcd-dot { background: #9a9ab4; }
+    [data-stave-theme="light"] .stave-lcd-ghost { color: rgba(40,44,90,0.10); }
+    [data-stave-theme="light"] .stave-lcd-live { color: #3a3a8c; text-shadow: none; }
+    [data-stave-theme="light"] .stave-lcd-tempo { color: #4a4a7a; text-shadow: none; }
+    [data-stave-theme="light"] .stave-lcd-fpsnum { color: #4a4a7a; }
+    [data-stave-theme="light"] .stave-lcd-bars i { background: #9a9ab4; }
+    [data-stave-theme="light"] .stave-lcd.run .stave-lcd-dot { background: #1aa83b; box-shadow: 0 0 5px rgba(26,168,59,0.4); }
+    [data-stave-theme="light"] .stave-lcd.run .stave-lcd-state { color: #178a33; }
+    [data-stave-theme="light"] .stave-lcd.load .stave-lcd-dot { background: #c9871a; box-shadow: 0 0 5px rgba(201,135,26,0.4); }
+    [data-stave-theme="light"] .stave-lcd.load .stave-lcd-state { color: #a8711a; }
+    [data-stave-theme="light"] .stave-lcd-fps.good .stave-lcd-bars i.on { background: #1aa83b; box-shadow: none; }
+    [data-stave-theme="light"] .stave-lcd-fps.warn .stave-lcd-bars i.on { background: #c9871a; box-shadow: none; }
+    [data-stave-theme="light"] .stave-lcd-fps.crit .stave-lcd-bars i.on { background: #c8322b; box-shadow: none; }
+    [data-stave-theme="light"] .stave-lcd-audio[data-stave-audio-health="late"] { color: #a8711a; }
+    [data-stave-theme="light"] .stave-lcd-audio[data-stave-audio-health="glitch"] { color: #c8322b; }
+    [data-stave-theme="light"] .stave-lcd-lamp.err .stave-lcd-dot { background: #c8322b; box-shadow: 0 0 5px rgba(200,50,43,0.5); }
+    [data-stave-theme="light"] .stave-lcd-lamp.err .stave-lcd-state { color: #c8322b; }
   `;
   document.head.appendChild(style);
 }

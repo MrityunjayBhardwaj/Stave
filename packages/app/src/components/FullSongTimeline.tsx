@@ -39,7 +39,7 @@ import {
   type SwapPreview,
 } from './musicalTimeline/automationCaption'
 import { automationColorOnLane, automationCountOnLane } from './musicalTimeline/colors'
-import { DEFAULT_THEME } from './SongTimelineCanvas'
+import { useResolvedTimelineTheme } from './SongTimelineCanvas'
 import type { WaveformSource } from './musicalTimeline/drawTimeline'
 
 /**
@@ -535,6 +535,14 @@ export function FullSongTimeline(props: FullSongTimelineProps): React.ReactEleme
   // #1726 — the rule lives in `songFrame.ts`, shared with the transport
   // display, which needs the same span with the drawer closed.
   const bareSong = useMemo(() => isBareSong(props.ir ?? null, analysis), [props.ir, analysis])
+  // #2668 — the resolved timeline palette, shared with the canvas so the DOM
+  // caption/automation editor draws the SAME automation hue the canvas painted
+  // in the current theme. A ref mirrors it for event handlers (e.g.
+  // `handleGridPointerDown`) that must read the current theme without being
+  // recreated on every dark⇄light flip.
+  const timelineTheme = useResolvedTimelineTheme()
+  const timelineThemeRef = useRef(timelineTheme)
+  timelineThemeRef.current = timelineTheme
   // The user's resized display span for a pure bare loop (#662, option B). A
   // VIEW-ONLY preference — dragging the bare clip's right edge grows/shrinks the
   // bars shown with NO code write-back (the source `s("bd*4")` stays byte-identical;
@@ -2541,7 +2549,7 @@ export function FullSongTimeline(props: FullSongTimelineProps): React.ReactEleme
             minBandH: AUTOMATION_MIN_BAND_H,
           },
           left: e.clientX - (areaRef.current?.getBoundingClientRect().left ?? 0),
-          color: automationColorOnLane(paramKey, automationCountOnLane(step.lane), DEFAULT_THEME.automationLine),
+          color: automationColorOnLane(paramKey, automationCountOnLane(step.lane), timelineThemeRef.current.automationLine),
           value: step.hit.entry.automation.steps[step.hit.index].value,
           dragging: false,
         }
@@ -3904,7 +3912,7 @@ export function FullSongTimeline(props: FullSongTimelineProps): React.ReactEleme
                       automationCountOnLane(
                         sceneRef.current.lanes.find((l) => l.laneKey === editingCaption.row.automation.trackId),
                       ),
-                      DEFAULT_THEME.automationLine,
+                      timelineTheme.automationLine,
                     ),
                   }}
                   onPointerDown={(e) => e.stopPropagation()}

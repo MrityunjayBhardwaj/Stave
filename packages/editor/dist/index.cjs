@@ -42681,8 +42681,10 @@ function PatternTrackChip() {
               fontWeight: 600,
               fontFamily: "inherit",
               color: "var(--foreground, #e6e6ea)",
-              background: "rgba(255,255,255,0.08)",
-              border: "1px solid rgba(255,255,255,0.25)",
+              // #2670 — themed input surface, not a white-alpha wash (invisible on
+              // a light background); both tokens are defined in each theme.
+              background: "var(--bg-input, rgba(255,255,255,0.08))",
+              border: "1px solid var(--border, rgba(255,255,255,0.25))",
               borderRadius: 3,
               padding: "0 3px",
               outline: "none"
@@ -61370,7 +61372,9 @@ function validatePersistedState(input, validFileIds, validAppKeys = NO_APP_KEYS)
     if (!Array.isArray(col)) continue;
     const cleanedCol = [];
     for (const gid of col) {
-      if (typeof gid === "string" && cleanedGroups[gid]) cleanedCol.push(gid);
+      if (typeof gid === "string" && cleanedGroups[gid] && cleanedGroups[gid].tabs.length > 0) {
+        cleanedCol.push(gid);
+      }
     }
     if (cleanedCol.length > 0) cleanedLayout.push(cleanedCol);
   }

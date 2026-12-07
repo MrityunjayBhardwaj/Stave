@@ -51,6 +51,11 @@
   --background: var(--bg-app);
   --surface: var(--bg-panel);
   --surface-elevated: var(--bg-elevated);
+  /* #2670 — the visual-edit panels (piano-roll / step-grid cells, etc.) paint
+     with `var(--background-elevated, #26262c)`. It was never defined, so the
+     dark fallback showed in BOTH themes. Define it: dark keeps the exact
+     fallback (no regression), light gets a pale elevated surface. */
+  --background-elevated: #26262c;
   --foreground: var(--text-primary);
   --foreground-muted: var(--text-secondary);
   --border: var(--border-subtle);
@@ -109,6 +114,8 @@
   --background: var(--bg-app);
   --surface: var(--bg-panel);
   --surface-elevated: var(--bg-elevated);
+  /* #2670 — pale elevated surface so piano-roll / step-grid cells read light. */
+  --background-elevated: #f1f1f7;
   --foreground: var(--text-primary);
   --foreground-muted: var(--text-secondary);
   --border: var(--border-subtle);
