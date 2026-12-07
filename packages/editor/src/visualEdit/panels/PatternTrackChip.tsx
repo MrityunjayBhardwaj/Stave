@@ -181,8 +181,10 @@ export function PatternTrackChip(): React.ReactElement | null {
             fontWeight: 600,
             fontFamily: 'inherit',
             color: 'var(--foreground, #e6e6ea)',
-            background: 'rgba(255,255,255,0.08)',
-            border: '1px solid rgba(255,255,255,0.25)',
+            // #2670 — themed input surface, not a white-alpha wash (invisible on
+            // a light background); both tokens are defined in each theme.
+            background: 'var(--bg-input, rgba(255,255,255,0.08))',
+            border: '1px solid var(--border, rgba(255,255,255,0.25))',
             borderRadius: 3,
             padding: '0 3px',
             outline: 'none',

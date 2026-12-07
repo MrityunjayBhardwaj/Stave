@@ -15422,15 +15422,20 @@ declare function loadShellState(projectId: string, validFileIds: ReadonlySet<str
  *   - A group's `activeTabId` is reassigned to the first remaining tab
  *     (or null) if the persisted active was pruned.
  *   - A group's `backgroundFileId` is dropped if no longer valid.
- *   - Layout cells referencing groups that no longer exist are removed;
- *     columns that become empty are collapsed.
+ *   - Layout cells referencing groups that no longer exist, OR groups
+ *     left with no tabs, are removed; columns that become empty are
+ *     collapsed.
  *   - If `activeGroupId` is not in the cleaned layout, falls back to the
  *     first group in reading order.
  *   - Returns `null` if the cleaned layout has no groups left — the
  *     caller should rebuild the default in that case.
  *
- * Empty groups (group exists, all tabs pruned) are KEPT — the shell
- * treats empty groups as legal and renders a drop-target placeholder.
+ * Empty groups (group exists, all tabs pruned) are DROPPED from the
+ * layout (#2666). An empty pane is an in-session affordance — Split's
+ * "Drop a tab here" placeholder (#2586) — and must NOT survive a reload:
+ * restoring one only ever surprises the user (it reappears with nothing in
+ * it and no way to close it). If every group is empty the cleaned layout
+ * is empty and we return `null`, so the caller rebuilds the default seed.
  */
 declare function validatePersistedState(input: unknown, validFileIds: ReadonlySet<string>, validAppKeys?: ReadonlySet<string>): PersistedShellState | null;
 /**
