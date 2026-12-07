@@ -28,6 +28,8 @@ import {
   type WorkspaceLanguage,
 } from "@stave/editor";
 
+import { placeImport, SHARED_DIR, type Placement } from "./importPlacement";
+import { withoutAutoOpen } from "./quietAdds";
 import { showPrompt } from "./dialogs/host";
 import { addPrivateLink } from "./gallery/localShares";
 import { currentGallerySession } from "./gallery/session";
@@ -306,6 +308,50 @@ export async function applyShareManifest(manifest: ShareManifest): Promise<Proje
   });
 
   return meta;
+}
+
+/**
+ * Apply a decoded share manifest INTO the project that is open (#2671, the
+ * opt-in "Add to this project" path). The share's files go under
+ * `shared/<when it was shared>/`, keeping names, subfolders and order, in one
+ * struct batch (one undo step). Returns where they went and which file to open.
+ *
+ * ⚠ Every file gets a NEW id (`placeImport`): `createWorkspaceFile` overwrites a
+ * file with the same id, and a share of your own project carries your files'
+ * ids — reusing them would silently replace the files it was made from.
+ *
+ * The files do not each open a tab (`withoutAutoOpen`); the caller opens
+ * `placed.open`. Nothing is removed, so unlike the new-project path this leaves
+ * the open project's own files untouched and risks no unsaved loss.
+ */
+export function addShareToOpenProject(manifest: ShareManifest): Placement {
+  const placed = placeImport(
+    {
+      sharedAt: manifest.project.sharedAt,
+      files: manifest.files,
+      fileOrder: manifest.fileOrder,
+      subfolderOrder: manifest.subfolderOrder,
+    },
+    listWorkspaceFiles().map((f) => f.path),
+    getSubfolderOrder(SHARED_DIR),
+    () => crypto.randomUUID(),
+  );
+
+  withoutAutoOpen(() =>
+    withStructBatch(() => {
+      for (const f of placed.files) {
+        createWorkspaceFile(f.id, f.path, f.content, f.language as WorkspaceLanguage);
+      }
+      for (const [folder, ids] of Object.entries(placed.fileOrder)) {
+        setFolderOrder(folder, ids);
+      }
+      for (const [parent, names] of Object.entries(placed.subfolderOrder)) {
+        setSubfolderOrder(parent, names);
+      }
+    }),
+  );
+
+  return placed;
 }
 
 /**

@@ -134,6 +134,7 @@ import {
   revealLineInFile,
 } from "@stave/editor";
 import { reportWriteRefusal } from "../lib/writeRefusal";
+import { addsAreQuiet } from "../quietAdds";
 import { noticeBareExpression, storedTold } from "../lib/bareExpressionNotice";
 import { showConfirm, showToast } from "../dialogs/host";
 import { effectiveLoopRange, subscribeLoopState } from "../state/loopRange";
@@ -2246,6 +2247,9 @@ export default function StrudelEditorClient({
       const handle = shellRef?.current;
       if (!handle) return;
       for (const id of removed) handle.closeTabsForFile(id);
+      // An import adds many files at once and then opens the one it means you to
+      // see (#2671); without this each imported file opens its own tab and buries it.
+      if (addsAreQuiet()) return;
       // An empty folder's hidden placeholder is not something to edit: it
       // opened as an empty, unnamed-looking tab on every New folder (#2089).
       const placeholders = new Set(listWorkspaceFiles().filter((f) => isPlaceholder(f.path)).map((f) => f.id));

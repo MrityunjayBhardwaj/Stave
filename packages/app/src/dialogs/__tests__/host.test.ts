@@ -1,5 +1,13 @@
 import { describe, it, expect, beforeEach } from "vitest";
-import { showToast, getToasts, dismissToast } from "../host";
+import {
+  showToast,
+  getToasts,
+  dismissToast,
+  showConfirmWithToggle,
+  resolveConfirmToggle,
+  getDialog,
+  closeDialog,
+} from "../host";
 
 beforeEach(() => {
   // Module-level state — drain any toasts left by a previous test.
@@ -70,5 +78,38 @@ describe("showToast — onActivate click action (#718)", () => {
     // A re-fired error may carry a fresh source line — the action must
     // point at the newest, not the first.
     expect(visible[0].onActivate).toBe(second);
+  });
+});
+
+describe("showConfirmWithToggle (#2671)", () => {
+  it("resolves with both the button pressed and the toggle's final state", async () => {
+    const p = showConfirmWithToggle({
+      title: "Import shared project?",
+      confirmLabel: "Import",
+      toggleLabel: "Add to this project",
+      toggleInitial: false,
+    });
+    const d = getDialog();
+    expect(d?.kind).toBe("confirmToggle");
+    if (d?.kind === "confirmToggle") expect(d.toggleLabel).toBe("Add to this project");
+    // The host wires the toggle to the user's choice; confirming with it ON.
+    resolveConfirmToggle(true, true);
+    await expect(p).resolves.toEqual({ confirmed: true, toggle: true });
+  });
+
+  it("confirming with the toggle left OFF reports the default path", async () => {
+    const p = showConfirmWithToggle({ title: "t", toggleLabel: "Add to this project" });
+    resolveConfirmToggle(true, false);
+    await expect(p).resolves.toEqual({ confirmed: true, toggle: false });
+  });
+
+  it("cancelling (closeDialog) returns not-confirmed with the toggle's initial value", async () => {
+    const p = showConfirmWithToggle({
+      title: "t",
+      toggleLabel: "Add to this project",
+      toggleInitial: true,
+    });
+    closeDialog();
+    await expect(p).resolves.toEqual({ confirmed: false, toggle: true });
   });
 });
