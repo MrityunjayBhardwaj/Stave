@@ -335,9 +335,11 @@ describe('validatePersistedState', () => {
     expect(validatePersistedState(s, valid)?.activeGroupId).toBe('g1')
   })
 
-  it('keeps empty groups present in the layout', () => {
-    // Empty groups are LEGAL in the shell (it renders a drop-target
-    // placeholder); validation must preserve them.
+  it('drops empty groups from the layout on read (#2666)', () => {
+    // An empty pane is an in-session affordance only (Split's "Drop a tab
+    // here", #2586) and must NOT survive a reload — otherwise an empty pane
+    // saved once reappears on every load with no way to close it. The empty
+    // group is dropped (its column collapses); the group with tabs stays.
     const s: PersistedShellState = {
       ...good(),
       groups: {
@@ -347,8 +349,24 @@ describe('validatePersistedState', () => {
       layout: [['g1'], ['empty']],
     }
     const out = validatePersistedState(s, valid)
-    expect(out?.groups.empty).toEqual({ id: 'empty', tabs: [], activeTabId: null })
-    expect(out?.layout).toEqual([['g1'], ['empty']])
+    expect(out?.layout).toEqual([['g1']])
+    expect(out?.groups.empty).toBeUndefined()
+    expect(Object.keys(out?.groups ?? {})).toEqual(['g1'])
+  })
+
+  it('returns null when every persisted group is empty (#2666)', () => {
+    // All panes empty → nothing worth restoring → null, so the caller
+    // rebuilds the default single-pane seed instead of a blank shell.
+    const s: PersistedShellState = {
+      ...good(),
+      groups: {
+        a: { id: 'a', tabs: [], activeTabId: null },
+        b: { id: 'b', tabs: [], activeTabId: null },
+      },
+      layout: [['a'], ['b']],
+      activeGroupId: 'a',
+    }
+    expect(validatePersistedState(s, valid)).toBeNull()
   })
 })
 
@@ -563,11 +581,14 @@ describe('app tabs (#2471)', () => {
   })
 
   it('drops app tabs when the caller passes no keys (old callers restore none)', () => {
-    saveShellState(PROJECT, snap([group('g1', [galleryTab])], [['g1']], 'g1'))
-    const loaded = loadShellState(PROJECT, new Set())
+    // Keep a plain editor tab so the group survives the empty-pane prune
+    // (#2666) and the dropped-app-tab assertion stays meaningful.
+    const editorTab = { kind: 'editor' as const, id: 't1', fileId: 'f1' }
+    saveShellState(PROJECT, snap([group('g1', [editorTab, galleryTab], 't1')], [['g1']], 'g1'))
+    const loaded = loadShellState(PROJECT, new Set(['f1']))
     expect(loaded).not.toBeNull()
-    expect(loaded!.groups.g1.tabs).toEqual([])
-    expect(loaded!.groups.g1.activeTabId).toBeNull()
+    expect(loaded!.groups.g1.tabs).toEqual([editorTab])
+    expect(loaded!.groups.g1.activeTabId).toBe('t1')
   })
 
   it('keeps one tab per key: a repeated key elsewhere in the layout is dropped', () => {
@@ -582,23 +603,30 @@ describe('app tabs (#2471)', () => {
     }
     const out = validatePersistedState(wire, new Set(), GALLERY)
     expect(out?.groups.g1.tabs).toEqual([galleryTab])
-    expect(out?.groups.g2.tabs).toEqual([])
+    // g2's only tab was the repeated key → dropped → g2 is now empty and
+    // pruned from the layout (#2666), not left behind as an empty pane.
+    expect(out?.groups.g2).toBeUndefined()
+    expect(out?.layout).toEqual([['g1']])
   })
 
   it('drops malformed app tabs (no id / no key)', () => {
+    // A plain editor tab keeps the group non-empty so it survives the
+    // empty-pane prune (#2666); the malformed app tabs are still all dropped.
     const wire = {
       version: SHELL_STATE_VERSION,
       groups: {
         g1: {
           id: 'g1',
-          tabs: [{ kind: 'app', id: 'x' }, { kind: 'app', appKey: 'gallery' }, { kind: 'app', id: 7, appKey: 'gallery' }],
+          tabs: [{ kind: 'editor', id: 't1', fileId: 'f1' }, { kind: 'app', id: 'x' }, { kind: 'app', appKey: 'gallery' }, { kind: 'app', id: 7, appKey: 'gallery' }],
           activeTabId: null,
         },
       },
       layout: [['g1']],
       activeGroupId: 'g1',
     }
-    expect(validatePersistedState(wire, new Set(), GALLERY)?.groups.g1.tabs).toEqual([])
+    expect(validatePersistedState(wire, new Set(['f1']), GALLERY)?.groups.g1.tabs).toEqual([
+      { kind: 'editor', id: 't1', fileId: 'f1' },
+    ])
   })
 
   it('an app tab without state stays without state (no `state: undefined` key)', () => {

@@ -211,15 +211,20 @@ export function loadShellState(
  *   - A group's `activeTabId` is reassigned to the first remaining tab
  *     (or null) if the persisted active was pruned.
  *   - A group's `backgroundFileId` is dropped if no longer valid.
- *   - Layout cells referencing groups that no longer exist are removed;
- *     columns that become empty are collapsed.
+ *   - Layout cells referencing groups that no longer exist, OR groups
+ *     left with no tabs, are removed; columns that become empty are
+ *     collapsed.
  *   - If `activeGroupId` is not in the cleaned layout, falls back to the
  *     first group in reading order.
  *   - Returns `null` if the cleaned layout has no groups left — the
  *     caller should rebuild the default in that case.
  *
- * Empty groups (group exists, all tabs pruned) are KEPT — the shell
- * treats empty groups as legal and renders a drop-target placeholder.
+ * Empty groups (group exists, all tabs pruned) are DROPPED from the
+ * layout (#2666). An empty pane is an in-session affordance — Split's
+ * "Drop a tab here" placeholder (#2586) — and must NOT survive a reload:
+ * restoring one only ever surprises the user (it reappears with nothing in
+ * it and no way to close it). If every group is empty the cleaned layout
+ * is empty and we return `null`, so the caller rebuilds the default seed.
  */
 export function validatePersistedState(
   input: unknown,
@@ -291,13 +296,16 @@ export function validatePersistedState(
     }
   }
 
-  // Clean the layout: drop unknown group ids; collapse empty columns.
+  // Clean the layout: drop unknown group ids AND groups left with no tabs
+  // (#2666 — an empty pane must not survive a reload); collapse empty columns.
   const cleanedLayout: string[][] = []
   for (const col of s.layout) {
     if (!Array.isArray(col)) continue
     const cleanedCol: string[] = []
     for (const gid of col) {
-      if (typeof gid === 'string' && cleanedGroups[gid]) cleanedCol.push(gid)
+      if (typeof gid === 'string' && cleanedGroups[gid] && cleanedGroups[gid].tabs.length > 0) {
+        cleanedCol.push(gid)
+      }
     }
     if (cleanedCol.length > 0) cleanedLayout.push(cleanedCol)
   }
