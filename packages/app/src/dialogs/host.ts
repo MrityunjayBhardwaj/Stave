@@ -30,6 +30,24 @@ export type DialogState =
       cancelLabel?: string;
       danger?: boolean;
       resolve: (value: boolean) => void;
+    }
+  | {
+      /**
+       * A confirm that also offers a single toggle (#2671) — e.g. the share
+       * import's "Add to this project". Resolves with both the button pressed
+       * and the toggle's final state, so one dialog carries a yes/no AND a
+       * which-way choice.
+       */
+      kind: "confirmToggle";
+      id: number;
+      title: string;
+      description?: string;
+      confirmLabel?: string;
+      cancelLabel?: string;
+      toggleLabel: string;
+      toggleDescription?: string;
+      toggleInitial: boolean;
+      resolve: (value: { confirmed: boolean; toggle: boolean }) => void;
     };
 
 export interface ToastState {
@@ -87,6 +105,7 @@ export function closeDialog(): void {
   notify();
   // Resolve any pending promise with a cancel value.
   if (d.kind === "prompt") d.resolve(null);
+  else if (d.kind === "confirmToggle") d.resolve({ confirmed: false, toggle: d.toggleInitial });
   else d.resolve(false);
 }
 
@@ -132,6 +151,41 @@ export function showConfirm(opts: {
     };
     notify();
   });
+}
+
+export function showConfirmWithToggle(opts: {
+  title: string;
+  description?: string;
+  confirmLabel?: string;
+  cancelLabel?: string;
+  toggleLabel: string;
+  toggleDescription?: string;
+  toggleInitial?: boolean;
+}): Promise<{ confirmed: boolean; toggle: boolean }> {
+  return new Promise((resolve) => {
+    dialog = {
+      kind: "confirmToggle",
+      id: ++seq,
+      title: opts.title,
+      description: opts.description,
+      confirmLabel: opts.confirmLabel ?? "OK",
+      cancelLabel: opts.cancelLabel,
+      toggleLabel: opts.toggleLabel,
+      toggleDescription: opts.toggleDescription,
+      toggleInitial: opts.toggleInitial ?? false,
+      resolve,
+    };
+    notify();
+  });
+}
+
+/** Internal — called by the host when the user resolves a confirm-with-toggle. */
+export function resolveConfirmToggle(confirmed: boolean, toggle: boolean): void {
+  if (!dialog || dialog.kind !== "confirmToggle") return;
+  const d = dialog;
+  dialog = null;
+  notify();
+  d.resolve({ confirmed, toggle });
 }
 
 /** Internal — called by the host when the user hits OK on a prompt. */

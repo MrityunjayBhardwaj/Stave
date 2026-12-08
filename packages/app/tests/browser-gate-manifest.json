@@ -1,39 +1,39 @@
 {
   "_1097-bare-track-maps.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "_1161-lane-survives.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "_2658-soundfont-spike.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 the custom-soundfont spike runs on the chromium project (uses the vintage-dreams.sf2 fixture)"
+    "why": "collected by the gate — the custom-soundfont spike runs on the chromium project (uses the vintage-dreams.sf2 fixture)"
   },
   "_2659-soundfont-routing.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 custom-soundfont routing on the chromium project (uses the vintage-dreams.sf2 fixture)"
+    "why": "collected by the gate — custom-soundfont routing on the chromium project (uses the vintage-dreams.sf2 fixture)"
   },
   "_2660-soundfont-store.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 custom-soundfont IndexedDB store on the chromium project (uses the vintage-dreams.sf2 fixture)"
+    "why": "collected by the gate — custom-soundfont IndexedDB store on the chromium project (uses the vintage-dreams.sf2 fixture)"
   },
   "_2661-soundfont-reregister.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 custom-soundfont boot re-register on the chromium project (uses the vintage-dreams.sf2 fixture)"
+    "why": "collected by the gate — custom-soundfont boot re-register on the chromium project (uses the vintage-dreams.sf2 fixture)"
   },
   "_2662-soundfont-upload.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 custom-soundfont Library upload on the chromium project (uses the vintage-dreams.sf2 fixture)"
+    "why": "collected by the gate — custom-soundfont Library upload on the chromium project (uses the vintage-dreams.sf2 fixture)"
   },
   "_2663-soundfont-end-to-end.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 custom-soundfont end-to-end + tuning on the chromium project (uses the vintage-dreams.sf2 fixture)"
+    "why": "collected by the gate — custom-soundfont end-to-end + tuning on the chromium project (uses the vintage-dreams.sf2 fixture)"
   },
   "asset-doc-reload.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "asset-store-roundtrip.spec.ts": {
     "runs": "gate",
@@ -41,7 +41,7 @@
   },
   "background-listens-to-its-owner.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "background-options-per-pattern.spec.ts": {
     "runs": "gate",
@@ -49,79 +49,79 @@
   },
   "background-owns-its-options.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "background-pause-is-its-own.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "bare-expression-notice.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "b-preflight-coep.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "b-preflight-hydra.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "b0-worker-spike.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "b1-coop-popout.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "b3-worker-observe.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "b5-hydra-heavy.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "b5-hydra-worker-observe.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "backdrop-crop.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "backdrop-hover-gated.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "backdrop-per-pane-settings.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "backdrop-split-live.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "backdrop-viz-chrome.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "backdrop-viz-span.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "bg-tab-audio-observe.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "binding-ref-editable-strip.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "binding-ref-knob-writeback.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "blit-spike.spec.ts": {
     "runs": "gate",
@@ -129,51 +129,51 @@
   },
   "boot-fails-loudly-on-stalled-required-import.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "boot-survives-stalled-sample-manifest.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "bottom-drawer.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "bounce-arranged-song.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "bounce-paths.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "bounce-silent-save-anyway.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "bounce-song-length.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "bounce-stems.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "bounce-to-wav.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "chord-chart-grid.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "click-to-source-test.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "code-backdrop-follows-its-file.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "command-palette-resting-mouse.spec.ts": {
     "runs": "gate",
@@ -181,31 +181,31 @@
   },
   "console-badge.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "copy-paste.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "counted-but-empty-views.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "cpu-gpu-observe.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "edit-viz-opens-visual.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "editor-track-colour-bar.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "engine-init-race-playhead.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "eval-error-words.spec.ts": {
     "runs": "gate",
@@ -253,279 +253,279 @@
   },
   "file-history.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "file-tree-badge.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "file-tree-rearrange.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "first-play-warm.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "full-song-analysis-eval.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "full-song-aperiodic-notice.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "full-song-arrange-clips.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "full-song-arrange-delete.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "full-song-arrange-duplicate.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "full-song-arrange-extend.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "full-song-arrange-move.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "full-song-arrange-multitrack.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "full-song-arrange-nested.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "full-song-arrange-split.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "full-song-arrange-trim.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "full-song-assign-part.spec.ts": {
     "runs": "gate",
-    "why": "point a section at a different part (#1560) \u2014 the primitives are unit-covered, but whether a musician can reach them at all is only observable in the running app"
+    "why": "point a section at a different part (#1560) — the primitives are unit-covered, but whether a musician can reach them at all is only observable in the running app"
   },
   "full-song-cycle-limit.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "full-song-note-names.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "full-song-region-trim.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "full-song-automation-lane.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "full-song-stepped-lane.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "full-song-bare-after-prelude.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "full-song-bare-arrange.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "full-song-bare-resize.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "full-song-bare-row.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "full-song-camera-persistence.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "full-song-canvas.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "full-song-clip-chain-then-grid.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "full-song-clip-keys-focus.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "full-song-gesture-commands.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "full-song-clip-ops-e2e.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "full-song-cold-eval.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "full-song-cycle-bare-clip.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "full-song-eval-lanes.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "full-song-eval-on-load.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "full-song-expand-bind.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "full-song-fade-canvas-dim.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "full-song-follow.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "full-song-grid-focus-outline.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "full-song-gutter-collapse.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "full-song-lane-selection.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "full-song-lane-source-order.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "full-song-arranged-span.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "full-song-late-track.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "full-song-live-overlay.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "full-song-muted-lane-identity.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "full-song-pickrestart-clips.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "full-song-pickrestart-edit.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "full-song-pickrestart.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "full-song-proving-run.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate; its one test sits behind an env guard (PROVING_RUN), so it reports as skipped unless that flag is set \u2014 the bounce is 3:28 of REAL-TIME capture"
+    "why": "collected by the gate; its one test sits behind an env guard (PROVING_RUN), so it reports as skipped unless that flag is set — the bounce is 3:28 of REAL-TIME capture"
   },
   "full-song-row-height-setting.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "full-song-section-names.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "full-song-seek-marks.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "full-song-select-jump.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "full-song-silent-clip-outline.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "full-song-sample-file.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "full-song-single-selection.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "full-song-single-voice-expand-scale.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "full-song-solo-mute-fade.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "full-song-stack-whitespace.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "full-song-stopped-edit.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "full-song-timeline.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "full-song-name-collision.spec.ts": {
     "runs": "gate",
-    "why": "a `d2:` label collides with the name the unlabelled track below it would be given (#1667). The row SOURCE de-duplicates by that name, so the collision deletes a lane rather than repeating one \u2014 a missing row is invisible in a unit test of the names, and only the running app shows how many lanes the arrangement actually draws. Same for a `//`-commented copy of a named track above the live one (#1673): the row it kept was the comment's. And for a TRAILING `_` mute marker (#1679): `$_:` twice lost a row, and `drums_:` showed as a playing track. And (#1678) an unnamed track under a commented one read `d1` in the Mixer and `d2` on the timeline."
+    "why": "a `d2:` label collides with the name the unlabelled track below it would be given (#1667). The row SOURCE de-duplicates by that name, so the collision deletes a lane rather than repeating one — a missing row is invisible in a unit test of the names, and only the running app shows how many lanes the arrangement actually draws. Same for a `//`-commented copy of a named track above the live one (#1673): the row it kept was the comment's. And for a TRAILING `_` mute marker (#1679): `$_:` twice lost a row, and `drums_:` showed as a playing track. And (#1678) an unnamed track under a commented one read `d1` in the Mixer and `d2` on the timeline."
   },
   "full-song-track-labels.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "full-song-vertical-scroll.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "full-song-voice-order-stable.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "full-song-voice-subrows.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "full-song-window-paging.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "full-song-zoom-ruler.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "gallery-account.spec.ts": {
     "runs": "gate",
@@ -545,7 +545,7 @@
   },
   "gallery-profiles.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "gallery-publish-inline-viz.spec.ts": {
     "runs": "gate",
@@ -561,11 +561,11 @@
   },
   "gallery-publish.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "gallery-sandbox.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project; there only its trust-step and embed tests run \u2014 the preview tests skip themselves, saying why, because the gate's server is next dev, which can't host the sandboxed frame. CI runs the whole file against the production build (ci.yml, #2343)"
+    "why": "collected by the gate — it runs the whole chromium project; there only its trust-step and embed tests run — the preview tests skip themselves, saying why, because the gate's server is next dev, which can't host the sandboxed frame. CI runs the whole file against the production build (ci.yml, #2343)"
   },
   "gallery-reserved-names.spec.ts": {
     "runs": "gate",
@@ -573,31 +573,31 @@
   },
   "gallery-sign-in.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project; it skips itself there, saying why, because the gate's server has no STAVE_AUTH_TEST_LOGIN"
+    "why": "collected by the gate — it runs the whole chromium project; it skips itself there, saying why, because the gate's server has no STAVE_AUTH_TEST_LOGIN"
   },
   "gallery-session-lifetime.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project; it skips itself there, saying why, because the gate's server has no STAVE_AUTH_TEST_LOGIN"
+    "why": "collected by the gate — it runs the whole chromium project; it skips itself there, saying why, because the gate's server has no STAVE_AUTH_TEST_LOGIN"
   },
   "getting-started-walkthrough.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "glsl-creation-4up.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "glsl-path-coverage.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "glsl-per-track.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "glsl-seeded-viz.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "grid-cursor-keys.spec.ts": {
     "runs": "gate",
@@ -621,11 +621,11 @@
   },
   "grid-visual-identity.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "high-n-headroom.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "highlight-wrong-line.spec.ts": {
     "runs": "gate",
@@ -633,47 +633,47 @@
   },
   "history-checkout.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "history-commit-store.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "history-diff.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "history-main-tab.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "history-panel.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "history-uncommitted.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "hydra-path-coverage.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "hydra-stave-bag.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "hydra-viz-options.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "inline-viz-fallback-wrapper.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "inline-viz-res-observe.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "inline-viz-recrop.spec.ts": {
     "runs": "gate",
@@ -681,35 +681,35 @@
   },
   "inline-viz-resize-press.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "inline-viz-resize-persists.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "inline-viz-switch-height.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "inline-viz-resize-flush.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "ir-inspector-debugger.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "ir-inspector-mode-toggle.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "ir-inspector-tier4.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "ir-inspector-timeline.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "ir339-inspector-crash.spec.ts": {
     "runs": "gate",
@@ -717,7 +717,7 @@
   },
   "keybindings-editor.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "keyboard-undo-by-focus.spec.ts": {
     "runs": "gate",
@@ -725,7 +725,7 @@
   },
   "left-panel-width.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "library-cache-offline.spec.ts": {
     "runs": "gate",
@@ -737,27 +737,27 @@
   },
   "library-remove-sound.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "library-audio-in.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "live-banks.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "live-instruments.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "loading-hang-repro.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "look-only-view.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "loop-locators.spec.ts": {
     "runs": "gate",
@@ -765,147 +765,147 @@
   },
   "menubar-restructure.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "menubar-transport-lcd.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "storage-full.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "stop-restarts-from-zero.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "storage-full-firefox.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project (launches Firefox itself; skips when Firefox is not installed)"
+    "why": "collected by the gate — it runs the whole chromium project (launches Firefox itself; skips when Firefox is not installed)"
   },
   "transport-follows-song-position.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "transport-wraps-drawer-closed.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "mixer-dial-range.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "mixer-guardrails.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "mixer-solo-writes-mutes.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "mixer-strip-select.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "mixer-menu-scroll.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "mixer-strips.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "mixer-zoom.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "mixer.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "monaco-selfhost.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "monaco-warm.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "notation-spelling.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "pattern-grid-coverage.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "pattern-horizontal-strip.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "perf-matrix.spec.ts": {
     "runs": "measurement",
-    "why": "measures real-time rendering \u2014 serialised alone on the GPU (MEASUREMENT_SPECS in playwright.config.ts)"
+    "why": "measures real-time rendering — serialised alone on the GPU (MEASUREMENT_SPECS in playwright.config.ts)"
   },
   "perf-profiler.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "phase-b-verify.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "phase-c-pause-observe.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "phase3-cinema.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "phone-audio-setting.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "pattern-pick-choice.spec.ts": {
     "runs": "gate",
-    "why": "a line chosen by pick (#2118) \u2014 the cursor lookup is unit-covered; that a click into the line opens it and a cell click writes only that line is only observable in the running app"
+    "why": "a line chosen by pick (#2118) — the cursor lookup is unit-covered; that a click into the line opens it and a cell click writes only that line is only observable in the running app"
   },
   "pattern-struct-rhythm.spec.ts": {
     "runs": "gate",
-    "why": "a .struct rhythm line (#2120) \u2014 the lookup and the chart against Strudel are unit-covered; that a click into the line draws its chords on it, and a step click writes only that line, is only observable in the running app"
+    "why": "a .struct rhythm line (#2120) — the lookup and the chart against Strudel are unit-covered; that a click into the line draws its chords on it, and a step click writes only that line, is only observable in the running app"
   },
   "inline-slider.spec.ts": {
     "runs": "gate",
-    "why": "Strudel's slider(\u2026) in the code (#345) \u2014 the vendored half and the number write are unit-covered; that the slider sits on its number as the text moves, that a drag is heard before release, and that the drag is one undo step, is only observable in the running editor"
+    "why": "Strudel's slider(…) in the code (#345) — the vendored half and the number write are unit-covered; that the slider sits on its number as the text moves, that a drag is heard before release, and that the drag is one undo step, is only observable in the running editor"
   },
   "piano-roll-column-cover.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "piano-roll-decorations.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "piano-roll-fractional-width.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "piano-roll-note-length.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "piano-roll-selection-ring.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "piano-roll.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "pick-section-names.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "song-extent-picked-spelling.spec.ts": {
     "runs": "gate",
@@ -913,35 +913,35 @@
   },
   "playback-that-ends.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "pre-gesture-transport.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "preset-clobber-regression.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "project-delete.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "project-file.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "resolution.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "record-take.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "resolver-opens-a-grid.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "roll-refined-delete.spec.ts": {
     "runs": "gate",
@@ -949,11 +949,11 @@
   },
   "roll-delete-readback.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "roll-move-readback.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "roll-opens-on-notes.spec.ts": {
     "runs": "gate",
@@ -965,7 +965,7 @@
   },
   "pattern-exact-grid.spec.ts": {
     "runs": "gate",
-    "why": "Exact grid mode (#1855), the default: each part of a comma pattern is drawn at its own steps (`~ sd ~ sd, hh*8` shows the snare as 4 boxes, each over two hat cells) and a click fills one whole own step, so the cells LCM locks on a coarser part (#1853) write the part's own spelling. Pins box count and alignment, the whole-step write in one bar only, keys stepping over a box, the Settings \u203a Grid switch redrawing an open grid both ways, and LCM unchanged as the control."
+    "why": "Exact grid mode (#1855), the default: each part of a comma pattern is drawn at its own steps (`~ sd ~ sd, hh*8` shows the snare as 4 boxes, each over two hat cells) and a click fills one whole own step, so the cells LCM locks on a coarser part (#1853) write the part's own spelling. Pins box count and alignment, the whole-step write in one bar only, keys stepping over a box, the Settings › Grid switch redrawing an open grid both ways, and LCM unchanged as the control."
   },
   "pattern-nested-steps.spec.ts": {
     "runs": "gate",
@@ -973,7 +973,7 @@
   },
   "pattern-side-toggle.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "pattern-step-lines.spec.ts": {
     "runs": "gate",
@@ -993,103 +993,103 @@
   },
   "roll-paste-refusal.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "roll-place-readback.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "roll-resize-affordance.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "roll-resize-readback.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "roll-writer-declines.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "screenshot-p5-backdrop.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "selection-backdrop.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "sequencer-note-length-edit.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "sequencer-note-length.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "sequencer-projection.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "sequencer.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "set-bg-on-pattern-bar.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "set-bg-viz-file-outline.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "settings-shell.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "share-link-check.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "share-short-link.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "sketch-warmup.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "snap-division.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "sound-assignment.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "sound-collector.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "sound-pattern-picker.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "sound-pattern-views.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "stave.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "start-screen-intro.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "strudel-highlighting.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "master-viz-backdrop.spec.ts": {
     "runs": "gate",
@@ -1097,31 +1097,31 @@
   },
   "strudel-lint.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "strudel-viz-methods.spec.ts": {
     "runs": "measurement",
-    "why": "measures real-time rendering \u2014 serialised alone on the GPU (MEASUREMENT_SPECS in playwright.config.ts)"
+    "why": "measures real-time rendering — serialised alone on the GPU (MEASUREMENT_SPECS in playwright.config.ts)"
   },
   "surgery-preserves-spelling.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "synthwave-inline4-ab.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "tab-bar-overflow.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "tab-persistence.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "take-appears-when-recorded.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "take-pitch-and-time.spec.ts": {
     "runs": "gate",
@@ -1129,55 +1129,55 @@
   },
   "synth-lane-envelope.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "offline-render-memory.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "pane-closes-when-emptied.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "waveform-render-rate.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "timeline-row-edge-resize.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "take-waveform.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "three-libraries.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project (its describes also set browserName to firefox and webkit)"
+    "why": "collected by the gate — it runs the whole chromium project (its describes also set browserName to firefox and webkit)"
   },
   "three-library-catalogue.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project (its first describes also set browserName to firefox and webkit)"
+    "why": "collected by the gate — it runs the whole chromium project (its first describes also set browserName to firefox and webkit)"
   },
   "three-sketch-teardown.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "three-viz.spec.ts": {
     "runs": "measurement",
-    "why": "measures real-time rendering \u2014 serialised alone on the GPU (MEASUREMENT_SPECS in playwright.config.ts)"
+    "why": "measures real-time rendering — serialised alone on the GPU (MEASUREMENT_SPECS in playwright.config.ts)"
   },
   "time-signature.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "timeline-caret-lane-select.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "timeline-refusal-reported.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "touch-gallery.spec.ts": {
     "runs": "touch",
@@ -1225,143 +1225,143 @@
   },
   "track-custom-color.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "track-identity-pattern.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "track-rename.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "track-viz-backdrop-options.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "velocity.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "visual-edit-tabs.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "viz-chain.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "viz-chrome-button-order.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "viz-density-lod.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "viz-hot-reload.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "viz-hover-preview.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "viz-inputs-live-values.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "viz-library.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "viz-popout.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "viz-scroll-jank-governor.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "viz-scroll-jank.spec.ts": {
     "runs": "measurement",
-    "why": "measures real-time rendering \u2014 serialised alone on the GPU (MEASUREMENT_SPECS in playwright.config.ts)"
+    "why": "measures real-time rendering — serialised alone on the GPU (MEASUREMENT_SPECS in playwright.config.ts)"
   },
   "viz-shared-pump-observe.spec.ts": {
     "runs": "measurement",
-    "why": "measures real-time rendering \u2014 serialised alone on the GPU (MEASUREMENT_SPECS in playwright.config.ts)"
+    "why": "measures real-time rendering — serialised alone on the GPU (MEASUREMENT_SPECS in playwright.config.ts)"
   },
   "viz-single-source.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "viz-source-edges.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "viz-stave-inputs.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "viz-syntax-errors.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "viz-thumbnails.bake.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "viz-worker-creategraphics.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "viz-worker-draw-section.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "viz-worker-font.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "viz-worker-p5-direct.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "viz-worker-pixels.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "viz-worker-readback.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "viz-worker-save.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "viz-worker-storage.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "viz-worker-webgl.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "w1-quick-bugs.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "wave-delta-gate.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "worker-draw-error.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "worker-reactivity-gate.spec.ts": {
     "runs": "gate",
-    "why": "collected by the gate \u2014 it runs the whole chromium project"
+    "why": "collected by the gate — it runs the whole chromium project"
   },
   "privacy-page.spec.ts": {
     "runs": "gate",
@@ -1382,5 +1382,9 @@
   "extension-settings.spec.ts": {
     "runs": "gate",
     "why": "collected by the gate — it runs the whole chromium project"
+  },
+  "share-import-toggle.spec.ts": {
+    "runs": "gate",
+    "why": "collected by the gate — exercises the share-import 'Add to this project' toggle (#2671): the ON path writes into the open project under shared/<when>/ and the OFF path makes a new project"
   }
 }

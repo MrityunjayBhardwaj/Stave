@@ -7,6 +7,7 @@ import {
   getDialog,
   getToasts,
   resolveConfirm,
+  resolveConfirmToggle,
   resolvePrompt,
   subscribeToDialog,
   type DialogState,
@@ -32,6 +33,7 @@ export function DialogHost() {
 
 function DialogBody({ dialog }: { dialog: DialogState }) {
   const [value, setValue] = useState(dialog.kind === "prompt" ? dialog.initialValue : "");
+  const [toggleOn, setToggleOn] = useState(dialog.kind === "confirmToggle" ? dialog.toggleInitial : false);
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -50,6 +52,8 @@ function DialogBody({ dialog }: { dialog: DialogState }) {
     if (dialog.kind === "prompt") {
       if (!value.trim()) { closeDialog(); return; }
       resolvePrompt(value);
+    } else if (dialog.kind === "confirmToggle") {
+      resolveConfirmToggle(true, toggleOn);
     } else {
       resolveConfirm(true);
     }
@@ -76,9 +80,26 @@ function DialogBody({ dialog }: { dialog: DialogState }) {
             autoComplete="off"
           />
         )}
+        {dialog.kind === "confirmToggle" && (
+          <label style={styles.toggleRow} data-testid="dialog-toggle">
+            <input
+              type="checkbox"
+              checked={toggleOn}
+              onChange={(e) => setToggleOn(e.target.checked)}
+              style={styles.toggleCheckbox}
+              data-testid="dialog-toggle-input"
+            />
+            <span style={styles.toggleText}>
+              <span style={styles.toggleLabel}>{dialog.toggleLabel}</span>
+              {dialog.toggleDescription && (
+                <span style={styles.toggleDesc}>{dialog.toggleDescription}</span>
+              )}
+            </span>
+          </label>
+        )}
         <div style={styles.actions}>
           <button style={styles.cancel} onClick={cancel}>
-            {(dialog.kind === "confirm" && dialog.cancelLabel) || "Cancel"}
+            {((dialog.kind === "confirm" || dialog.kind === "confirmToggle") && dialog.cancelLabel) || "Cancel"}
           </button>
           <button
             style={
@@ -87,7 +108,7 @@ function DialogBody({ dialog }: { dialog: DialogState }) {
                 : styles.confirm
             }
             onClick={submit}
-            autoFocus={dialog.kind === "confirm"}
+            autoFocus={dialog.kind === "confirm" || dialog.kind === "confirmToggle"}
           >
             {dialog.confirmLabel ?? "OK"}
           </button>
@@ -276,6 +297,38 @@ const styles: Record<string, React.CSSProperties> = {
     fontFamily: "inherit",
     outline: "none",
     marginTop: 6,
+  },
+  toggleRow: {
+    display: "flex",
+    alignItems: "flex-start",
+    gap: 8,
+    marginTop: 4,
+    padding: "8px 10px",
+    background: "var(--bg-input)",
+    border: "1px solid var(--border-subtle)",
+    borderRadius: 4,
+    cursor: "pointer",
+  },
+  toggleCheckbox: {
+    marginTop: 1,
+    accentColor: "var(--accent)",
+    cursor: "pointer",
+    flex: "none",
+  },
+  toggleText: {
+    display: "flex",
+    flexDirection: "column",
+    gap: 2,
+  },
+  toggleLabel: {
+    fontSize: 12,
+    fontWeight: 600,
+    color: "var(--text-primary)",
+  },
+  toggleDesc: {
+    fontSize: 11,
+    color: "var(--text-secondary)",
+    lineHeight: 1.4,
   },
   actions: {
     display: "flex",

@@ -46,6 +46,7 @@ import {
   copyLink,
   loadIncomingShare,
   applyShareManifest,
+  addShareToOpenProject,
   readIncomingShare,
   clearShareFragment,
   SHARE_CHECK_CANCELLED,
@@ -89,7 +90,7 @@ import {
   withBackdropCrop,
 } from "./backdropCropStore";
 import { DialogHost } from "./DialogHost";
-import { showPrompt, showToast, showConfirm } from "../dialogs/host";
+import { showPrompt, showToast, showConfirm, showConfirmWithToggle } from "../dialogs/host";
 import { CommandPalette, type PaletteRow } from "./CommandPalette";
 import { WorkspaceSearchView, type WorkspaceSearchViewHandle } from "./WorkspaceSearchView";
 import { ActivityBar } from "./ActivityBar";
@@ -624,19 +625,31 @@ export function StaveApp({ initialProject }: StaveAppProps) {
     void (async () => {
       try {
         const manifest = await loadIncomingShare(incoming);
-        const ok = await showConfirm({
+        const { confirmed, toggle: addToThisProject } = await showConfirmWithToggle({
           title: "Import shared project?",
-          description: `Import "${manifest.project.name}" as a new project? It contains ${manifest.files.length} file(s).`,
+          description: `"${manifest.project.name}" contains ${manifest.files.length} file(s).`,
           confirmLabel: "Import",
+          toggleLabel: "Add to this project",
+          toggleDescription:
+            "Off: imported as a new project. On: the files land in the project you have open, under shared/.",
+          toggleInitial: false,
         });
         clearShareFragment();
-        if (!ok) return;
-        if (unsavedBlocksLeaving()) return;
-        const meta = await applyShareManifest(manifest);
-        const list = await listProjects();
-        setProjects(list);
-        setActiveProject(meta);
-        showToast(`Imported ${meta.name}`, "info");
+        if (!confirmed) return;
+        if (addToThisProject) {
+          // #2671 — into the open project, under shared/<when>/. Nothing is
+          // removed, so no unsaved work can be lost (unlike the new-project path).
+          const placed = addShareToOpenProject(manifest);
+          if (placed.open) shellRef.current?.openOrFocusFile(placed.open);
+          showToast(`Imported ${manifest.project.name} into ${placed.folder}`, "info");
+        } else {
+          if (unsavedBlocksLeaving()) return;
+          const meta = await applyShareManifest(manifest);
+          const list = await listProjects();
+          setProjects(list);
+          setActiveProject(meta);
+          showToast(`Imported ${meta.name}`, "info");
+        }
       } catch (err) {
         console.error("[stave] share import failed:", err);
         showToast(
