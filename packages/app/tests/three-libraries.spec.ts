@@ -214,15 +214,17 @@ for (const browserName of ['chromium', 'firefox', 'webkit'] as const) {
       expect(dark.splats[0].red).toBe(0)
     }))
 
-    test('wrong hash: refused, and the message names the library', () => onEngine(async (page, context) => {
+    test('changed URL: refused, says the bytes changed, offers to re-pin, names the library (#2653)', () => onEngine(async (page, context) => {
       await serveLibraries(context)
+      // The route serves Spark; the project pins a hash that no longer matches it — the same
+      // shape as a CDN that starts serving different bytes to this requester.
       const wrong = 'A'.repeat(64)
       const r = await playShared(page, 'worker', sparkSketch(3000), libs({ '@sparkjsdev/spark': { url: LIB_URL, sha384: wrong } }))
-      console.log(`[#2639] ${browserName} wrong-hash rows=${JSON.stringify(r.rows)}`)
+      console.log(`[#2653] ${browserName} changed-url rows=${JSON.stringify(r.rows)}`)
       expect(r.splats).toEqual([])
       const row = r.rows.find((x) => x.level === 'error')!
       expect(row.message).toBe(
-        `'@sparkjsdev/spark' (declared in stave.libs.json) was refused: what ${LIB_URL} serves doesn't match the "sha384" in stave.libs.json (expected "${wrong}", got "${SPARK_SHA}"). Nothing from it was run. If the library changed on purpose, put the new value in stave.libs.json.`,
+        `'@sparkjsdev/spark' (declared in stave.libs.json) was refused: ${LIB_URL} now serves different code than when it was pinned, so it doesn't match the "sha384" in stave.libs.json (expected "${wrong}", got "${SPARK_SHA}"). Nothing from it was run. This can happen when the library changed, or when a CDN serves a different build to different requesters. To use what it serves now, re-pin it: set "sha384" to "${SPARK_SHA}" in stave.libs.json (or add it again with Add Library…).`,
       )
       expect(row.line, 'on the import line').toBe(2)
     }))
