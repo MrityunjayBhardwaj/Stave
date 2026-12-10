@@ -2030,6 +2030,18 @@ export default function StrudelEditorClient({
       const file = getFile(tab.fileId);
       if (!file) return;
 
+      // #2655 — saving stave.libs.json does NOT remake a sketch that is already playing
+      // (making it live needs a larger change, deferred). If a sketch is on screen, say so,
+      // so a changed hash or a new library isn't silently ignored until the next Stop/Play.
+      if (file.path === LIBS_FILE) {
+        const playing = [...runtimeStatesRef.current.values()].some((st) => st.isPlaying);
+        const hasSketch = listWorkspaceFiles().some((f) => f.path.toLowerCase().endsWith(".three") || f.language === "three");
+        if (playing && hasSketch) {
+          showToast(`Saved ${LIBS_FILE}. Press Stop and Play to use the new libraries.`, "info", 6000);
+        }
+        return;
+      }
+
       // Only viz files (.p5 / .hydra / .glsl) get flushed to a preset.
       if (!isVizLanguage(file.language)) return;
 
@@ -2068,6 +2080,14 @@ export default function StrudelEditorClient({
       handleSaveFile({ kind: "editor", fileId } as WorkspaceTab & {
         kind: "editor";
       });
+      return true;
+    };
+    // #2655 — any file id, so the library-travel spec can fire the real save path for
+    // stave.libs.json (JSON, not a viz file) without typing into Monaco and pressing Cmd+S.
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    (window as any).__staveSaveFileById = (fileId: string): boolean => {
+      if (!getFile(fileId)) return false;
+      handleSaveFile({ kind: "editor", fileId } as WorkspaceTab & { kind: "editor" });
       return true;
     };
   }, [handleSaveFile]);

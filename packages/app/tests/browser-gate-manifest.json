@@ -1390,5 +1390,9 @@
   "three-sketch-globals-bench.spec.ts": {
     "runs": "gate",
     "why": "collected by the gate — it launches chromium, firefox and webkit itself and times the Math.sin loop with/without the globals binding (#2651)"
+  },
+  "library-travel.spec.ts": {
+    "runs": "gate",
+    "why": "collected by the gate — saving stave.libs.json while a sketch plays shows the Stop/Play hint (#2655 part 1)"
   }
 }
