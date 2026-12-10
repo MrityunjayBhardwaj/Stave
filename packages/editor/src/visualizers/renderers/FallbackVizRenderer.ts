@@ -110,9 +110,16 @@ export class FallbackVizRenderer implements VizRenderer {
       // here to `ready`, probe the thread's liveness: a merely slow sketch keeps
       // answering pings, a blocked one doesn't → fall back to the main thread.
       if (!this.ready && !this.fellBack) {
-        this.worker.whenBlocked(() =>
-          this.fallback(new Error('worker viz stopped answering before its first frame (thread blocked)')),
-        )
+        this.worker.whenBlocked(() => {
+          // Re-check at FIRE time: `ready` may have flipped true since this was
+          // armed (the probe is stopped on `ready`, but don't rely on that timing
+          // alone). A block signal after a healthy first frame must not downgrade.
+          if (!this.ready && !this.fellBack) {
+            this.fallback(
+              new Error('worker viz stopped answering before its first frame (thread blocked)'),
+            )
+          }
+        })
         this.worker.startLivenessProbe()
       }
     })

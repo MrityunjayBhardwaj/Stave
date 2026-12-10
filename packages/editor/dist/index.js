@@ -23080,9 +23080,13 @@ var _FallbackVizRenderer = class _FallbackVizRenderer {
       this.alive = true;
       this.clearProbation();
       if (!this.ready && !this.fellBack) {
-        this.worker.whenBlocked(
-          () => this.fallback(new Error("worker viz stopped answering before its first frame (thread blocked)"))
-        );
+        this.worker.whenBlocked(() => {
+          if (!this.ready && !this.fellBack) {
+            this.fallback(
+              new Error("worker viz stopped answering before its first frame (thread blocked)")
+            );
+          }
+        });
         this.worker.startLivenessProbe();
       }
     });
