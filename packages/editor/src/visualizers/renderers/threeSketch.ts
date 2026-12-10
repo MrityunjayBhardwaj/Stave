@@ -82,6 +82,63 @@ function isIdent(s: string): boolean {
 }
 
 /**
+ * Pure computational globals bound as locals at the top of the sketch body (#2651).
+ *
+ * The body runs inside `with (__env)`, so every free identifier is resolved by first
+ * asking __env (a plain object) whether it has that name. For a builtin __env never
+ * provides (`Math`, `Float32Array`, …) that check is pure overhead on every access, and
+ * in a hot loop it dominates: a splat sampler that built ~86,000 splats was still running
+ * after 30 s, and 2.1 s once the sketch bound these itself (measured 2026-11-23, #2651).
+ *
+ * Every name here must be (1) a real global in Chromium, Firefox and WebKit, and (2) NOT
+ * a key __env maps onto the viz — otherwise binding it from `globalThis` would snapshot
+ * the global and break the live mapping. __env maps only window/document/timing/teardown
+ * names (see runThreeSketch), none of which are below; a test guards that they stay
+ * disjoint. Names the sketch itself declares or imports are skipped, so a sketch that
+ * already binds some (an earlier piece does) is not a redeclaration.
+ */
+export const BOUND_SKETCH_GLOBALS: readonly string[] = [
+  'Math', 'Number', 'Array', 'Object', 'String', 'Boolean', 'Symbol', 'JSON', 'Date', 'RegExp',
+  'Float32Array', 'Float64Array', 'Int8Array', 'Uint8Array', 'Uint8ClampedArray',
+  'Int16Array', 'Uint16Array', 'Int32Array', 'Uint32Array', 'ArrayBuffer', 'DataView',
+  'Map', 'Set', 'WeakMap', 'WeakSet', 'Promise',
+  'performance', 'parseInt', 'parseFloat', 'isNaN', 'isFinite',
+]
+
+/** Names bound by a binding target (an identifier, or an array/object destructuring pattern). */
+function patternNames(node: any, out: Set<string>): void {
+  if (!node || typeof node.type !== 'string') return
+  switch (node.type) {
+    case 'Identifier':
+      out.add(node.name)
+      break
+    case 'ObjectPattern':
+      for (const p of node.properties) patternNames(p.type === 'RestElement' ? p.argument : p.value, out)
+      break
+    case 'ArrayPattern':
+      for (const el of node.elements) patternNames(el, out)
+      break
+    case 'AssignmentPattern':
+      patternNames(node.left, out)
+      break
+    case 'RestElement':
+      patternNames(node.argument, out)
+      break
+  }
+}
+
+/** Every name the module declares at its top level (var/let/const, function, class). These
+ *  must not be bound by {@link BOUND_SKETCH_GLOBALS}, or the binding would redeclare them. */
+function topLevelDeclaredNames(body: readonly any[]): Set<string> {
+  const names = new Set<string>()
+  for (const node of body) {
+    if (node.type === 'VariableDeclaration') for (const d of node.declarations) patternNames(d.id, names)
+    else if ((node.type === 'FunctionDeclaration' || node.type === 'ClassDeclaration') && node.id) names.add(node.id.name)
+  }
+  return names
+}
+
+/**
  * Parse a sketch as an ES module and turn it into a function body. Static
  * imports are blanked in place (newlines kept, so line numbers don't move) and
  * their bindings declared up front on the wrapper's one line, which also keeps
@@ -151,7 +208,16 @@ export function compileThreeSketch(code: string): CompiledThreeSketch {
     const key = isIdent(b.imported) ? `.${b.imported}` : `[${JSON.stringify(b.imported)}]`
     return `const ${b.local} = ${from}${key};`
   })
-  const head = `with (__env) { return (async () => { 'use strict'; ${decls.join(' ')}`
+
+  // Bind the hot builtins as locals so the `with (__env)` block doesn't resolve them
+  // through __env on every access (#2651). Skip any the sketch declares or imports itself,
+  // so this never redeclares a binding the sketch already makes.
+  const taken = topLevelDeclaredNames(ast.body)
+  for (const b of bindings) taken.add(b.local)
+  const bound = BOUND_SKETCH_GLOBALS.filter((n) => !taken.has(n))
+  const globalsDecl = bound.length ? `const { ${bound.join(', ')} } = globalThis;` : ''
+
+  const head = `with (__env) { return (async () => { 'use strict'; ${globalsDecl}${decls.join(' ')}`
   const source = `${head}\n${chars.join('')}\n})() }`
   return { imports, source, syntaxError: null }
 }
