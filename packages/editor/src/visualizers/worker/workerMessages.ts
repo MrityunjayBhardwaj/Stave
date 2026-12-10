@@ -103,6 +103,16 @@ export interface ConfigMessage {
   patch: Partial<WorkerVizConfig>
 }
 
+/** MAIN → WORKER (#2646): a liveness probe. The host answers it with `pong` from its
+ *  message handler, so a `pong` back means the worker thread's event loop is turning. A
+ *  thread blocked synchronously (e.g. a nested worker waiting on `Atomics.wait`, which
+ *  Firefox allows a cross-origin-isolated page) never runs the handler, so no `pong`
+ *  comes — which is how `FallbackVizRenderer` tells a blocked thread from a merely slow
+ *  one before the first frame. */
+export interface PingMessage {
+  type: 'ping'
+}
+
 export type WorkerControlMessage =
   | MountMessage
   | ResizeMessage
@@ -111,6 +121,7 @@ export type WorkerControlMessage =
   | DestroyMessage
   | ConfigMessage
   | OptionsMessage
+  | PingMessage
 
 /** WORKER → MAIN: diagnostics (sketch compile/runtime error, first-frame ready).
  *  B-3 forwards worker errors to the main console; richer engineLog bridging is
@@ -177,6 +188,12 @@ export interface WorkerFrameAckMessage {
    *  `undefined` until the first draw completes. Main records it as the section
    *  `viz.worker.draw` (aggregated across instances, like `p5.bus`/`hydra.draw`). */
   drawMs?: number
+}
+
+/** WORKER → MAIN (#2646): the reply to a `ping`. Its arrival is the only payload that
+ *  matters — it proves the worker's event loop ran. */
+export interface WorkerPongMessage {
+  type: 'pong'
 }
 
 /** WORKER → MAIN: the `stave.scheduler` shim got a frame saying "the notes are

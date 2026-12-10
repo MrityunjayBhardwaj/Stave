@@ -1394,5 +1394,9 @@
   "library-travel.spec.ts": {
     "runs": "gate",
     "why": "collected by the gate — saving stave.libs.json while a sketch plays shows the Stop/Play hint (#2655 part 1)"
+  },
+  "viz-worker-stall-fallback.spec.ts": {
+    "runs": "gate",
+    "why": "collected by the gate — a worker viz whose thread blocks before its first frame is detected and falls back to the main thread; a healthy worker sketch is not moved (#2646)"
   }
 }

@@ -8961,6 +8961,13 @@ function hostVizWorker(scope) {
     );
   });
   async function handleControl(msg) {
+    if (msg.type === "ping") {
+      try {
+        scope.postMessage({ type: "pong" });
+      } catch {
+      }
+      return;
+    }
     if (mounting && msg.type !== "mount" && msg.type !== "config") {
       if (msg.type === "pause") pending.paused = true;
       else if (msg.type === "resume") pending.paused = false;
