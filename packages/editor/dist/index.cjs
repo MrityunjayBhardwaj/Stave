@@ -56418,6 +56418,69 @@ function isIdent(s) {
   return /^[A-Za-z_$][\w$]*$/.test(s);
 }
 __name(isIdent, "isIdent");
+var BOUND_SKETCH_GLOBALS = [
+  "Math",
+  "Number",
+  "Array",
+  "Object",
+  "String",
+  "Boolean",
+  "Symbol",
+  "JSON",
+  "Date",
+  "RegExp",
+  "Float32Array",
+  "Float64Array",
+  "Int8Array",
+  "Uint8Array",
+  "Uint8ClampedArray",
+  "Int16Array",
+  "Uint16Array",
+  "Int32Array",
+  "Uint32Array",
+  "ArrayBuffer",
+  "DataView",
+  "Map",
+  "Set",
+  "WeakMap",
+  "WeakSet",
+  "Promise",
+  "performance",
+  "parseInt",
+  "parseFloat",
+  "isNaN",
+  "isFinite"
+];
+function patternNames(node, out) {
+  if (!node || typeof node.type !== "string") return;
+  switch (node.type) {
+    case "Identifier":
+      out.add(node.name);
+      break;
+    case "ObjectPattern":
+      for (const p of node.properties) patternNames(p.type === "RestElement" ? p.argument : p.value, out);
+      break;
+    case "ArrayPattern":
+      for (const el of node.elements) patternNames(el, out);
+      break;
+    case "AssignmentPattern":
+      patternNames(node.left, out);
+      break;
+    case "RestElement":
+      patternNames(node.argument, out);
+      break;
+  }
+}
+__name(patternNames, "patternNames");
+function topLevelDeclaredNames(body) {
+  const names = /* @__PURE__ */ new Set();
+  for (const node of body) {
+    if (node.type === "VariableDeclaration") for (const d of node.declarations) patternNames(d.id, names);
+    else if ((node.type === "FunctionDeclaration" || node.type === "ClassDeclaration") && node.id) names.add(node.id.name);
+  }
+  return names;
+}
+__name(topLevelDeclaredNames, "topLevelDeclaredNames");
 function compileThreeSketch(code) {
   const parsed = parseModule(code);
   if (!parsed.ok) {
@@ -56475,7 +56538,11 @@ function compileThreeSketch(code) {
     const key3 = isIdent(b.imported) ? `.${b.imported}` : `[${JSON.stringify(b.imported)}]`;
     return `const ${b.local} = ${from}${key3};`;
   });
-  const head = `with (__env) { return (async () => { 'use strict'; ${decls.join(" ")}`;
+  const taken = topLevelDeclaredNames(ast.body);
+  for (const b of bindings) taken.add(b.local);
+  const bound = BOUND_SKETCH_GLOBALS.filter((n) => !taken.has(n));
+  const globalsDecl = bound.length ? `const { ${bound.join(", ")} } = globalThis;` : "";
+  const head = `with (__env) { return (async () => { 'use strict'; ${globalsDecl}${decls.join(" ")}`;
   const source2 = `${head}
 ${chars.join("")}
 })() }`;

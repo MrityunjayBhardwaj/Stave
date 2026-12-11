@@ -12,6 +12,7 @@ import {
   runThreeSketch,
   ThreeImportError,
   THREE_LINE_OFFSET,
+  BOUND_SKETCH_GLOBALS,
   type ThreeModules,
   type ThreeSketchHost,
 } from '../threeSketch'
@@ -115,6 +116,54 @@ describe('compileThreeSketch', () => {
     const c = compileThreeSketch("import * as THREE from 'three'\n\nconst a = (\n")
     expect(c.syntaxError).not.toBeNull()
     expect(c.syntaxError!.line).toBe(4)
+  })
+
+  describe('binding hot globals (#2651)', () => {
+    it('binds the hot builtins from globalThis, all on the head line (no line moved)', () => {
+      const c = compileThreeSketch("const n = Math.sin(1)\n")
+      expect(c.source).toContain(`const { ${BOUND_SKETCH_GLOBALS.join(', ')} } = globalThis;`)
+      // The binding sits on the single head line; the user's line 1 is still body line 1.
+      const bodyLines = c.source.split('\n')
+      expect(bodyLines[1 + THREE_LINE_OFFSET - 3]).toBe('const n = Math.sin(1)')
+    })
+
+    // The names in the compiler's injected `const { … } = globalThis;` on the head line.
+    const boundNames = (code: string): string[] => {
+      const head = compileThreeSketch(code).source.split('\n')[0]
+      const m = /const \{ ([^}]*) \} = globalThis;/.exec(head)
+      return m ? m[1].split(',').map((s) => s.trim()) : []
+    }
+
+    it('skips a builtin the sketch declares itself, so it never redeclares (an earlier piece does this)', () => {
+      // Tesseract's first line, verbatim.
+      const code = 'const { Math, performance, Float32Array, Array, Number } = globalThis\nconst x = Math.PI\n'
+      const c = compileThreeSketch(code)
+      expect(c.syntaxError).toBeNull()
+      // The compiler injects its binding on the head line; the sketch's own line stays in the
+      // body. The injected list must drop the five names the sketch took, and keep the rest.
+      const names = boundNames(code)
+      for (const n of ['Math', 'performance', 'Float32Array', 'Array', 'Number']) expect(names).not.toContain(n)
+      expect(names).toContain('Int32Array') // a builtin the sketch didn't take is still bound
+      // The whole thing is valid: no `const Math` twice in the arrow's scope.
+      expect(() => new Function('__env', '__mod', '__import', c.source)).not.toThrow()
+    })
+
+    it('skips a builtin shadowed by an import binding (no redeclaration)', () => {
+      const c = compileThreeSketch("import { Map } from 'three'\nconst m = new Map()\n")
+      expect(c.syntaxError).toBeNull()
+      expect(() => new Function('__env', '__mod', '__import', c.source)).not.toThrow()
+    })
+
+    it('binds none of the names __env maps onto the viz, so those stay live', () => {
+      // The keys runThreeSketch puts on __env (window/document/timing/teardown). Binding any
+      // of these from globalThis would snapshot the global and break the live mapping.
+      const ENV_MAPPED = [
+        'innerWidth', 'innerHeight', 'devicePixelRatio', 'sig', 'stave', 'window', 'self',
+        'document', 'requestAnimationFrame', 'cancelAnimationFrame', 'addEventListener',
+        'removeEventListener', 'Worker', 'URL', 'setTimeout', 'setInterval', 'clearInterval',
+      ]
+      for (const name of ENV_MAPPED) expect(BOUND_SKETCH_GLOBALS, `${name} must stay mapped by __env`).not.toContain(name)
+    })
   })
 })
 
