@@ -61,6 +61,11 @@ interface ImportBinding {
 export interface CompiledThreeSketch {
   /** Each module specifier the sketch imports, in order, with its line. */
   readonly imports: readonly { spec: string; line: number }[]
+  /** The literal specifiers of the sketch's dynamic `import("…")` calls, in order
+   *  (an `import(expr)` with a non-literal argument contributes nothing). Together with
+   *  {@link imports} this is every library name a sketch names — what publishing checks
+   *  to decide whether `stave.libs.json` must travel with it (#2655). */
+  readonly dynamicImports: readonly string[]
   /** The sketch body handed to `new Function`. */
   readonly source: string
   /** Set when the code doesn't parse; nothing runs. */
@@ -150,6 +155,7 @@ export function compileThreeSketch(code: string): CompiledThreeSketch {
   if (!parsed.ok) {
     return {
       imports: [],
+      dynamicImports: [],
       source: '',
       syntaxError: new VizSyntaxError(parsed.message, parsed.line, parsed.column !== undefined ? parsed.column + 1 : undefined),
     }
@@ -187,9 +193,14 @@ export function compileThreeSketch(code: string): CompiledThreeSketch {
   // Dynamic `import(x)` → `__import(x)`. Walk the tree; the keyword is the first
   // six characters of the node. Replacing them in place keeps every line.
   const dynamic: number[] = []
+  const dynamicImports: string[] = []
   const walk = (n: any): void => {
     if (!n || typeof n.type !== 'string') return
-    if (n.type === 'ImportExpression') dynamic.push(n.start)
+    if (n.type === 'ImportExpression') {
+      dynamic.push(n.start)
+      // A literal specifier is a library name publishing must see (#2655); import(expr) isn't one.
+      if (n.source && n.source.type === 'Literal' && typeof n.source.value === 'string') dynamicImports.push(n.source.value)
+    }
     for (const key of Object.keys(n)) {
       const v = n[key]
       if (Array.isArray(v)) v.forEach(walk)
@@ -219,7 +230,7 @@ export function compileThreeSketch(code: string): CompiledThreeSketch {
 
   const head = `with (__env) { return (async () => { 'use strict'; ${globalsDecl}${decls.join(' ')}`
   const source = `${head}\n${chars.join('')}\n})() }`
-  return { imports, source, syntaxError: null }
+  return { imports, dynamicImports, source, syntaxError: null }
 }
 
 // ── load the modules a sketch names ───────────────────────────────────────────

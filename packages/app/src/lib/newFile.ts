@@ -1,4 +1,4 @@
-import { createWorkspaceFile, listWorkspaceFiles, type WorkspaceFile } from "@stave/editor";
+import { createWorkspaceFile, listWorkspaceFiles, setContent, type WorkspaceFile } from "@stave/editor";
 import { showPrompt, showToast } from "../dialogs/host";
 import { nextFreeCopyPath, pathTaken, where } from "./fileTreeOps";
 
@@ -169,4 +169,22 @@ export function createFileWithContent(
   const files = listWorkspaceFiles();
   const free = pathTaken(files, path) ? nextFreeCopyPath(files, path) : path;
   return createWorkspaceFile(newFileId(), free, content, language);
+}
+
+/**
+ * Set `path`'s content when the project already has that exact file, or create it when it
+ * doesn't. Unlike {@link createFileWithContent} this replaces in place rather than making a
+ * copy, for a file whose path is its identity (the project's single `stave.libs.json`, #2655).
+ */
+export function upsertFileByPath(
+  path: string,
+  content: string,
+  language: WorkspaceFile["language"],
+): WorkspaceFile {
+  const existing = listWorkspaceFiles().find((f) => f.path === path);
+  if (existing) {
+    setContent(existing.id, content);
+    return existing;
+  }
+  return createWorkspaceFile(newFileId(), path, content, language);
 }

@@ -118,6 +118,12 @@ describe('compileThreeSketch', () => {
     expect(c.syntaxError!.line).toBe(4)
   })
 
+  it('reports the literal specifiers of dynamic imports, not expression ones (#2655)', () => {
+    const c = compileThreeSketch("const a = await import('@sparkjsdev/spark')\nconst n = 'x'\nconst b = await import(n)\nconst c = await import('./local.js')\n")
+    expect(c.dynamicImports).toEqual(['@sparkjsdev/spark', './local.js'])
+    expect(c.imports).toEqual([]) // none are static
+  })
+
   describe('binding hot globals (#2651)', () => {
     it('binds the hot builtins from globalThis, all on the head line (no line moved)', () => {
       const c = compileThreeSketch("const n = Math.sin(1)\n")

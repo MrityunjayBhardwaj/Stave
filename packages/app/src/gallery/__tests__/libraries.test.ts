@@ -7,7 +7,7 @@
 import { describe, expect, it } from "vitest";
 import { LIBS_FILE } from "@stave/editor";
 
-import { entryLibraries, libraryNamesImported, withLibrariesFile } from "../libraries";
+import { entryLibraries, libraryNamesImported, mergeEntryLibraries, withLibrariesFile } from "../libraries";
 import { buildGalleryManifest } from "../publish";
 import { parseToFrame, previewPlayFor, MAX_PREVIEW_CODE } from "../previewProtocol";
 import { checkPublish } from "../../app/api/gallery/validate";
@@ -50,6 +50,14 @@ describe("which names a sketch imports from a library", () => {
   it("a sketch that doesn't parse imports nothing", () => {
     expect(libraryNamesImported([{ path: "a.three", language: "three", content: "import {" }])).toEqual([]);
   });
+  it("a dynamic import('name') counts, like a static one (#2655)", () => {
+    const code = `import * as THREE from 'three'\nconst spark = await import('@sparkjsdev/spark')\n`;
+    expect(libraryNamesImported([{ path: "a.three", language: "three", content: code }])).toEqual(["@sparkjsdev/spark"]);
+  });
+  it("a dynamic import(expr) with no literal name contributes nothing", () => {
+    const code = `import * as THREE from 'three'\nconst name = 'x'\nawait import(name)\n`;
+    expect(libraryNamesImported([{ path: "a.three", language: "three", content: code }])).toEqual([]);
+  });
 });
 
 describe("publishing carries stave.libs.json with a sketch that needs it", () => {
@@ -79,6 +87,49 @@ describe("publishing carries stave.libs.json with a sketch that needs it", () =>
   });
   it("a music entry stays one file", () => {
     expect(buildGalleryManifest(project(), "music", "song").files.map((f) => f.path)).toEqual(["song.strudel"]);
+  });
+  it("a sketch whose only library use is a dynamic import() still carries the file (#2655)", () => {
+    const p = project();
+    const dyn = `import * as THREE from 'three'\nconst spark = await import('@sparkjsdev/spark')\n`;
+    p.files = p.files.map((f) => (f.id === "splats" ? { ...f, content: dyn } : f));
+    const m = buildGalleryManifest(p, "viz", "splats");
+    expect(m.files.map((f) => f.path)).toEqual(["viz/splats.three", "stave.libs.json"]);
+  });
+});
+
+describe("Add to this project merges the entry's libraries (#2655)", () => {
+  // The added file, as GalleryHost sees it (base name, from fileToAdd).
+  const splats = { path: "splats.three", language: "three", content: SPLATS };
+
+  it("no libraries file in the project yet: creates one with the names the sketch imports", () => {
+    const merge = mergeEntryLibraries(project(), splats, null);
+    expect(merge).not.toBeNull();
+    expect(merge!.added).toEqual(["@sparkjsdev/spark"]);
+    // `unused` isn't imported by the sketch, so it isn't carried.
+    expect(JSON.parse(merge!.text)).toEqual({ "@sparkjsdev/spark": { url: SPARK_URL, sha384: "A".repeat(64) } });
+  });
+
+  it("a project that already has other entries keeps them byte for byte, appends the new one", () => {
+    const existing = `{\n    "my-lib": {\n        "url": "https://cdn.example/m.js",\n        "sha384": "${"B".repeat(64)}"\n    }\n}\n`;
+    const merge = mergeEntryLibraries(project(), splats, existing);
+    expect(merge).not.toBeNull();
+    expect(merge!.text.startsWith(existing.slice(0, existing.indexOf("}")))).toBe(true); // the user's entry, untouched
+    const parsed = JSON.parse(merge!.text);
+    expect(parsed["my-lib"]).toEqual({ url: "https://cdn.example/m.js", sha384: "B".repeat(64) });
+    expect(parsed["@sparkjsdev/spark"]).toEqual({ url: SPARK_URL, sha384: "A".repeat(64) });
+  });
+
+  it("a name the project already declares is kept, not clobbered", () => {
+    const own = JSON.stringify({ "@sparkjsdev/spark": { url: "https://my.cdn/spark.js", sha384: "C".repeat(64) } });
+    expect(mergeEntryLibraries(project(), splats, own)).toBeNull(); // nothing to add; the project's pin stays
+  });
+
+  it("a sketch that imports no library has nothing to merge", () => {
+    expect(mergeEntryLibraries(project(), { path: "plain.three", language: "three", content: PLAIN }, null)).toBeNull();
+  });
+
+  it("a malformed project libraries file is left untouched", () => {
+    expect(mergeEntryLibraries(project(), splats, "{ not json")).toBeNull();
   });
 });
 

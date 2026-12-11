@@ -1119,6 +1119,11 @@ export function StaveApp({ initialProject }: StaveAppProps) {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     (window as any).__staveFileText = (path: string): string | null =>
       listWorkspaceFiles().find((f) => f.path === path)?.content ?? null;
+    // #2655 — a workspace file's id by path (null = no such file), so a spec can fire the
+    // real save path for it (`__staveSaveFileById`).
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    (window as any).__staveFileIdByPath = (path: string): string | null =>
+      listWorkspaceFiles().find((f) => f.path === path)?.id ?? null;
     // #2165 — run a Library sketch on the preview engine and report its error,
     // event count and the sounds it names (library-snippets.spec checks them all).
     // eslint-disable-next-line @typescript-eslint/no-explicit-any

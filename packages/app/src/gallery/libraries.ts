@@ -16,7 +16,7 @@
  *    @sparkjsdev/spark from esm.sh"). A declared name nothing imports isn't
  *    listed: nothing loads it.
  */
-import { compileThreeSketch, LIBS_FILE, parseLibraryDeclarations } from "@stave/editor";
+import { compileThreeSketch, LIBS_FILE, parseLibraryDeclarations, withLibraryDeclaration } from "@stave/editor";
 import type { GalleryManifest } from "./types";
 
 type ManifestFile = GalleryManifest["files"][number];
@@ -37,12 +37,16 @@ function isBareName(spec: string): boolean {
   return !/^[a-z][a-z0-9+.-]*:/i.test(spec);
 }
 
-/** The bare, non-Stave names the sketches among `files` import, in first-seen order. */
+/** The bare, non-Stave names the sketches among `files` import, in first-seen order.
+ *  Both static `import`s and dynamic `import("name")`s count: a sketch that loads a
+ *  declared library with `await import('@sparkjsdev/spark')` needs it carried too (#2655). */
 export function libraryNamesImported(files: ReadonlyArray<Pick<ManifestFile, "path" | "language" | "content">>): string[] {
   const out: string[] = [];
   for (const f of files) {
     if (!isSketch(f)) continue;
-    for (const { spec } of compileThreeSketch(f.content).imports) {
+    const compiled = compileThreeSketch(f.content);
+    const specs = [...compiled.imports.map((i) => i.spec), ...compiled.dynamicImports];
+    for (const spec of specs) {
       if (isHostModule(spec) || !isBareName(spec) || out.includes(spec)) continue;
       out.push(spec);
     }
@@ -65,6 +69,54 @@ export function withLibrariesFile(project: GalleryManifest, keep: readonly Manif
   if (!libsFile || keep.some((f) => f.id === libsFile.id)) return [...keep];
   if (libraryNamesImported(keep).length === 0) return [...keep];
   return [...keep, libsFile];
+}
+
+/** The result of merging an entry's libraries into the open project's `stave.libs.json`. */
+export interface LibraryMerge {
+  /** The new `stave.libs.json` text (create the file if the project had none). */
+  text: string;
+  /** The names added, in order. */
+  added: string[];
+}
+
+/**
+ * #2655 — "Add to this project" for an entry whose sketch imports a library must bring the
+ * library declarations too, or the sketch is refused for an undeclared name in the new
+ * project. Merge into the project's `stave.libs.json` the declarations the added file's
+ * imports need, from the entry's own `stave.libs.json`:
+ *  - only names the added file imports (static or dynamic), and that the entry declares;
+ *  - never a name the project already declares — the project's own entry is kept, byte for
+ *    byte, so a local pin is never clobbered;
+ *  - through `withLibraryDeclaration`, which keeps the user's formatting (#2643).
+ * Returns null when there's nothing to add (not a sketch, no imported libraries, the entry
+ * has no usable `stave.libs.json`, or the project already declares everything). A project
+ * `stave.libs.json` that doesn't parse is left untouched (returns null) rather than risk it.
+ */
+export function mergeEntryLibraries(
+  manifest: GalleryManifest,
+  added: Pick<ManifestFile, "path" | "language" | "content">,
+  projectLibsText: string | null,
+): LibraryMerge | null {
+  const names = libraryNamesImported([added]);
+  if (names.length === 0) return null;
+  const entryLibs = parseLibraryDeclarations(librariesFileOf(manifest.files)?.content ?? null);
+  if (!entryLibs.ok) return null;
+  const project = parseLibraryDeclarations(projectLibsText);
+  if (!project.ok) return null; // malformed project file: don't touch it
+  const already = project.libs;
+  let text: string | null = projectLibsText;
+  const added2: string[] = [];
+  for (const name of names) {
+    const decl = entryLibs.libs[name];
+    if (!decl) continue; // the entry doesn't declare it (a built-in, or a gap the sketch will report)
+    if (Object.prototype.hasOwnProperty.call(already, name)) continue; // keep the project's own
+    const edit = withLibraryDeclaration(text, name, decl);
+    if (!edit.ok) continue; // leave the file as it was rather than risk clobbering
+    text = edit.text;
+    added2.push(name);
+  }
+  if (added2.length === 0 || text === null) return null;
+  return { text, added: added2 };
 }
 
 /** One library an entry loads, as the entry page shows it. */

@@ -226,6 +226,34 @@ test.describe('#2642 publishing a viz entry carries stave.libs.json', () => {
   })
 })
 
+// ─── 1b. Add to this project brings the libraries (#2655) ───────────────────────
+
+test('#2655 Add to this project brings the entry’s stave.libs.json into the open project', async ({ browser }) => {
+  test.setTimeout(120_000)
+  const context = await freshContext(browser)
+  const id = await routeVizEntry(context, 3000)
+  const page = await context.newPage()
+  await page.addInitScript(() => ((window as unknown as { __STAVE_E2E__: boolean }).__STAVE_E2E__ = true))
+  await page.goto(`/#gallery=${id}`, { waitUntil: 'domcontentloaded' })
+  await expect(page.locator(`[data-gallery-detail="${id}"]`)).toBeVisible({ timeout: 60_000 })
+
+  // The open (default) project has no libraries file yet.
+  expect(await page.evaluate(() => (window as unknown as { __staveFileText: (p: string) => string | null }).__staveFileText('stave.libs.json'))).toBeNull()
+
+  await page.getByRole('button', { name: 'Add to this project', exact: true }).first().click()
+  // The toast names the library it brought.
+  await expect(page.locator('[data-testid="toast"]', { hasText: /Added @sparkjsdev\/spark to stave\.libs\.json/ }).last()).toBeVisible({ timeout: 30_000 })
+
+  const libs = await page.evaluate(() => (window as unknown as { __staveFileText: (p: string) => string | null }).__staveFileText('stave.libs.json'))
+  console.log(`[#2655] after add, stave.libs.json=${JSON.stringify(libs)}`)
+  expect(libs, 'the libraries file was created').not.toBeNull()
+  expect(libs).toContain('@sparkjsdev/spark')
+  expect(libs).toContain(LIB_URL)
+  // and the sketch itself came across
+  expect(await page.evaluate(() => (window as unknown as { __staveFileText: (p: string) => string | null }).__staveFileText('probe.three'))).not.toBeNull()
+  await context.close()
+})
+
 // ─── 2. preview in a fresh profile ─────────────────────────────────────────────
 
 /** Serve a viz entry as the publish route stores one: the sketch, then stave.libs.json. */

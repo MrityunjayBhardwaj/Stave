@@ -9759,6 +9759,11 @@ interface CompiledThreeSketch {
         spec: string;
         line: number;
     }[];
+    /** The literal specifiers of the sketch's dynamic `import("…")` calls, in order
+     *  (an `import(expr)` with a non-literal argument contributes nothing). Together with
+     *  {@link imports} this is every library name a sketch names — what publishing checks
+     *  to decide whether `stave.libs.json` must travel with it (#2655). */
+    readonly dynamicImports: readonly string[];
     /** The sketch body handed to `new Function`. */
     readonly source: string;
     /** Set when the code doesn't parse; nothing runs. */

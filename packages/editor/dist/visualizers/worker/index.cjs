@@ -7556,6 +7556,7 @@ function compileThreeSketch(code) {
   if (!parsed.ok) {
     return {
       imports: [],
+      dynamicImports: [],
       source: "",
       syntaxError: new VizSyntaxError(parsed.message, parsed.line, parsed.column !== void 0 ? parsed.column + 1 : void 0)
     };
@@ -7588,9 +7589,13 @@ function compileThreeSketch(code) {
     }
   }
   const dynamic = [];
+  const dynamicImports = [];
   const walk = /* @__PURE__ */ __name((n) => {
     if (!n || typeof n.type !== "string") return;
-    if (n.type === "ImportExpression") dynamic.push(n.start);
+    if (n.type === "ImportExpression") {
+      dynamic.push(n.start);
+      if (n.source && n.source.type === "Literal" && typeof n.source.value === "string") dynamicImports.push(n.source.value);
+    }
     for (const key of Object.keys(n)) {
       const v = n[key];
       if (Array.isArray(v)) v.forEach(walk);
@@ -7616,7 +7621,7 @@ function compileThreeSketch(code) {
   const source = `${head}
 ${chars.join("")}
 })() }`;
-  return { imports, source, syntaxError: null };
+  return { imports, dynamicImports, source, syntaxError: null };
 }
 __name(compileThreeSketch, "compileThreeSketch");
 async function loadThreeModules(compiled, chain = HOST_CHAIN) {

@@ -16,6 +16,8 @@ import React, { useCallback, useEffect, useMemo, useState } from "react";
 import {
   getActiveProjectId,
   isPhone,
+  LIBS_FILE,
+  listWorkspaceFiles,
   type ProjectMeta,
   type WorkspaceFile,
   type WorkspaceShellHandle,
@@ -29,7 +31,8 @@ import { readGalleryLink, fileToAdd, type GalleryLinkTarget } from "./galleryMod
 import { beginGalleryImport, endGalleryImport, holdGalleryFiles, markGalleryFilesUntrusted } from "./safeRun";
 import type { GalleryEntry, GalleryManifest } from "./types";
 import { applyShareManifest, clearShareFragment } from "../shareProject";
-import { createFileWithContent, extensionToLanguage } from "../lib/newFile";
+import { createFileWithContent, extensionToLanguage, upsertFileByPath } from "../lib/newFile";
+import { mergeEntryLibraries } from "./libraries";
 import { registerCommand } from "../commands/registry";
 import { showToast } from "../dialogs/host";
 
@@ -188,6 +191,7 @@ export function useGalleryEntryActions({ unsavedBlocksLeaving, openProject }: Ga
     }
     const language = (extensionToLanguage(f.ext) ?? f.language) as WorkspaceFile["language"];
     let created: WorkspaceFile;
+    let libsAdded: string[] = [];
     beginGalleryImport();
     try {
       created = createFileWithContent(f.path, f.content, language);
@@ -196,11 +200,21 @@ export function useGalleryEntryActions({ unsavedBlocksLeaving, openProject }: Ga
         holdGalleryFiles(projectId, [created.id]);
         markGalleryFilesUntrusted(projectId, [created.id], entry.authorName);
       }
+      // #2655 — a sketch that imports a library needs the library declarations too, or it
+      // is refused in the new project. Merge them from the entry's stave.libs.json, keeping
+      // the project's own entries byte for byte.
+      const libsBefore = listWorkspaceFiles().find((x) => x.path === LIBS_FILE);
+      const merge = mergeEntryLibraries(manifest, { path: created.path, language: f.language, content: f.content }, libsBefore?.content ?? null);
+      if (merge) {
+        upsertFileByPath(LIBS_FILE, merge.text, "json");
+        libsAdded = merge.added;
+      }
     } finally {
       endGalleryImport();
     }
     const what = path === undefined ? `"${entry.title}"` : `${path} from "${entry.title}"`;
-    showToast(`Added ${what} as ${created.path}. ${RUN_HINT}`, "info", 6000);
+    const libsNote = libsAdded.length ? ` Added ${libsAdded.join(", ")} to ${LIBS_FILE}.` : "";
+    showToast(`Added ${what} as ${created.path}.${libsNote} ${RUN_HINT}`, "info", 6000);
     return true;
   }, []);
 
