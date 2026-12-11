@@ -150,14 +150,18 @@ describe('a sketch importing a declared library', () => {
     expect(new (ns.LibMesh as new () => object)()).toBeInstanceOf(m.THREE.Mesh)
   })
 
-  it('wrong hash: refused, names the library, says the hash it got, runs nothing', async () => {
+  it('wrong hash: refused, names the library, says the URL now serves different code, offers to re-pin, runs nothing', async () => {
     const evil = { ...LIB, [`${BASE}mesh.js`]: LIB[`${BASE}mesh.js`].replace("'// lib'", "'// evil'") + 'globalThis.__evilRan = true;\n' }
     const chain = sketchImportChain(libsJson({ sha384: await sha() }), { fetchText: cdn(evil).fetchText, instantiate: instantiateLibraryGraph })
     const e = await loadThreeModules(compileThreeSketch(sketch), chain).catch((x) => x)
+    const evilHash = await libraryGraphHash(await graphOf(evil))
     expect(e).toBeInstanceOf(ThreeImportError)
     expect(e.line).toBe(2)
-    expect(e.message).toMatch(/^'test-lib' \(declared in stave\.libs\.json\) was refused: what https:\/\/libs\.example\/pkg@1\.0\.0\/index\.js serves doesn't match the "sha384"/)
-    expect(e.message).toContain(`got "${await libraryGraphHash(await graphOf(evil))}"`)
+    expect(e.message).toMatch(/^'test-lib' \(declared in stave\.libs\.json\) was refused: https:\/\/libs\.example\/pkg@1\.0\.0\/index\.js now serves different code than when it was pinned, so it doesn't match the "sha384"/)
+    expect(e.message).toContain(`got "${evilHash}"`)
+    // It doesn't read like tampering, and it offers the fix with the value to use.
+    expect(e.message).toContain('or when a CDN serves a different build to different requesters')
+    expect(e.message).toContain(`set "sha384" to "${evilHash}" in stave.libs.json`)
     expect((globalThis as Record<string, unknown>).__evilRan).toBeUndefined()
   })
 

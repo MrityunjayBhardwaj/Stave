@@ -8414,7 +8414,7 @@ async function loadOnce(name, decl, deps) {
   }
   if (actual !== decl.sha384) {
     throw new ThreeImportError(
-      `${from} was refused: what ${decl.url} serves doesn't match the "sha384" in ${LIBS_FILE} (expected "${decl.sha384}", got "${actual}"). Nothing from it was run. If the library changed on purpose, put the new value in ${LIBS_FILE}.`
+      `${from} was refused: ${decl.url} now serves different code than when it was pinned, so it doesn't match the "sha384" in ${LIBS_FILE} (expected "${decl.sha384}", got "${actual}"). Nothing from it was run. This can happen when the library changed, or when a CDN serves a different build to different requesters. To use what it serves now, re-pin it: set "sha384" to "${actual}" in ${LIBS_FILE} (or add it again with Add Library\u2026).`
     );
   }
   if (!fromCache && deps.cache) await deps.cache.putGraph(actual, graph).catch(() => {
