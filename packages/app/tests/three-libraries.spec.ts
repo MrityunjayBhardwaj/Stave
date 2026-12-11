@@ -165,23 +165,27 @@ for (const browserName of ['chromium', 'firefox', 'webkit'] as const) {
     }
 
     for (const mode of ['worker', 'main'] as const) {
+      // #2646 — in Firefox's worker Spark sometimes never gets a frame (about 3 runs in
+      // 10). Stave now detects that stall and falls back to the main thread, so the sketch
+      // still draws — on `main` for the runs that stalled, on `worker` for the rest. The
+      // other engines never stall.
+      const mayFallBack = browserName === 'firefox' && mode === 'worker'
+
       test(`Spark renders splats sharing Stave's three.js (${mode})`, () => onEngine(async (page, context) => {
-        // #2646 — in Firefox's worker, Spark sometimes never gets a frame (about 3 runs
-        // in 10; the main thread and the other engines never stall).
-        test.fixme(browserName === 'firefox' && mode === 'worker', '#2646: Spark sometimes stalls in Firefox\'s sketch worker')
         const asked = await serveLibraries(context)
         const lit = await playShared(page, mode, sparkSketch(3000), libs({ '@sparkjsdev/spark': { url: LIB_URL, sha384: SPARK_SHA } }))
         console.log(`[#2639] ${browserName} ${mode} splats=3000 ${JSON.stringify(lit.splats)} rows=${JSON.stringify(lit.rows)}`)
         expect(lit.rows.filter((r) => r.level === 'error'), 'no error rows').toEqual([])
         expect(lit.splats, 'the sketch reported its pixels').toHaveLength(1)
-        expect(lit.splats[0].realm, `ran on the ${mode} path`).toBe(mode)
+        // Either it ran on the chosen path, or (Firefox worker) it stalled and fell back to main.
+        if (mayFallBack) expect(['worker', 'main']).toContain(lit.splats[0].realm)
+        else expect(lit.splats[0].realm, `ran on the ${mode} path`).toBe(mode)
         expect(lit.splats[0].sameThree, "Spark's objects are the sketch's three.js objects").toBe(true)
         expect(lit.splats[0].red, 'splats drew red pixels').toBeGreaterThan(0)
         expect(asked.filter((u) => u === LIB_URL).length, 'the library was fetched').toBeGreaterThan(0)
       }))
 
       test(`the empty-scene control draws no red (${mode})`, () => onEngine(async (page, context) => {
-        test.fixme(browserName === 'firefox' && mode === 'worker', '#2646: Spark sometimes stalls in Firefox\'s sketch worker')
         await serveLibraries(context)
         const dark = await playShared(page, mode, sparkSketch(0), libs({ '@sparkjsdev/spark': { url: LIB_URL, sha384: SPARK_SHA } }))
         console.log(`[#2639] ${browserName} ${mode} splats=0 ${JSON.stringify(dark.splats)}`)
@@ -193,19 +197,19 @@ for (const browserName of ['chromium', 'firefox', 'webkit'] as const) {
     // #2650 — a backdrop gets resume/resize and its first frames while the worker is
     // still loading the library; frames it never acked stopped main sending more.
     test('a backdrop that imports a library draws in the worker; an empty one draws none', () => onEngine(async (page, context) => {
-      test.fixme(browserName === 'firefox', "#2646: Spark sometimes stalls in Firefox's sketch worker")
       await serveLibraries(context)
       const decl = libs({ '@sparkjsdev/spark': { url: LIB_URL, sha384: SPARK_SHA } })
       const lit = await playShared(page, 'worker', sparkSketch(3000), decl, 60_000, 'backdrop')
       console.log(`[#2650] ${browserName} backdrop worker splats=3000 ${JSON.stringify(lit.splats)} rows=${JSON.stringify(lit.rows)}`)
       expect(lit.rows.filter((r) => r.level === 'error'), 'no error rows').toEqual([])
       expect(lit.splats, 'the backdrop sketch reported its pixels').toHaveLength(1)
-      expect(lit.splats[0].realm).toBe('worker')
+      // #2646 — Firefox's worker may stall and fall back to main; either way it draws.
+      if (browserName === 'firefox') expect(['worker', 'main']).toContain(lit.splats[0].realm)
+      else expect(lit.splats[0].realm).toBe('worker')
       expect(lit.splats[0].red, 'the backdrop drew splats').toBeGreaterThan(0)
     }))
 
     test('the empty backdrop control draws no red (worker)', () => onEngine(async (page, context) => {
-      test.fixme(browserName === 'firefox', "#2646: Spark sometimes stalls in Firefox's sketch worker")
       await serveLibraries(context)
       const decl = libs({ '@sparkjsdev/spark': { url: LIB_URL, sha384: SPARK_SHA } })
       const dark = await playShared(page, 'worker', sparkSketch(0), decl, 60_000, 'backdrop')

@@ -7102,6 +7102,11 @@ declare class WorkerVizRenderer extends VizRendererBase implements PumpDriven {
      *  when the bag actually changed, so a re-publish with identical options costs
      *  nothing. `null` until mount. */
     private lastOptionsKey;
+    private onBlocked;
+    private livenessTimer;
+    /** The last time ANY message came back from the worker (a `pong`, or anything else):
+     *  a blocked thread's event loop never runs, so it sends nothing at all. */
+    private lastHeardAt;
     /** @param kind renderer kind (`'p5'` B-3 / `'hydra'` B-5 / `'glsl'` #281).
      *  @param code raw sketch source. @param name workspace path (error attribution). */
     constructor(kind: 'p5' | 'hydra' | 'glsl' | 'three', code: string, name: string, 
@@ -7117,6 +7122,18 @@ declare class WorkerVizRenderer extends VizRendererBase implements PumpDriven {
     /** #2560 — register a callback fired once when the worker reports it took the
      *  mount (`alive`). Must be set BEFORE `mount`. */
     whenAlive(cb: () => void): void;
+    /** #2646 — register a callback for when the worker thread stops answering between
+     *  `alive` and `ready` (a block, not mere slowness). `FallbackVizRenderer` falls back
+     *  to the main thread. Must be set BEFORE `startLivenessProbe`. */
+    whenBlocked(cb: () => void): void;
+    /** #2646 — begin probing the worker thread's liveness: ping it each interval, and if
+     *  nothing at all comes back for {@link BLOCKED_AFTER_MS}, treat the thread as blocked
+     *  (Spark's nested worker on `Atomics.wait`, say) and fire `whenBlocked`. A merely slow
+     *  sketch keeps answering pings (its event loop turns between awaits), so it is never
+     *  moved. Idempotent; a no-op once there is no worker. */
+    startLivenessProbe(): void;
+    /** #2646 — stop the liveness probe (the worker drew, failed, or is being torn down). */
+    stopLivenessProbe(): void;
     /** #2560 — see `VizRenderer.whenLoaded`. */
     whenLoaded(): Promise<void>;
     /** #2560 — see `VizRenderer.markWarmUp`. Rides on the mount message. */

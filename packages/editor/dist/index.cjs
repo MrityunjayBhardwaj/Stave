@@ -22618,6 +22618,8 @@ function stableKey(options) {
 }
 __name(stableKey, "stableKey");
 var MAX_FRAMES_IN_FLIGHT = 2;
+var LIVENESS_PING_MS = 1e3;
+var BLOCKED_AFTER_MS = 5e3;
 function effectiveDpr() {
   const raw = typeof devicePixelRatio === "number" && devicePixelRatio > 0 ? devicePixelRatio : 1;
   const cap = getVizConfig().maxDpr;
@@ -22708,6 +22710,12 @@ var _WorkerVizRenderer = class _WorkerVizRenderer extends VizRendererBase {
      *  when the bag actually changed, so a re-publish with identical options costs
      *  nothing. `null` until mount. */
     this.lastOptionsKey = null;
+    // #2646 — liveness probe (used only between `alive` and `ready`, by FallbackVizRenderer).
+    this.onBlocked = null;
+    this.livenessTimer = null;
+    /** The last time ANY message came back from the worker (a `pong`, or anything else):
+     *  a blocked thread's event loop never runs, so it sends nothing at all. */
+    this.lastHeardAt = 0;
     this.sampler = new MainSignalSampler(kindReadsRawScheduler(kind));
   }
   /** Register a callback fired once when the worker reports its first successful
@@ -22721,6 +22729,39 @@ var _WorkerVizRenderer = class _WorkerVizRenderer extends VizRendererBase {
    *  mount (`alive`). Must be set BEFORE `mount`. */
   whenAlive(cb) {
     this.onAlive = cb;
+  }
+  /** #2646 — register a callback for when the worker thread stops answering between
+   *  `alive` and `ready` (a block, not mere slowness). `FallbackVizRenderer` falls back
+   *  to the main thread. Must be set BEFORE `startLivenessProbe`. */
+  whenBlocked(cb) {
+    this.onBlocked = cb;
+  }
+  /** #2646 — begin probing the worker thread's liveness: ping it each interval, and if
+   *  nothing at all comes back for {@link BLOCKED_AFTER_MS}, treat the thread as blocked
+   *  (Spark's nested worker on `Atomics.wait`, say) and fire `whenBlocked`. A merely slow
+   *  sketch keeps answering pings (its event loop turns between awaits), so it is never
+   *  moved. Idempotent; a no-op once there is no worker. */
+  startLivenessProbe() {
+    if (this.livenessTimer !== null || !this.worker) return;
+    this.lastHeardAt = Date.now();
+    this.livenessTimer = setInterval(() => {
+      if (Date.now() - this.lastHeardAt > BLOCKED_AFTER_MS) {
+        this.stopLivenessProbe();
+        this.onBlocked?.();
+        return;
+      }
+      try {
+        this.worker?.postMessage({ type: "ping" });
+      } catch {
+      }
+    }, LIVENESS_PING_MS);
+  }
+  /** #2646 — stop the liveness probe (the worker drew, failed, or is being torn down). */
+  stopLivenessProbe() {
+    if (this.livenessTimer !== null) {
+      clearInterval(this.livenessTimer);
+      this.livenessTimer = null;
+    }
   }
   /** #2560 — see `VizRenderer.whenLoaded`. */
   whenLoaded() {
@@ -22765,6 +22806,8 @@ var _WorkerVizRenderer = class _WorkerVizRenderer extends VizRendererBase {
       this.diagHandler = (ev) => {
         const d = ev.data;
         if (!d) return;
+        this.lastHeardAt = Date.now();
+        if (d.type === "pong") return;
         if (d.type === "alive") {
           this.onAlive?.();
           return;
@@ -22900,6 +22943,7 @@ ${d.stack}` : "");
     this.start();
   }
   destroy() {
+    this.stopLivenessProbe();
     this.settleLoaded();
     perf.gauge("viz.worker", -1);
     if (this.glAccounted) {
@@ -23056,10 +23100,21 @@ var _FallbackVizRenderer = class _FallbackVizRenderer {
     this.worker.whenReady(() => {
       this.ready = true;
       this.clearProbation();
+      this.worker.stopLivenessProbe();
     });
     this.worker.whenAlive(() => {
       this.alive = true;
       this.clearProbation();
+      if (!this.ready && !this.fellBack) {
+        this.worker.whenBlocked(() => {
+          if (!this.ready && !this.fellBack) {
+            this.fallback(
+              new Error("worker viz stopped answering before its first frame (thread blocked)")
+            );
+          }
+        });
+        this.worker.startLivenessProbe();
+      }
     });
     this.armProbation();
     void this.worker.whenLoaded().then(() => {
@@ -23098,6 +23153,7 @@ var _FallbackVizRenderer = class _FallbackVizRenderer {
     if (this.fellBack) return;
     this.fellBack = true;
     this.clearProbation();
+    this.worker.stopLivenessProbe();
     console.warn(
       `[viz] worker renderer failed (${reason.message}) \u2014 falling back to the main thread`
     );

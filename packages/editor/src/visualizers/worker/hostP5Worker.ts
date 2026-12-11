@@ -312,6 +312,16 @@ export function hostVizWorker(scope: WorkerScope): void {
   })
 
   async function handleControl(msg: WorkerControlMessage): Promise<void> {
+    // #2646 — a liveness probe is answered at once, whatever else is going on (even
+    // mid-mount). It reaching here at all is the signal: the thread's event loop ran.
+    if (msg.type === 'ping') {
+      try {
+        scope.postMessage({ type: 'pong' })
+      } catch {
+        /* ignore late-teardown failures */
+      }
+      return
+    }
     if (mounting && msg.type !== 'mount' && msg.type !== 'config') {
       // #2650 — mid-mount: keep the latest of each, applied when the mount lands.
       if (msg.type === 'pause') pending.paused = true

@@ -148,7 +148,16 @@ interface ConfigMessage {
     type: 'config';
     patch: Partial<WorkerVizConfig>;
 }
-type WorkerControlMessage = MountMessage | ResizeMessage | PauseMessage | ResumeMessage | DestroyMessage | ConfigMessage | OptionsMessage;
+/** MAIN → WORKER (#2646): a liveness probe. The host answers it with `pong` from its
+ *  message handler, so a `pong` back means the worker thread's event loop is turning. A
+ *  thread blocked synchronously (e.g. a nested worker waiting on `Atomics.wait`, which
+ *  Firefox allows a cross-origin-isolated page) never runs the handler, so no `pong`
+ *  comes — which is how `FallbackVizRenderer` tells a blocked thread from a merely slow
+ *  one before the first frame. */
+interface PingMessage {
+    type: 'ping';
+}
+type WorkerControlMessage = MountMessage | ResizeMessage | PauseMessage | ResumeMessage | DestroyMessage | ConfigMessage | OptionsMessage | PingMessage;
 /** WORKER → MAIN: diagnostics (sketch compile/runtime error, first-frame ready).
  *  B-3 forwards worker errors to the main console; richer engineLog bridging is
  *  Phase B-7 (#230 profiler-in-worker). */

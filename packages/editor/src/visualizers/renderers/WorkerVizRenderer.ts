@@ -60,6 +60,7 @@ import type {
   WorkerFrameAckMessage,
   WorkerVizLogMessage,
   WorkerRawWindowResyncMessage,
+  WorkerPongMessage,
 } from '../worker/workerMessages'
 import { VizRendererBase } from './VizRendererBase'
 
@@ -102,6 +103,13 @@ function stableKey(options: VizOptions): string {
  * sampled frame) while leaving one frame buffered so it never idles waiting.
  */
 const MAX_FRAMES_IN_FLIGHT = 2
+
+/** #2646 — liveness probe cadence, and how long nothing may come back from the worker
+ *  (not even a `pong`) before its thread is judged blocked. 5 s is well past any message
+ *  round-trip and past the bound (2 s) of the heaviest known synchronous setup (#2651), so
+ *  only a thread that has truly stopped turning its event loop trips it. */
+const LIVENESS_PING_MS = 1000
+export const BLOCKED_AFTER_MS = 5000
 
 /** Effective device pixel ratio for worker viz, capped by `vizConfig.maxDpr`
  *  (#261). The worker p5 sketch renders at 1×; capping the presenting canvas to
@@ -200,6 +208,13 @@ export class WorkerVizRenderer extends VizRendererBase implements PumpDriven {
    *  nothing. `null` until mount. */
   private lastOptionsKey: string | null = null
 
+  // #2646 — liveness probe (used only between `alive` and `ready`, by FallbackVizRenderer).
+  private onBlocked: (() => void) | null = null
+  private livenessTimer: ReturnType<typeof setInterval> | null = null
+  /** The last time ANY message came back from the worker (a `pong`, or anything else):
+   *  a blocked thread's event loop never runs, so it sends nothing at all. */
+  private lastHeardAt = 0
+
   /** @param kind renderer kind (`'p5'` B-3 / `'hydra'` B-5 / `'glsl'` #281).
    *  @param code raw sketch source. @param name workspace path (error attribution). */
   constructor(
@@ -225,6 +240,43 @@ export class WorkerVizRenderer extends VizRendererBase implements PumpDriven {
    *  mount (`alive`). Must be set BEFORE `mount`. */
   whenAlive(cb: () => void): void {
     this.onAlive = cb
+  }
+
+  /** #2646 — register a callback for when the worker thread stops answering between
+   *  `alive` and `ready` (a block, not mere slowness). `FallbackVizRenderer` falls back
+   *  to the main thread. Must be set BEFORE `startLivenessProbe`. */
+  whenBlocked(cb: () => void): void {
+    this.onBlocked = cb
+  }
+
+  /** #2646 — begin probing the worker thread's liveness: ping it each interval, and if
+   *  nothing at all comes back for {@link BLOCKED_AFTER_MS}, treat the thread as blocked
+   *  (Spark's nested worker on `Atomics.wait`, say) and fire `whenBlocked`. A merely slow
+   *  sketch keeps answering pings (its event loop turns between awaits), so it is never
+   *  moved. Idempotent; a no-op once there is no worker. */
+  startLivenessProbe(): void {
+    if (this.livenessTimer !== null || !this.worker) return
+    this.lastHeardAt = Date.now()
+    this.livenessTimer = setInterval(() => {
+      if (Date.now() - this.lastHeardAt > BLOCKED_AFTER_MS) {
+        this.stopLivenessProbe()
+        this.onBlocked?.()
+        return
+      }
+      try {
+        this.worker?.postMessage({ type: 'ping' })
+      } catch {
+        /* a terminated worker throws; the next tick's timeout will fire onBlocked */
+      }
+    }, LIVENESS_PING_MS)
+  }
+
+  /** #2646 — stop the liveness probe (the worker drew, failed, or is being torn down). */
+  stopLivenessProbe(): void {
+    if (this.livenessTimer !== null) {
+      clearInterval(this.livenessTimer)
+      this.livenessTimer = null
+    }
   }
 
   /** #2560 — see `VizRenderer.whenLoaded`. */
@@ -297,8 +349,13 @@ export class WorkerVizRenderer extends VizRendererBase implements PumpDriven {
           | WorkerFrameAckMessage
           | WorkerVizLogMessage
           | WorkerRawWindowResyncMessage
+          | WorkerPongMessage
           | undefined
         if (!d) return
+        // #2646 — any message proves the worker's event loop ran; a blocked thread sends
+        // nothing. `pong` is sent for that purpose alone; the rest count just as well.
+        this.lastHeardAt = Date.now()
+        if (d.type === 'pong') return
         if (d.type === 'alive') {
           // #2560 — the thread took the mount; the probation ends here.
           this.onAlive?.()
@@ -476,6 +533,7 @@ export class WorkerVizRenderer extends VizRendererBase implements PumpDriven {
   }
 
   destroy(): void {
+    this.stopLivenessProbe() // #2646 — no more pings to a worker being torn down
     this.settleLoaded() // a destroyed sketch is not worth waiting for
     perf.gauge('viz.worker', -1)
     if (this.glAccounted) {

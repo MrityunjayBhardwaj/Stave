@@ -45,10 +45,15 @@ class FakeRenderer implements VizRenderer {
 }
 
 /** A fake worker renderer — a FakeRenderer plus the `whenReady` / `whenAlive`
- *  hooks the wrapper arms before mount, and a `whenLoaded` it settles by hand. */
+ *  hooks the wrapper arms before mount, and a `whenLoaded` it settles by hand.
+ *  #2646: also the liveness-probe surface (`whenBlocked` / `start`/`stopLivenessProbe`)
+ *  the wrapper drives between `alive` and `ready`. */
 class FakeWorkerRenderer extends FakeRenderer {
   readyCb: (() => void) | null = null
   aliveCb: (() => void) | null = null
+  blockedCb: (() => void) | null = null // #2646 — fires when the thread is judged blocked
+  livenessProbing = false // #2646 — whether the probe is currently running
+  probeStarts = 0 // #2646 — how many times the probe was armed
   warmed = false
   settleLoaded: () => void = () => {}
   private readonly loaded = new Promise<void>((r) => {
@@ -59,6 +64,16 @@ class FakeWorkerRenderer extends FakeRenderer {
   }
   whenAlive(cb: () => void): void {
     this.aliveCb = cb
+  }
+  whenBlocked(cb: () => void): void {
+    this.blockedCb = cb
+  }
+  startLivenessProbe(): void {
+    this.livenessProbing = true
+    this.probeStarts++
+  }
+  stopLivenessProbe(): void {
+    this.livenessProbing = false
   }
   whenLoaded(): Promise<void> {
     return this.loaded
@@ -288,6 +303,68 @@ describe('FallbackVizRenderer — startup probation (#247)', () => {
     const c = mk()
     c.fb.destroy()
     expect(await settled(c.fb.whenLoaded())).toBe(true)
+  })
+
+  // ── #2646: between `alive` and `ready` the wrapper probes the thread's liveness.
+  // A sketch that goes alive but then blocks its own thread (Spark's nested worker
+  // on Atomics.wait in Firefox) sends alive/loaded and never a frame, with no error —
+  // the probe is the only thing that can catch it and move it to the main thread.
+  it('alive, then the thread blocks before its first frame → falls back to the main thread', () => {
+    const worker = new FakeWorkerRenderer()
+    const main = new FakeRenderer()
+    const fb = new FallbackVizRenderer(
+      () => worker as unknown as WorkerVizRenderer,
+      () => main,
+    )
+    fb.mount(makeContainer(), {}, { w: 100, h: 100 }, vi.fn())
+
+    worker.aliveCb?.() // took the mount → the probe arms
+    expect(worker.livenessProbing).toBe(true)
+    expect(worker.probeStarts).toBe(1)
+    expect(main.mounted).toBe(false)
+
+    // The thread stops answering pings → the probe reports it blocked.
+    worker.blockedCb?.()
+
+    expect(worker.destroyed).toBe(true)
+    expect(main.mounted).toBe(true)
+    expect(worker.livenessProbing).toBe(false) // stopped on the way out
+  })
+
+  it('alive arms the probe; ready stops it and does not fall back', () => {
+    const worker = new FakeWorkerRenderer()
+    const main = new FakeRenderer()
+    const fb = new FallbackVizRenderer(
+      () => worker as unknown as WorkerVizRenderer,
+      () => main,
+    )
+    fb.mount(makeContainer(), {}, { w: 100, h: 100 }, vi.fn())
+
+    worker.aliveCb?.()
+    expect(worker.livenessProbing).toBe(true)
+    worker.readyCb?.() // first frame drew → healthy
+    expect(worker.livenessProbing).toBe(false)
+
+    // A late block signal after ready must not downgrade a healthy worker.
+    worker.blockedCb?.()
+    expect(main.mounted).toBe(false)
+    expect(worker.destroyed).toBe(false)
+  })
+
+  it('ready before alive → the probe is never armed (already healthy)', () => {
+    const worker = new FakeWorkerRenderer()
+    const main = new FakeRenderer()
+    const fb = new FallbackVizRenderer(
+      () => worker as unknown as WorkerVizRenderer,
+      () => main,
+    )
+    fb.mount(makeContainer(), {}, { w: 100, h: 100 }, vi.fn())
+
+    worker.readyCb?.() // framed already
+    worker.aliveCb?.() // alive arrives after — must not start a probe
+    expect(worker.probeStarts).toBe(0)
+    expect(worker.blockedCb).toBeNull()
+    expect(main.mounted).toBe(false)
   })
 
   it('markWarmUp reaches the worker renderer', () => {

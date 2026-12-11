@@ -98,10 +98,30 @@ export class FallbackVizRenderer implements VizRenderer {
     this.worker.whenReady(() => {
       this.ready = true
       this.clearProbation()
+      // #2646 — healthy: a frame drew. A later block is the sketch's own, not infra.
+      this.worker.stopLivenessProbe()
     })
     this.worker.whenAlive(() => {
       this.alive = true
       this.clearProbation()
+      // #2646 — the thread took the mount, so the probation (which waits for `alive`,
+      // not a frame) is over. But a sketch whose nested worker then blocks the thread
+      // (Spark in Firefox) sends `alive`/`loaded` and never a frame, with no error. From
+      // here to `ready`, probe the thread's liveness: a merely slow sketch keeps
+      // answering pings, a blocked one doesn't → fall back to the main thread.
+      if (!this.ready && !this.fellBack) {
+        this.worker.whenBlocked(() => {
+          // Re-check at FIRE time: `ready` may have flipped true since this was
+          // armed (the probe is stopped on `ready`, but don't rely on that timing
+          // alone). A block signal after a healthy first frame must not downgrade.
+          if (!this.ready && !this.fellBack) {
+            this.fallback(
+              new Error('worker viz stopped answering before its first frame (thread blocked)'),
+            )
+          }
+        })
+        this.worker.startLivenessProbe()
+      }
     })
     // #2560 — `alive` does not wait on frames, so a paused mount is judged too.
     this.armProbation()
@@ -150,6 +170,7 @@ export class FallbackVizRenderer implements VizRenderer {
     if (this.fellBack) return
     this.fellBack = true
     this.clearProbation()
+    this.worker.stopLivenessProbe() // #2646 — no more pings once we're leaving the worker
     // eslint-disable-next-line no-console
     console.warn(
       `[viz] worker renderer failed (${reason.message}) — falling back to the main thread`,
