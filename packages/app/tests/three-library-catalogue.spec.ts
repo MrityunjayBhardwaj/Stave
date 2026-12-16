@@ -91,8 +91,11 @@ for (const browserName of ['chromium', 'firefox', 'webkit'] as const) {
 
     test('choosing Spark writes a declaration whose hash matches a fresh download, and a sketch importing it renders', () =>
       onEngine(browserName, test.info(), async (page, context) => {
-        // #2646 — Spark sometimes stalls in Firefox's sketch worker; the main thread never does.
-        const mode: Mode = browserName === 'firefox' ? 'main' : 'worker'
+        // #2646 — Spark sometimes stalls in Firefox's sketch worker (~3/10); Stave now
+        // detects that and falls back to the main thread, so the sketch still draws —
+        // on `worker` normally, on `main` for the runs that stalled. Other engines never stall.
+        const mode: Mode = 'worker'
+        const mayFallBack = browserName === 'firefox'
         const asked = await serveEsm(context)
         await openShared(page, mode, `catalogue-${browserName}`, [SONG, SPARK_SKETCH])
         expect(await fileText(page, 'stave.libs.json'), 'no stave.libs.json yet').toBeNull()
@@ -113,7 +116,8 @@ for (const browserName of ['chromium', 'firefox', 'webkit'] as const) {
         console.log(`[#2643] ${browserName} ${mode} results=${JSON.stringify(r.results)} rows=${JSON.stringify(r.rows)}`)
         expect(r.rows.filter((x) => x.level === 'error'), 'no error rows').toEqual([])
         expect(r.results).toHaveLength(1)
-        expect(r.results[0].realm, `ran on the ${mode} path`).toBe(mode)
+        if (mayFallBack) expect(['worker', 'main']).toContain(r.results[0].realm)
+        else expect(r.results[0].realm, `ran on the ${mode} path`).toBe(mode)
         expect(r.results[0].sameThree).toBe(true)
         expect(r.results[0].red, 'splats drew red pixels').toBeGreaterThan(0)
       }))
