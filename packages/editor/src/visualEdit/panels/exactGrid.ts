@@ -139,14 +139,28 @@ export interface KeptRow {
 /**
  * A pattern as rows of cells, from the trees of bars `0 … n−1` — or why it has none. `snap` cuts
  * every place into that many (Slots on the Exact grid, #2526): a view, nothing is written.
+ *
+ * `shared` is the LCM view (#2296): in each bar, every row is cut at the finest division ANY row
+ * of the stack needs in that bar, so all rows line up on one set of columns (a bar of 3 next to a
+ * bar of 4 stays 3 + 4). Without it (Exact) each `,` part is cut at its own rows' finest division. Either way the cells are places on the bar's own tree, and a
+ * click on one goes through the same step writer (`cellEdit`): the two views write the same code.
  */
-export function exactGridFrom(probed: readonly BarTree[], kept: readonly KeptRow[] = [], snap = 1): ExactGrid {
+export function exactGridFrom(probed: readonly BarTree[], kept: readonly KeptRow[] = [], snap = 1, shared = false): ExactGrid {
   const rep = repeatingBars(probed)
   const grid = treeGridFrom(probed, 'allowed')
   if (!rep.ok) return rep
   if (!grid.ok) return grid
   const divisions = new Map<number, number>()
   for (const t of rep.trees) t.parts.forEach((row, p) => divisions.set(p, finest(row, divisions.get(p) ?? 1)))
+  /** LCM: each bar's one division, the finest any part needs there */
+  const barDivision = rep.trees.map((t) => {
+    let all = 1
+    for (const row of t.parts) {
+      const d = finest(row)
+      all = all > MAX_DIVISION || d > MAX_DIVISION ? MAX_DIVISION + 1 : lcm(all, d)
+    }
+    return all
+  })
   // rows the view keeps come after the rows the text writes, in their own part's place
   const written = grid.rows.map((r) => `${r.part}\u0000${r.sound}`)
   const extra = kept
@@ -171,7 +185,8 @@ export function exactGridFrom(probed: readonly BarTree[], kept: readonly KeptRow
         continue
       }
       const mine = starts(row, r.sound, new Set())
-      for (const leaf of leavesOf(steps)) cells.push(...leafCells(leaf, b, divisions.get(r.part) ?? 1, mine, snap))
+      const division = shared ? barDivision[b] : divisions.get(r.part) ?? 1
+      for (const leaf of leavesOf(steps)) cells.push(...leafCells(leaf, b, division, mine, snap))
     }
     return { ...r, cells }
   })
@@ -182,8 +197,8 @@ export function exactGridFrom(probed: readonly BarTree[], kept: readonly KeptRow
 }
 
 /** a pattern as rows of cells, from its mini string */
-export function exactGridOf(mini: string, kept: readonly KeptRow[] = [], snap = 1): ExactGrid {
-  return exactGridFrom(probeTrees(mini), kept, snap)
+export function exactGridOf(mini: string, kept: readonly KeptRow[] = [], snap = 1, shared = false): ExactGrid {
+  return exactGridFrom(probeTrees(mini), kept, snap, shared)
 }
 
 /** a cell's position in cycles from the pattern's start */

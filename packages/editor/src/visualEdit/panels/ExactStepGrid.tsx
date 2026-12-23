@@ -5,7 +5,13 @@
  * `exactGrid.ts` says what each row's cells are, at exact shares of the bar; `treeGrid.ts` says
  * where the steps, lines and ruler go. This renders them and turns gestures into step edits. A
  * position `t` (cycles from the pattern's start) is `x(t)` pixels: one multiplication, and the
- * bar gaps. LCM keeps the column grid (`SequencerGrid.tsx`).
+ * bar gaps.
+ *
+ * The LCM view is this grid with `shared` set (#2296): every row is cut at the finest division
+ * any row of the stack needs, so the rows line up on one set of columns, and every column is
+ * drawn and is a stop for the keys. A click still goes through the same writer, so a click in
+ * LCM writes exactly what the same click writes in Exact: `~` rests, `*k` and `@k`, never a `_`
+ * hold (#2432).
  *
  * What a gesture can edit is the step writer's alone: every cell asks `cellEdit`, and a cell the
  * writer refuses is inert and says why. A click on a place part-way through a plain step splits
@@ -36,6 +42,7 @@ import { TreeRollGrid } from './TreeRollGrid'
 import { drawTreeRow, probeTrees, treePlayhead, treeRuler } from './treeGrid'
 import { useActiveChunk } from './useActiveChunk'
 import { useDeferredPerText } from './useDeferredPerText'
+import { useRulerFit } from './writtenSteps'
 import { stepWriteEdits } from './useGridModel'
 import { usePatternLength } from './usePatternLength'
 import { VisualEditStandby } from './VisualEditStandby'
@@ -128,7 +135,16 @@ interface Press {
   sound: string
 }
 
-export function ExactStepGrid({ notice = null, onResolution }: { notice?: string | null; onResolution?: (r: ResolutionControlProps | null) => void }): React.ReactElement {
+export function ExactStepGrid({
+  notice = null,
+  onResolution,
+  shared = false,
+}: {
+  notice?: string | null
+  onResolution?: (r: ResolutionControlProps | null) => void
+  /** the LCM view: one set of columns for every row (#2296) */
+  shared?: boolean
+}): React.ReactElement {
   const { chunk, applyEdit, beginGesture, endGesture } = useActiveChunk()
   const mini = chunk?.miniString ?? null
   const eligible = !!chunk && mini !== null && opensStepGrid(chunk)
@@ -151,11 +167,11 @@ export function ExactStepGrid({ notice = null, onResolution }: { notice?: string
   // and 8 stays 8. Never written to the pattern; dropped when the cursor moves to another one.
   const [slotsWanted, setSlotsWanted] = React.useState<number | null>(null)
   const ownPlaces = React.useMemo(() => {
-    const g = probed ? exactGridFrom(probed, kept) : null
+    const g = probed ? exactGridFrom(probed, kept, 1, shared) : null
     return g && g.ok ? placesPerBar(g.rows) : 0
-  }, [probed, kept])
+  }, [probed, kept, shared])
   const snap = snapFor(slotsWanted, ownPlaces)
-  const grid = React.useMemo(() => (probed ? exactGridFrom(probed, kept, snap) : null), [probed, kept, snap])
+  const grid = React.useMemo(() => (probed ? exactGridFrom(probed, kept, snap, shared) : null), [probed, kept, snap, shared])
   const ok = grid && grid.ok && !playsNumbers(grid.trees) ? grid : null
   const bars = ok?.bars ?? 1
 
@@ -215,11 +231,11 @@ export function ExactStepGrid({ notice = null, onResolution }: { notice?: string
     let most = 1
     for (const r of ok?.rows ?? []) {
       const perBar = new Map<number, number>()
-      for (const c of r.cells) if (!c.split) perBar.set(c.bar, (perBar.get(c.bar) ?? 0) + 1)
+      for (const c of r.cells) if (shared || !c.split) perBar.set(c.bar, (perBar.get(c.bar) ?? 0) + 1)
       for (const n of perBar.values()) most = Math.max(most, n)
     }
     return most
-  }, [ok])
+  }, [ok, shared])
   const fit = zoom.avail !== null ? Math.max(40, (zoom.avail - BAR_GAP * (bars - 1)) / bars) : 320
   // (a cell is drawn 2 px narrower than its place, so a finger's width needs those 2 px on top)
   const fingerPx = PHONE_STEP_MIN + 2
@@ -244,7 +260,8 @@ export function ExactStepGrid({ notice = null, onResolution }: { notice?: string
   const trackPx = bars * barPx + (bars - 1) * BAR_GAP
 
   const rows = ok?.rows ?? NO_ROWS
-  const drawn = React.useMemo(() => rows.map((r) => drawnCells(r.cells, barPx, halfPx)), [rows, barPx, halfPx])
+  // LCM draws every shared column, however narrow: lining the rows up is what the view is for
+  const drawn = React.useMemo(() => rows.map((r) => (shared ? r.cells : drawnCells(r.cells, barPx, halfPx))), [rows, barPx, halfPx, shared])
   // the level at every place drawn and every hit: one ask of Strudel per text (null = under a gain `~`)
   const levelAt = React.useMemo(() => {
     const times = [...new Set([...drawn.flatMap((cs) => cs.map(cellAt)), ...rows.flatMap((r) => r.hits.map((h) => h.begin))])]
@@ -293,7 +310,7 @@ export function ExactStepGrid({ notice = null, onResolution }: { notice?: string
   const liveCursor = cursor && cursor.row < rows.length && cursor.col < bars ? cursor : null
   const cursorRef = React.useRef(liveCursor)
   cursorRef.current = liveCursor
-  const stops = React.useMemo(() => rows.map((r) => r.cells.filter((c) => !c.split).map(cellAt)), [rows])
+  const stops = React.useMemo(() => rows.map((r) => r.cells.filter((c) => shared || !c.split).map(cellAt)), [rows, shared])
   const stopsRef = React.useRef(stops)
   stopsRef.current = stops
   const stmtRef = React.useRef(stmtId)
@@ -490,6 +507,10 @@ export function ExactStepGrid({ notice = null, onResolution }: { notice?: string
     return () => cancelAnimationFrame(raf)
   }, [bars])
 
+  // labels that would run together give way, bar numbers first to stay (#1843), as the roll's do
+  const rulerRef = React.useRef<HTMLDivElement>(null)
+  useRulerFit(rulerRef, 'data-seq-ruler-label')
+
   const lookRoll = useDeferredPerText(eligible && grid?.ok && playsNumbers(grid.trees) ? mini : null, lookOnlyTreeRoll)
   const rulerRow = rows[liveCursor?.row ?? 0]?.bars ? rows[liveCursor?.row ?? 0] : rows.find((r) => r.bars)
   const ruler = rulerRow?.bars ? treeRuler(rulerRow.bars, barPx, openPx) : Array.from({ length: bars }, (_, b) => ({ at: b, label: String(b + 1) }))
@@ -512,7 +533,8 @@ export function ExactStepGrid({ notice = null, onResolution }: { notice?: string
     <div
       ref={scrollRef}
       data-bottom-panel-tab="sequencer"
-      data-exact-grid
+      data-exact-grid={shared ? undefined : ''}
+      data-lcm-grid={shared ? '' : undefined}
       data-tree-bars={bars}
       data-pattern-scroll
       onPointerDownCapture={(e) => {
@@ -563,7 +585,7 @@ export function ExactStepGrid({ notice = null, onResolution }: { notice?: string
             </div>
           )}
           {/* the ruler: each bar's number, and each drawn step named by its place in the pattern */}
-          <div data-seq-ruler aria-hidden="true" {...rulerPan.handlers} style={{ display: 'flex', gap: 8, height: phone.phone ? PHONE_RULER_HEIGHT : 12, ...(phone.phone ? { touchAction: 'none', cursor: 'grab' } : {}) }}>
+          <div ref={rulerRef} data-seq-ruler aria-hidden="true" {...rulerPan.handlers} style={{ display: 'flex', gap: 8, height: phone.phone ? PHONE_RULER_HEIGHT : 12, ...(phone.phone ? { touchAction: 'none', cursor: 'grab' } : {}) }}>
             <div style={{ width: NAME_PX, flex: '0 0 auto', alignSelf: 'stretch', ...pinned }} />
             <div style={{ position: 'relative', width: trackPx, flex: '0 0 auto', height: '100%' }}>
               {Array.from({ length: bars }, (_, b) => (
@@ -640,8 +662,10 @@ export function ExactStepGrid({ notice = null, onResolution }: { notice?: string
                     const isCursor = liveCursor?.row === ri && inCell(liveCursor.col)
                     const isTab = tab.row === ri && (inCell(tab.col) || (tab.col === 0 && at === 0))
                     const plays = cell.on && playedNotes ? playedNotes.notes.get(stepNoteKey(row.sound, at))?.join(' / ') ?? null : null
-                    const held = !cell.on && row.hits.some((h) => h.begin < at - 1e-9 && at < h.end - 1e-9)
-                    const stepNo = row.cells.filter((c) => !c.split && cellAt(c) <= at + 1e-9).length
+                    const holder = cell.on ? undefined : row.hits.find((h) => h.begin < at - 1e-9 && at < h.end - 1e-9)
+                    const held = !!holder
+                    const stepNoAt = (t: number): number => row.cells.filter((c) => (shared || !c.split) && cellAt(c) <= t + 1e-9).length
+                    const stepNo = stepNoAt(at)
                     return (
                       <button
                         key={key}
@@ -650,9 +674,10 @@ export function ExactStepGrid({ notice = null, onResolution }: { notice?: string
                         aria-selected={isCursor}
                         aria-pressed={cell.on}
                         aria-disabled={can ? undefined : true}
-                        aria-label={held ? `${row.sound} step ${stepNo}, held` : `${row.sound} step ${stepNo}${plays ? `, plays ${plays}` : ''}`}
+                        aria-label={holder ? `${row.sound} step ${stepNo}, held from step ${stepNoAt(holder.begin)}` : `${row.sound} step ${stepNo}${plays ? `, plays ${plays}` : ''}`}
                         tabIndex={isTab ? 0 : -1}
-                        data-seq-cell={key}
+                        // LCM names a cell by its row and shared column, as the column grid did
+                        data-seq-cell={shared ? `${ri}:${row.cells.indexOf(cell)}` : key}
                         data-seq-at={at.toFixed(6)}
                         data-seq-cell-inert={can ? undefined : 'true'}
                         data-seq-splits={splits ? 'true' : undefined}
@@ -675,7 +700,7 @@ export function ExactStepGrid({ notice = null, onResolution }: { notice?: string
                           overflow: 'hidden',
                           boxSizing: 'border-box',
                           background: 'transparent',
-                          border: playAt !== null && inCell(playAt) ? '1px solid var(--foreground, #e6e6ea)' : cell.split ? 'none' : '1px solid color-mix(in srgb, var(--border, #3a3a42) 70%, transparent)',
+                          border: playAt !== null && inCell(playAt) ? '1px solid var(--foreground, #e6e6ea)' : cell.split && !shared ? 'none' : '1px solid color-mix(in srgb, var(--border, #3a3a42) 70%, transparent)',
                           borderRadius: 3,
                           cursor: can ? 'pointer' : 'default',
                         }}
@@ -696,7 +721,7 @@ export function ExactStepGrid({ notice = null, onResolution }: { notice?: string
                     return (
                       <span
                         key={`r${cellKeyOf(ri, cell)}`}
-                        data-seq-resize={cellKeyOf(ri, cell)}
+                        data-seq-resize={shared ? `${ri}:${row.cells.indexOf(cell)}` : cellKeyOf(ri, cell)}
                         aria-label={`resize ${row.sound}`}
                         onPointerDown={(e) => onResizeDown(ri, cell, e)}
                         style={{ position: 'absolute', top: 0, bottom: 0, left: end - RESIZE_ZONE_PX, width: RESIZE_ZONE_PX, cursor: 'ew-resize', background: 'var(--foreground, #e6e6ea)', opacity: 0.45, borderRadius: '0 2px 2px 0' }}

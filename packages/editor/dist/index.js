@@ -1,7 +1,7 @@
 import { noteToMidi as noteToMidi$1, Pattern, valueToMidi } from '@strudel/core';
 import { parse, parseExpressionAt } from 'acorn';
-import * as React32 from 'react';
-import React32__default, { forwardRef, useState, useEffect, useCallback, useSyncExternalStore, useMemo, useRef, useImperativeHandle } from 'react';
+import * as React28 from 'react';
+import React28__default, { forwardRef, useState, useEffect, useCallback, useSyncExternalStore, useMemo, useRef, useImperativeHandle } from 'react';
 import { parse as parse$1 } from '@strudel/mini/krill-parser.js';
 import { bjorklund as bjorklund$1 } from '@strudel/core/euclid.mjs';
 import { isControlName, getControlName } from '@strudel/core/controls.mjs';
@@ -3058,7 +3058,7 @@ function subscribe(changed) {
 }
 __name(subscribe, "subscribe");
 function usePhone() {
-  return React32.useSyncExternalStore(subscribe, isPhone, () => false);
+  return React28.useSyncExternalStore(subscribe, isPhone, () => false);
 }
 __name(usePhone, "usePhone");
 function phoneLayout() {
@@ -3068,7 +3068,7 @@ function phoneLayout() {
 }
 __name(phoneLayout, "phoneLayout");
 function usePhoneLayout() {
-  return React32.useSyncExternalStore(subscribe, phoneLayout, () => "none");
+  return React28.useSyncExternalStore(subscribe, phoneLayout, () => "none");
 }
 __name(usePhoneLayout, "usePhoneLayout");
 
@@ -8679,23 +8679,6 @@ function columnSplit(width) {
   return { whole: whole2, remainder: remainder <= COLUMN_EPS ? 0 : remainder };
 }
 __name(columnSplit, "columnSplit");
-function laneCoverage(cells, steps) {
-  const out = new Array(cells.length).fill(void 0);
-  const gridEnd = Math.min(cells.length, steps);
-  for (let c = 0; c < cells.length; c++) {
-    const cell = cells[c];
-    if (!isCellOn(cell)) continue;
-    out[c] = { start: c, extent: Math.min(1, Math.max(0, cell.duration)) };
-    for (let k = 1; c + k < gridEnd; k++) {
-      if (isCellOn(cells[c + k])) break;
-      const ov = columnOverlap(c, c + cell.duration, c + k);
-      if (!ov) break;
-      out[c + k] = { start: c, extent: ov.extent };
-    }
-  }
-  return out;
-}
-__name(laneCoverage, "laneCoverage");
 function columnGroups(notes, col) {
   const endByStart = /* @__PURE__ */ new Map();
   for (const n of notes) {
@@ -15328,26 +15311,6 @@ function padCells(cells, steps) {
   return [...cells, ...new Array(steps - cells.length).fill(false)];
 }
 __name(padCells, "padCells");
-
-// src/codeView/notation/lane.ts
-function addLane(model, sound) {
-  const token = sound.trim();
-  if (model.lookOnly) return model;
-  if (token === "" || model.lanes.some((l) => l.sound === token)) return model;
-  const lane = {
-    sound: token,
-    part: model.lanes[0]?.part,
-    cells: Array(model.steps).fill(false)
-  };
-  return { ...model, lanes: [...model.lanes, lane] };
-}
-__name(addLane, "addLane");
-function removeLane(model, sound) {
-  if (model.lookOnly) return model;
-  if (!model.lanes.some((l) => l.sound === sound)) return model;
-  return { ...model, lanes: model.lanes.filter((l) => l.sound !== sound) };
-}
-__name(removeLane, "removeLane");
 
 // src/codeView/notation/lengthen.ts
 function unwrapAlternation2(mini) {
@@ -28692,8 +28655,8 @@ function SplitPane({
   initialSizes,
   minSize = 100
 }) {
-  const count = React32__default.Children.count(children);
-  const childArray = React32__default.Children.toArray(children);
+  const count = React28__default.Children.count(children);
+  const childArray = React28__default.Children.toArray(children);
   const defaultSizes = initialSizes ?? Array(count).fill(100 / count);
   const [sizes, setSizes] = useState(defaultSizes);
   const containerRef = useRef(null);
@@ -28738,7 +28701,7 @@ function SplitPane({
     document.addEventListener("mousemove", onMouseMove);
     document.addEventListener("mouseup", onMouseUp);
   }, [sizes, isHorizontal, minSize]);
-  React32__default.useEffect(() => {
+  React28__default.useEffect(() => {
     if (sizes.length !== count) {
       setSizes(Array(count).fill(100 / count));
     }
@@ -28754,7 +28717,7 @@ function SplitPane({
         height: "100%",
         overflow: "hidden"
       },
-      children: childArray.map((child, i) => /* @__PURE__ */ jsxs(React32__default.Fragment, { children: [
+      children: childArray.map((child, i) => /* @__PURE__ */ jsxs(React28__default.Fragment, { children: [
         /* @__PURE__ */ jsx(
           "div",
           {
@@ -35579,7 +35542,7 @@ function subscribe4(listener) {
 }
 __name(subscribe4, "subscribe");
 function useKeyboardUp() {
-  return React32.useSyncExternalStore(subscribe4, () => current2.keyboardUp, () => false);
+  return React28.useSyncExternalStore(subscribe4, () => current2.keyboardUp, () => false);
 }
 __name(useKeyboardUp, "useKeyboardUp");
 function getVisibleArea() {
@@ -37806,7 +37769,7 @@ function EditorView({
   );
 }
 __name(EditorView, "EditorView");
-var _ErrorBoundary = class _ErrorBoundary extends React32__default.Component {
+var _ErrorBoundary = class _ErrorBoundary extends React28__default.Component {
   constructor() {
     super(...arguments);
     this.state = { error: null };
@@ -38030,7 +37993,7 @@ function PreviewView({
       setReloadTick((n) => n + 1);
     }
   }, [liveOn]);
-  const providerNode = React32__default.useMemo(() => {
+  const providerNode = React28__default.useMemo(() => {
     if (!file) return null;
     return provider.render({
       file,
@@ -38329,25 +38292,25 @@ function HistoryDiffOverlay({
   pickerFileIds,
   onClose
 }) {
-  const changedIds = React32.useMemo(
+  const changedIds = React28.useMemo(
     () => pickerFileIds && pickerFileIds.length > 0 ? [...pickerFileIds] : Object.keys(commit3.files),
     [commit3, pickerFileIds]
   );
-  const [mode, setMode2] = React32.useState(defaultMode);
-  React32.useEffect(() => {
+  const [mode, setMode2] = React28.useState(defaultMode);
+  React28.useEffect(() => {
     setMode2(defaultMode);
   }, [defaultMode]);
-  const [fileId, setFileId] = React32.useState(
+  const [fileId, setFileId] = React28.useState(
     () => initialFileId && changedIds.includes(initialFileId) ? initialFileId : changedIds[0] ?? ""
   );
-  React32.useEffect(() => {
+  React28.useEffect(() => {
     if (!changedIds.includes(fileId)) setFileId(changedIds[0] ?? "");
   }, [changedIds, fileId]);
-  React32.useEffect(() => {
+  React28.useEffect(() => {
     if (initialFileId && changedIds.includes(initialFileId)) setFileId(initialFileId);
   }, [initialFileId, changedIds]);
-  const diffEditorRef = React32.useRef(null);
-  const handleMount = React32.useCallback(
+  const diffEditorRef = React28.useRef(null);
+  const handleMount = React28.useCallback(
     (editor, monaco) => {
       diffEditorRef.current = editor;
       defineStrudelMonacoTheme(monaco);
@@ -38357,7 +38320,7 @@ function HistoryDiffOverlay({
     },
     []
   );
-  React32.useEffect(() => {
+  React28.useEffect(() => {
     return () => {
       try {
         diffEditorRef.current?.setModel(null);
@@ -38482,18 +38445,18 @@ function HistoryViewOverlay({
   initialFileId,
   onClose
 }) {
-  const snapshot = React32.useMemo(() => snapshotAt(history2, commit3.id), [history2, commit3]);
-  const fileIds = React32.useMemo(() => Object.keys(snapshot.files), [snapshot]);
-  const [fileId, setFileId] = React32.useState(
+  const snapshot = React28.useMemo(() => snapshotAt(history2, commit3.id), [history2, commit3]);
+  const fileIds = React28.useMemo(() => Object.keys(snapshot.files), [snapshot]);
+  const [fileId, setFileId] = React28.useState(
     () => initialFileId && fileIds.includes(initialFileId) ? initialFileId : fileIds[0] ?? ""
   );
-  React32.useEffect(() => {
+  React28.useEffect(() => {
     if (!fileIds.includes(fileId)) setFileId(fileIds[0] ?? "");
   }, [fileIds, fileId]);
-  React32.useEffect(() => {
+  React28.useEffect(() => {
     if (initialFileId && fileIds.includes(initialFileId)) setFileId(initialFileId);
   }, [initialFileId, fileIds]);
-  const handleMount = React32.useCallback(
+  const handleMount = React28.useCallback(
     (_editor, monaco) => {
       defineStrudelMonacoTheme(monaco);
       registerStrudelLanguage(monaco);
@@ -39658,7 +39621,7 @@ function subscribeToBottomPanelState(cb) {
 }
 __name(subscribeToBottomPanelState, "subscribeToBottomPanelState");
 function useBottomPanelState() {
-  return React32.useSyncExternalStore(subscribeToBottomPanelState, getBottomPanelState, () => SERVER_STATE);
+  return React28.useSyncExternalStore(subscribeToBottomPanelState, getBottomPanelState, () => SERVER_STATE);
 }
 __name(useBottomPanelState, "useBottomPanelState");
 
@@ -39685,7 +39648,7 @@ function useTouchBar() {
 }
 __name(useTouchBar, "useTouchBar");
 function EmptyTimelineStub() {
-  return React32.createElement(
+  return React28.createElement(
     "div",
     {
       "data-bottom-panel-tab": "musical-timeline-empty",
@@ -39703,7 +39666,7 @@ __name(EmptyTimelineStub, "EmptyTimelineStub");
 registerBottomPanelTab({
   id: "musical-timeline",
   title: "Timeline",
-  content: React32.createElement(EmptyTimelineStub)
+  content: React28.createElement(EmptyTimelineStub)
 });
 
 // src/workspace/codeUndo.ts
@@ -39727,14 +39690,14 @@ function codeUndoForFocus(el, which) {
 }
 __name(codeUndoForFocus, "codeUndoForFocus");
 function useActiveWriter() {
-  const [editor, setEditor] = React32.useState(() => getActiveEditor());
-  const editorRef = React32.useRef(null);
-  const writerRef = React32.useRef(null);
-  React32.useEffect(() => {
+  const [editor, setEditor] = React28.useState(() => getActiveEditor());
+  const editorRef = React28.useRef(null);
+  const writerRef = React28.useRef(null);
+  React28.useEffect(() => {
     setEditor(getActiveEditor());
     return onActiveEditorChange(() => setEditor(getActiveEditor()));
   }, []);
-  React32.useEffect(() => {
+  React28.useEffect(() => {
     editorRef.current = editor;
     writerRef.current = editor ? createWriter(editor) : null;
   }, [editor]);
@@ -39745,10 +39708,10 @@ __name(useActiveWriter, "useActiveWriter");
 // src/visualEdit/panels/useActiveChunk.ts
 function useActiveChunk() {
   const { editor, editorRef, writerRef } = useActiveWriter();
-  const [chunk, setChunk] = React32.useState(null);
-  const anchorRef = React32.useRef(null);
+  const [chunk, setChunk] = React28.useState(null);
+  const anchorRef = React28.useRef(null);
   anchorRef.current = chunk ? chunk.statementRange[0] : null;
-  React32.useEffect(() => {
+  React28.useEffect(() => {
     if (!editor) {
       setChunk(null);
       return;
@@ -39775,7 +39738,7 @@ function useActiveChunk() {
       for (const s of subs) s?.dispose?.();
     };
   }, [editor]);
-  const applyEdit = React32.useCallback(
+  const applyEdit = React28.useCallback(
     (mutate) => {
       const ed = editorRef.current;
       const wb = writerRef.current;
@@ -39790,8 +39753,8 @@ function useActiveChunk() {
     },
     [editorRef, writerRef]
   );
-  const beginGesture = React32.useCallback(() => openGesture(writerRef.current), [writerRef]);
-  const endGesture = React32.useCallback(() => closeGesture(writerRef.current), [writerRef]);
+  const beginGesture = React28.useCallback(() => openGesture(writerRef.current), [writerRef]);
+  const endGesture = React28.useCallback(() => closeGesture(writerRef.current), [writerRef]);
   return { chunk, applyEdit, beginGesture, endGesture };
 }
 __name(useActiveChunk, "useActiveChunk");
@@ -39816,7 +39779,7 @@ function subscribe5(listener) {
 }
 __name(subscribe5, "subscribe");
 function usePatternSideShown() {
-  return React32.useSyncExternalStore(subscribe5, () => current5, () => DEFAULT_SHOWN);
+  return React28.useSyncExternalStore(subscribe5, () => current5, () => DEFAULT_SHOWN);
 }
 __name(usePatternSideShown, "usePatternSideShown");
 function setPatternSideShown(shown) {
@@ -39869,11 +39832,11 @@ function reducedMotion() {
 }
 __name(reducedMotion, "reducedMotion");
 function PatternSideDrawer({ children }) {
-  const [open, setOpen] = React32.useState(false);
-  const [built, setBuilt] = React32.useState(false);
-  const railRef = React32.useRef(null);
-  const closeRef = React32.useRef(null);
-  const moved = React32.useRef(false);
+  const [open, setOpen] = React28.useState(false);
+  const [built, setBuilt] = React28.useState(false);
+  const railRef = React28.useRef(null);
+  const closeRef = React28.useRef(null);
+  const moved = React28.useRef(false);
   const slide = reducedMotion() ? 0 : SLIDE_MS;
   const show = /* @__PURE__ */ __name(() => {
     moved.current = true;
@@ -39884,11 +39847,11 @@ function PatternSideDrawer({ children }) {
     moved.current = true;
     setOpen(false);
   }, "hide");
-  React32.useEffect(() => {
+  React28.useEffect(() => {
     if (!moved.current) return;
     (open ? closeRef : railRef).current?.focus({ preventScroll: true });
   }, [open]);
-  React32.useEffect(() => {
+  React28.useEffect(() => {
     if (!open) return;
     const onKey = /* @__PURE__ */ __name((e) => {
       if (e.key === "Escape") hide();
@@ -40046,183 +40009,6 @@ function PatternSideDrawer({ children }) {
   ] });
 }
 __name(PatternSideDrawer, "PatternSideDrawer");
-function VisualEditStandby({
-  panel,
-  hint,
-  icon
-}) {
-  return React32.createElement(
-    "div",
-    {
-      "data-bottom-panel-tab": `${panel}-standby`,
-      style: {
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        justifyContent: "center",
-        gap: 10,
-        height: "100%",
-        minHeight: 96,
-        padding: 24,
-        textAlign: "center",
-        color: "var(--foreground-muted, #a0a0aa)",
-        fontSize: 12,
-        fontFamily: 'system-ui, -apple-system, "Segoe UI", sans-serif'
-      }
-    },
-    icon ? React32.createElement("span", {
-      className: `codicon codicon-${icon}`,
-      "aria-hidden": true,
-      style: { fontSize: 22, opacity: 0.6 }
-    }) : null,
-    React32.createElement("span", null, hint)
-  );
-}
-__name(VisualEditStandby, "VisualEditStandby");
-
-// src/visualEdit/panels/tabs.ts
-var PATTERN_TAB_ID = "pattern";
-var MIXER_CONSOLE_TAB_ID = "mixer-console";
-var SEQUENCER_TAB_ID = "sequencer";
-var MIXER_TAB_ID = "mixer";
-var PIANO_ROLL_TAB_ID = "piano-roll";
-var VISUAL_EDIT_TABS = [
-  {
-    id: PATTERN_TAB_ID,
-    title: "Pattern",
-    hint: "Click a drum or melodic pattern to edit it here.",
-    icon: "symbol-array"
-  },
-  {
-    id: MIXER_CONSOLE_TAB_ID,
-    title: "Mixer",
-    hint: "Every track as a channel strip \u2014 fader, pan, mute, meter.",
-    icon: "settings"
-  }
-];
-var keyOf = /* @__PURE__ */ __name((at, mini) => `${at}:${mini ?? ""}`, "keyOf");
-function stepWriteEdits(fresh, from, edit) {
-  const [start, end] = fresh.miniRange;
-  return end - start === from.length ? [{ range: [start + edit.from, start + edit.to], text: edit.insert }] : gridWriteEdits(fresh, applyStepEdit(from, edit), null);
-}
-__name(stepWriteEdits, "stepWriteEdits");
-function useGridModel(opts) {
-  const { chunk, applyEdit, beginGesture, endGesture } = useActiveChunk();
-  const [model, setModel] = React32.useState(null);
-  const [read5, setRead] = React32.useState(null);
-  const modelRef = React32.useRef(null);
-  React32.useEffect(() => {
-    modelRef.current = model;
-  }, [model]);
-  const optsRef = React32.useRef(opts);
-  optsRef.current = opts;
-  const viewScale = opts.viewScale ?? UNREFINED;
-  const modelScaleRef = React32.useRef(UNREFINED);
-  const ownEchoRef = React32.useRef(null);
-  const keepRef = React32.useRef(null);
-  const patternKeyRef = React32.useRef(null);
-  const patternKey = React32.useMemo(() => {
-    if (!chunk) return patternKeyRef.current = null;
-    const key3 = keyOf(chunk.exprRange[0], chunk.miniString);
-    if (key3 !== ownEchoRef.current) patternKeyRef.current = key3;
-    return patternKeyRef.current;
-  }, [chunk]);
-  React32.useEffect(() => {
-    const o = optsRef.current;
-    if (!chunk || chunk.miniString === null || !o.eligible(chunk)) {
-      modelRef.current = null;
-      setModel(null);
-      setRead(null);
-      return;
-    }
-    const held2 = reconcileGrid(
-      o,
-      chunk.miniString,
-      readChunkGain(chunk),
-      viewScale,
-      modelRef.current,
-      modelScaleRef.current
-    );
-    if (!held2) {
-      modelRef.current = null;
-      setModel(null);
-      setRead(null);
-      return;
-    }
-    setRead(held2.read);
-    modelScaleRef.current = viewScale;
-    const pending2 = keepRef.current;
-    keepRef.current = null;
-    const kept = pending2 && pending2.mini === chunk.miniString && held2.model !== modelRef.current ? pending2.keep(held2.model) : held2.model;
-    modelRef.current = kept;
-    setModel(kept);
-  }, [chunk, viewScale]);
-  const writeModel = React32.useCallback(
-    (next) => {
-      if (modelRef.current?.lookOnly) return;
-      const o = optsRef.current;
-      const plan = gridWritePlan(o, next);
-      if (plan == null) return;
-      if (plan.spellsRefinement) modelScaleRef.current = UNREFINED;
-      modelRef.current = plan.written;
-      setModel(plan.written);
-      if (plan.spellsRefinement) o.onViewScaleConsumed?.();
-      applyEdit((fresh, wb) => {
-        ownEchoRef.current = keyOf(fresh.exprRange[0], plan.mini);
-        commit(wb, gridWriteEdits(fresh, plan.mini, plan.gain), o.source);
-      });
-    },
-    [applyEdit]
-  );
-  const mutate = React32.useCallback(
-    (fn) => {
-      const prev = modelRef.current;
-      if (prev == null) return;
-      const next = fn(prev);
-      if (next === prev) return;
-      writeModel(next);
-    },
-    [writeModel]
-  );
-  const settle2 = React32.useCallback((next) => writeModel(next), [writeModel]);
-  const writeMini = React32.useCallback(
-    (mini) => {
-      if (modelRef.current?.lookOnly) return;
-      applyEdit((fresh, wb) => {
-        commit(wb, gridWriteEdits(fresh, mini, null), optsRef.current.source);
-      });
-    },
-    [applyEdit]
-  );
-  const writeStep = React32.useCallback(
-    (from, edit, keep) => {
-      if (modelRef.current?.lookOnly) return false;
-      let wrote = false;
-      let written = null;
-      const drawn = modelRef.current?.steps;
-      applyEdit((fresh, wb) => {
-        if (fresh.miniString !== from || !fresh.miniRange) return;
-        const after = applyStepEdit(from, edit);
-        written = after;
-        keepRef.current = keep ? { mini: after, keep } : null;
-        ownEchoRef.current = keyOf(fresh.exprRange[0], after);
-        wrote = commit(wb, stepWriteEdits(fresh, from, edit), optsRef.current.source) === "written";
-      });
-      const o = optsRef.current;
-      if (wrote && written !== null && (o.viewScale ?? UNREFINED) !== UNREFINED) {
-        const natural = o.parse(written, UNREFINED);
-        if (natural.ok && natural.model.steps === drawn) {
-          modelScaleRef.current = UNREFINED;
-          o.onViewScaleConsumed?.();
-        }
-      }
-      return wrote;
-    },
-    [applyEdit]
-  );
-  return { model, read: read5, chunk, mutate, settle: settle2, writeMini, writeStep, beginGesture, endGesture, patternKey, applyEdit };
-}
-__name(useGridModel, "useGridModel");
 
 // src/workspace/currentCycle.ts
 var accessor = null;
@@ -40239,202 +40025,174 @@ function readCurrentCycle() {
   }
 }
 __name(readCurrentCycle, "readCurrentCycle");
-
-// src/visualEdit/panels/usePlayingStep.ts
-function cycleToStep(cycle, steps, bars, cols, barSteps) {
-  if (cycle === null || !Number.isFinite(cycle) || steps <= 0 || cols <= 0) return null;
-  const b = bars > 0 ? bars : 1;
-  const phase = (cycle % b + b) % b;
-  if (barSteps && barSteps.length === b) {
-    const bar2 = Math.min(b - 1, Math.floor(phase));
-    const before2 = barSteps.slice(0, bar2).reduce((a, n) => a + n, 0);
-    const step2 = before2 + Math.floor((phase - bar2) * barSteps[bar2]);
-    return Math.max(0, Math.min(cols - 1, step2));
-  }
-  const step = Math.floor(phase / b * steps);
-  return Math.max(0, Math.min(cols - 1, step));
+var CLICK_SLOP_PX = 4;
+function ExtendHandle({ length, gridRef, cellAttr, cols, lastBarCols }) {
+  const selfRef = React28.useRef(null);
+  const [frame, setFrame] = React28.useState(null);
+  const [added, setAdded] = React28.useState(0);
+  const [engaged, setEngaged] = React28.useState(false);
+  const dragRef = React28.useRef(null);
+  const swallowClick = React28.useRef(false);
+  const measure = React28.useCallback(() => {
+    const grid = gridRef.current;
+    const parent = selfRef.current?.offsetParent;
+    if (!grid || !parent || cols < 1) return;
+    const last = grid.querySelectorAll(`[${cellAttr}$=":${cols - 1}"]`);
+    const prev = grid.querySelector(`[${cellAttr}$=":${cols - 2}"]`);
+    if (last.length === 0) return;
+    const p = parent.getBoundingClientRect();
+    const g = grid.getBoundingClientRect();
+    const l = last[0].getBoundingClientRect();
+    const right = Math.max(...Array.from(last, (c) => c.getBoundingClientRect().right));
+    const pitch = prev ? l.left - prev.getBoundingClientRect().left : l.width + 1;
+    const next = {
+      left: right - p.left + parent.scrollLeft + 3,
+      top: g.top - p.top + parent.scrollTop,
+      height: g.height,
+      pitch: Math.max(pitch, 1),
+      maxRight: parent.clientWidth
+    };
+    setFrame(
+      (f) => f && f.left === next.left && f.top === next.top && f.height === next.height && f.pitch === next.pitch && f.maxRight === next.maxRight ? f : next
+    );
+  }, [gridRef, cellAttr, cols]);
+  React28.useLayoutEffect(measure);
+  React28.useEffect(() => {
+    const grid = gridRef.current;
+    if (!grid || typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(() => measure());
+    ro.observe(grid);
+    return () => ro.disconnect();
+  }, [gridRef, measure]);
+  const perBar2 = Math.max(1, lastBarCols ?? Math.round(cols / length.bars));
+  const barsFor = /* @__PURE__ */ __name((n) => Math.ceil(n / perBar2), "barsFor");
+  const verdict = engaged ? length.verdict() : null;
+  const blocked = verdict && !verdict.duplicate.ok ? verdict.duplicate.reason : null;
+  const appendBlocked = verdict && !verdict.append.ok ? verdict.append.reason : null;
+  const onPointerDown = /* @__PURE__ */ __name((e) => {
+    if (e.button !== 0) return;
+    e.preventDefault();
+    e.currentTarget.setPointerCapture(e.pointerId);
+    dragRef.current = { x: e.clientX, moved: false };
+    setAdded(0);
+  }, "onPointerDown");
+  const onPointerMove = /* @__PURE__ */ __name((e) => {
+    const d = dragRef.current;
+    if (!d || !frame) return;
+    const dx = e.clientX - d.x;
+    if (!d.moved && Math.abs(dx) < CLICK_SLOP_PX) return;
+    d.moved = true;
+    setAdded(appendBlocked ? 0 : Math.max(0, Math.floor(dx / frame.pitch + 0.5)));
+  }, "onPointerMove");
+  const onPointerUp = /* @__PURE__ */ __name(() => {
+    const d = dragRef.current;
+    dragRef.current = null;
+    if (!d?.moved) return;
+    swallowClick.current = true;
+    const n = added;
+    setAdded(0);
+    if (n > 0) length.onAddBars(barsFor(n));
+  }, "onPointerUp");
+  const ghostWidth = frame ? added * frame.pitch : 0;
+  const label = blocked ? `Can't continue this pattern: ${blocked}` : "Add a bar that continues the pattern (click) or empty bars (drag)";
+  return /* @__PURE__ */ jsxs(Fragment, { children: [
+    frame && added > 0 && /* @__PURE__ */ jsx(
+      "div",
+      {
+        "data-extend-ghost": added,
+        "aria-hidden": "true",
+        style: {
+          position: "absolute",
+          left: frame.left - 2,
+          top: frame.top,
+          width: ghostWidth,
+          height: frame.height,
+          boxSizing: "border-box",
+          border: "1px dashed var(--accent, #6b6bcb)",
+          borderRadius: 2,
+          background: "rgba(107, 107, 203, 0.10)",
+          pointerEvents: "none"
+        }
+      }
+    ),
+    frame && added > 0 && /* @__PURE__ */ jsx(
+      "div",
+      {
+        role: "status",
+        "data-extend-tip": true,
+        style: {
+          position: "absolute",
+          // under the grid, ending at the handle — or at the panel's edge when a long
+          // drag has carried the handle past it (to its right is the inspector)
+          left: Math.min(frame.left + ghostWidth + 22, frame.maxRight),
+          top: frame.top + frame.height + 6,
+          transform: "translateX(-100%)",
+          whiteSpace: "nowrap",
+          padding: "4px 8px",
+          fontSize: 11,
+          color: "var(--foreground, #e6e6ea)",
+          background: "var(--surface-2, #14142a)",
+          border: "1px solid var(--border, #34345a)",
+          borderRadius: 4,
+          pointerEvents: "none",
+          zIndex: 4
+        },
+        children: `+${added} ${added === 1 ? "step" : "steps"} \u2192 adds ${barsFor(added)} ${barsFor(added) === 1 ? "bar" : "bars"}`
+      }
+    ),
+    /* @__PURE__ */ jsx(
+      "button",
+      {
+        ref: selfRef,
+        type: "button",
+        "data-extend-handle": true,
+        "aria-label": label,
+        title: label,
+        "aria-disabled": blocked && appendBlocked ? "true" : void 0,
+        onPointerEnter: () => setEngaged(true),
+        onPointerLeave: () => setEngaged(false),
+        onFocus: () => setEngaged(true),
+        onBlur: () => setEngaged(false),
+        onPointerDown,
+        onPointerMove,
+        onPointerUp,
+        onPointerCancel: () => {
+          dragRef.current = null;
+          setAdded(0);
+        },
+        onClick: () => {
+          if (swallowClick.current) {
+            swallowClick.current = false;
+            return;
+          }
+          length.onDuplicate();
+        },
+        style: {
+          position: "absolute",
+          left: (frame?.left ?? 0) + ghostWidth,
+          top: frame?.top ?? 0,
+          height: frame?.height ?? 0,
+          width: 22,
+          visibility: frame ? "visible" : "hidden",
+          boxSizing: "border-box",
+          padding: 0,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          borderRadius: 3,
+          border: `1px ${added > 0 ? "solid" : "dashed"} ${added > 0 ? "var(--accent, #6b6bcb)" : "var(--border, #3a3a5a)"}`,
+          background: added > 0 ? "rgba(107, 107, 203, 0.16)" : "transparent",
+          color: "var(--foreground-muted, #9a9ac0)",
+          cursor: blocked && appendBlocked ? "not-allowed" : added > 0 ? "ew-resize" : "pointer",
+          opacity: blocked && appendBlocked ? 0.4 : 1,
+          touchAction: "none"
+        },
+        children: /* @__PURE__ */ jsx("svg", { width: "12", height: "12", viewBox: "0 0 12 12", "aria-hidden": "true", children: /* @__PURE__ */ jsx("path", { d: "M6 1.5v9M1.5 6h9", stroke: "currentColor", strokeWidth: "1.6", strokeLinecap: "round" }) })
+      }
+    )
+  ] });
 }
-__name(cycleToStep, "cycleToStep");
-function stepToCycle(start, steps, bars, barSteps) {
-  const b = bars > 0 ? bars : 1;
-  if (barSteps && barSteps.length === b) {
-    let before2 = 0;
-    for (let bar2 = 0; bar2 < b; bar2++) {
-      if (start < before2 + barSteps[bar2] || bar2 === b - 1) return bar2 + (start - before2) / barSteps[bar2];
-      before2 += barSteps[bar2];
-    }
-  }
-  return steps > 0 ? start / steps * b : 0;
-}
-__name(stepToCycle, "stepToCycle");
-function usePlayingStep(steps, bars, cols, barSteps) {
-  const [step, setStep] = React32.useState(null);
-  const layoutKey = barSteps?.join(",") ?? "";
-  React32.useEffect(() => {
-    let raf = 0;
-    const counts = layoutKey ? layoutKey.split(",").map(Number) : void 0;
-    const tick = /* @__PURE__ */ __name(() => {
-      const next = cycleToStep(readCurrentCycle(), steps, bars, cols, counts);
-      setStep((prev) => prev === next ? prev : next);
-      raf = requestAnimationFrame(tick);
-    }, "tick");
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [steps, bars, cols, layoutKey]);
-  return step;
-}
-__name(usePlayingStep, "usePlayingStep");
-function cycleToColumn(t, steps, bars, barSteps) {
-  const b = bars > 0 ? bars : 1;
-  if (barSteps && barSteps.length === b) {
-    const bar2 = Math.max(0, Math.min(b - 1, Math.floor(t)));
-    const before2 = barSteps.slice(0, bar2).reduce((a, n) => a + n, 0);
-    return before2 + (t - bar2) * barSteps[bar2];
-  }
-  return t / b * steps;
-}
-__name(cycleToColumn, "cycleToColumn");
-
-// src/visualEdit/panels/soundCatalog.ts
-var INSTRUMENTS = [
-  {
-    group: "Synths",
-    options: [
-      { value: "sawtooth", label: "Sawtooth" },
-      { value: "square", label: "Square" },
-      { value: "triangle", label: "Triangle" },
-      { value: "sine", label: "Sine" }
-    ]
-  },
-  {
-    group: "Keys",
-    options: [
-      { value: "piano", label: "Piano" },
-      { value: "gm_epiano1", label: "E-Piano" },
-      { value: "gm_harpsichord", label: "Harpsichord" },
-      { value: "gm_church_organ", label: "Organ" },
-      { value: "gm_vibraphone", label: "Vibraphone" },
-      { value: "gm_marimba", label: "Marimba" }
-    ]
-  },
-  {
-    group: "Strings",
-    options: [
-      { value: "gm_violin", label: "Violin" },
-      { value: "gm_cello", label: "Cello" },
-      { value: "gm_string_ensemble_1", label: "String Ensemble" },
-      { value: "gm_pizzicato_strings", label: "Pizzicato Strings" }
-    ]
-  },
-  {
-    group: "Winds & Brass",
-    options: [
-      { value: "gm_alto_sax", label: "Alto Sax" },
-      { value: "gm_tenor_sax", label: "Tenor Sax" },
-      { value: "gm_flute", label: "Flute" },
-      { value: "gm_clarinet", label: "Clarinet" },
-      { value: "gm_trumpet", label: "Trumpet" },
-      { value: "gm_trombone", label: "Trombone" }
-    ]
-  },
-  {
-    group: "Guitar & Bass",
-    options: [
-      { value: "gm_acoustic_guitar_nylon", label: "Nylon Guitar" },
-      { value: "gm_electric_guitar_clean", label: "Electric Guitar" },
-      { value: "gm_acoustic_bass", label: "Acoustic Bass" },
-      { value: "gm_synth_bass_1", label: "Synth Bass" }
-    ]
-  },
-  {
-    group: "Voice & Pad",
-    options: [
-      { value: "gm_choir_aahs", label: "Choir" },
-      { value: "gm_pad_warm", label: "Warm Pad" },
-      { value: "gm_lead_2_sawtooth", label: "Saw Lead" }
-    ]
-  }
-];
-var DRUM_KITS = [
-  {
-    group: "Roland",
-    options: [
-      { value: "RolandTR808", label: "Roland TR-808" },
-      { value: "RolandTR909", label: "Roland TR-909" },
-      { value: "RolandTR707", label: "Roland TR-707" },
-      { value: "RolandTR727", label: "Roland TR-727" },
-      { value: "RolandTR606", label: "Roland TR-606" },
-      { value: "RolandTR505", label: "Roland TR-505" },
-      { value: "RolandTR626", label: "Roland TR-626" },
-      { value: "RolandCompurhythm1000", label: "Roland CR-1000" },
-      { value: "RolandCompurhythm78", label: "Roland CR-78" },
-      { value: "RolandR8", label: "Roland R-8" }
-    ]
-  },
-  {
-    group: "Yamaha",
-    options: [
-      { value: "YamahaRX5", label: "Yamaha RX5" },
-      { value: "YamahaRX21", label: "Yamaha RX21" },
-      { value: "YamahaRY30", label: "Yamaha RY30" },
-      { value: "YamahaRM50", label: "Yamaha RM50" },
-      { value: "YamahaTG33", label: "Yamaha TG33" }
-    ]
-  },
-  {
-    group: "Akai",
-    options: [
-      { value: "AkaiLinn", label: "Akai Linn" },
-      { value: "AkaiMPC60", label: "Akai MPC60" },
-      { value: "AkaiXR10", label: "Akai XR10" }
-    ]
-  },
-  {
-    group: "Linn",
-    options: [
-      { value: "LinnDrum", label: "LinnDrum" },
-      { value: "LinnLM1", label: "Linn LM-1" },
-      { value: "LinnLM2", label: "Linn LM-2" },
-      { value: "Linn9000", label: "Linn 9000" }
-    ]
-  },
-  {
-    group: "Other classics",
-    options: [
-      { value: "AlesisHR16", label: "Alesis HR-16" },
-      { value: "AlesisSR16", label: "Alesis SR-16" },
-      { value: "BossDR55", label: "Boss DR-55" },
-      { value: "BossDR110", label: "Boss DR-110" },
-      { value: "BossDR550", label: "Boss DR-550" },
-      { value: "CasioRZ1", label: "Casio RZ-1" },
-      { value: "EmuDrumulator", label: "E-mu Drumulator" },
-      { value: "EmuSP12", label: "E-mu SP-12" },
-      { value: "KorgKR55", label: "Korg KR-55" },
-      { value: "KorgMinipops", label: "Korg Mini Pops" },
-      { value: "OberheimDMX", label: "Oberheim DMX" },
-      { value: "SequentialCircuitsDrumtracks", label: "Sequential Drumtraks" },
-      { value: "SimmonsSDS5", label: "Simmons SDS-5" },
-      { value: "RhythmAce", label: "Rhythm Ace" }
-    ]
-  }
-];
-var DRUM_SOUNDS = [
-  { value: "bd", label: "Kick (bd)" },
-  { value: "sd", label: "Snare (sd)" },
-  { value: "rim", label: "Rim (rim)" },
-  { value: "cp", label: "Clap (cp)" },
-  { value: "hh", label: "Hi-Hat (hh)" },
-  { value: "oh", label: "Open Hat (oh)" },
-  { value: "lt", label: "Low Tom (lt)" },
-  { value: "mt", label: "Mid Tom (mt)" },
-  { value: "ht", label: "Hi Tom (ht)" },
-  { value: "cr", label: "Crash (cr)" },
-  { value: "rd", label: "Ride (rd)" },
-  { value: "sh", label: "Shaker (sh)" },
-  { value: "cb", label: "Cowbell (cb)" },
-  { value: "perc", label: "Perc (perc)" },
-  { value: "tb", label: "Tambourine (tb)" }
-];
+__name(ExtendHandle, "ExtendHandle");
 function sharedSteps(m) {
   return m.barSteps ? m.barSteps.length * lcmOf(m.barSteps) : m.steps;
 }
@@ -40497,47 +40255,6 @@ function writtenStepStarts(m) {
   return out;
 }
 __name(writtenStepStarts, "writtenStepStarts");
-function rowBoxes(cells, steps, width, isOn) {
-  const w = width !== void 0 && width > 1 && steps % width === 0 && cells.every((c, i) => i % width === 0 || !isOn(c)) ? width : 1;
-  return Array.from({ length: steps / w }, (_, k) => ({ start: k * w, width: w }));
-}
-__name(rowBoxes, "rowBoxes");
-function boxesPlaceNotes(lanes, boxes, isOn, placeable) {
-  let asked2 = 0;
-  for (let li = 0; li < lanes.length; li++)
-    for (const b of boxes[li] ?? []) {
-      if (isOn(lanes[li].cells[b.start])) continue;
-      asked2++;
-      if (placeable[li]?.[b.start]) return true;
-    }
-  return asked2 === 0;
-}
-__name(boxesPlaceNotes, "boxesPlaceNotes");
-function groupBoxesBySteps(boxes, starts2, steps, owners2) {
-  const alone = /* @__PURE__ */ __name(() => boxes.map((b) => ({ from: b.start, to: b.start + b.width, boxes: [b], plain: true })), "alone");
-  if (!starts2 || starts2.length === 0) return alone();
-  const edges2 = [.../* @__PURE__ */ new Set([...starts2, steps])].filter((c) => c >= 0 && c <= steps).sort((a, b) => a - b);
-  if (edges2[0] !== 0) edges2.unshift(0);
-  const out = [];
-  let k = 0;
-  for (let i = 0; i + 1 < edges2.length; i++) {
-    const [from, to] = [edges2[i], edges2[i + 1]];
-    const inStep = [];
-    while (k < boxes.length && boxes[k].start < to) {
-      if (boxes[k].start < from || boxes[k].start + boxes[k].width > to) return alone();
-      inStep.push(boxes[k++]);
-    }
-    if (inStep.length === 0) continue;
-    let plain = true;
-    for (const owner of owners2) {
-      const first = owner(from);
-      for (let c = from + 1; c < to && plain; c++) plain = owner(c) === first;
-    }
-    out.push({ from, to, boxes: inStep, plain });
-  }
-  return k === boxes.length ? out : alone();
-}
-__name(groupBoxesBySteps, "groupBoxesBySteps");
 function linesModel(shown, read5) {
   if (!read5 || read5.steps !== shown.steps || (read5.bars ?? 1) !== (shown.bars ?? 1)) return shown;
   return (read5.barSteps ?? []).join() === (shown.barSteps ?? []).join() ? read5 : shown;
@@ -40600,7 +40317,7 @@ function fitLabels(boxes) {
 }
 __name(fitLabels, "fitLabels");
 function useRulerFit(rulerRef, labelAttr) {
-  const fit = React32.useCallback(() => {
+  const fit = React28.useCallback(() => {
     const root = rulerRef.current;
     if (!root) return;
     const els = [...root.querySelectorAll(`[${labelAttr}]`)];
@@ -40617,10 +40334,10 @@ function useRulerFit(rulerRef, labelAttr) {
 }
 __name(useRulerFit, "useRulerFit");
 function useLayoutFollow(ref, run) {
-  const runRef = React32.useRef(run);
+  const runRef = React28.useRef(run);
   runRef.current = run;
-  const observed = React32.useRef(null);
-  React32.useLayoutEffect(() => {
+  const observed = React28.useRef(null);
+  React28.useLayoutEffect(() => {
     runRef.current();
     const el = ref.current;
     if (observed.current?.el === el) return;
@@ -40631,7 +40348,7 @@ function useLayoutFollow(ref, run) {
     ro.observe(el);
     observed.current = { el, ro };
   });
-  React32.useEffect(() => () => observed.current?.ro.disconnect(), []);
+  React28.useEffect(() => () => observed.current?.ro.disconnect(), []);
 }
 __name(useLayoutFollow, "useLayoutFollow");
 
@@ -40795,51 +40512,6 @@ function onColumns(nodes, start, per) {
   return out;
 }
 __name(onColumns, "onColumns");
-function treeStarts(row, sound, out) {
-  for (const s of row.steps) {
-    if (s.name === sound) {
-      for (const h of s.hits) if (cmp(h.begin, ZERO2) >= 0 && cmp(h.begin, ONE2) < 0) out.push(h.begin);
-    }
-    for (const r of s.rows ?? []) treeStarts(r, sound, out);
-  }
-}
-__name(treeStarts, "treeStarts");
-function laneSteps(model, trees, lane) {
-  const r = laneStepsOrWhy(model, trees, lane);
-  return typeof r === "string" ? null : r;
-}
-__name(laneSteps, "laneSteps");
-function laneStepsOrWhy(model, trees, lane) {
-  const bars = model.bars ?? 1;
-  if (trees.length !== bars) return "bar-count";
-  const l = model.lanes[lane];
-  const out = [];
-  for (let b = 0; b < bars; b++) {
-    const d = laneDivisions(trees[b], l);
-    if (!d.ok) return d.why;
-    const { start, per } = barColumns(model, b);
-    const written = writtenSteps(d.row, l.sound);
-    if (edges(written).some((f) => columnOf(f, start, per) === null)) return "off-grid";
-    const steps = settle(written);
-    if (!steps) return "does-not-tile";
-    const nodes = onColumns(steps, start, per);
-    if (!nodes) return "off-grid";
-    const begins = [];
-    treeStarts(d.row, l.sound, begins);
-    const starts2 = /* @__PURE__ */ new Set();
-    for (const f of begins) {
-      const c = columnOf(f, start, per);
-      if (c === null) return "off-grid";
-      starts2.add(c);
-    }
-    for (let c = start; c < start + per; c++) {
-      if (!!l.cells[c] !== starts2.has(c)) return "cells-differ";
-    }
-    out.push(...nodes);
-  }
-  return out;
-}
-__name(laneStepsOrWhy, "laneStepsOrWhy");
 function partStepsOrWhy(model, trees, part) {
   const bars = model.bars ?? 1;
   if (trees.length !== bars) return "bar-count";
@@ -40903,23 +40575,6 @@ function stepAddressAtPlace(trees, lane, bar2, at) {
   return visit(d.row) ?? "inside-a-step";
 }
 __name(stepAddressAtPlace, "stepAddressAtPlace");
-function placeOfColumn(m, col) {
-  const bars = m.bars ?? 1;
-  for (let b = 0; b < bars; b++) {
-    const { start, per } = barColumns(m, b);
-    if (col >= start && col < start + per) return { bar: b, at: Number.isInteger(per) ? frac(col - start, per) : { n: col - start, d: per } };
-  }
-  return null;
-}
-__name(placeOfColumn, "placeOfColumn");
-function stepAddressAt(model, trees, lane, col) {
-  if (trees.length !== (model.bars ?? 1)) return "bar-count";
-  const l = model.lanes[lane];
-  if (!l) return "lane-part-missing";
-  const place = placeOfColumn(model, col);
-  return place ? stepAddressAtPlace(trees, l, place.bar, place.at) : "inside-a-step";
-}
-__name(stepAddressAt, "stepAddressAt");
 function splitAddressAtPlace(trees, lane, bar2, at) {
   const tree = trees[bar2];
   if (!tree) return null;
@@ -40944,27 +40599,6 @@ function splitAddressAtPlace(trees, lane, bar2, at) {
   return visit(d.row);
 }
 __name(splitAddressAtPlace, "splitAddressAtPlace");
-function splitAddressAt(model, trees, lane, col) {
-  if (trees.length !== (model.bars ?? 1)) return null;
-  const l = model.lanes[lane];
-  const place = l ? placeOfColumn(model, col) : null;
-  return l && place ? splitAddressAtPlace(trees, l, place.bar, place.at) : null;
-}
-__name(splitAddressAt, "splitAddressAt");
-function leafStops(nodes) {
-  const out = [];
-  const walk5 = /* @__PURE__ */ __name((n) => {
-    if (n.children) n.children.forEach(walk5);
-    else out.push(n.from);
-  }, "walk");
-  nodes.forEach(walk5);
-  return out;
-}
-__name(leafStops, "leafStops");
-function groupStops(g) {
-  return g.plain ? [g.from] : g.boxes.map((b) => b.start);
-}
-__name(groupStops, "groupStops");
 function openStarts(drawn, out = /* @__PURE__ */ new Map()) {
   for (const n of drawn) {
     if (!out.has(n.from) || out.get(n.from) > n.depth) out.set(n.from, n.depth);
@@ -41008,86 +40642,6 @@ function zoomRuler(model, drawn) {
   return out;
 }
 __name(zoomRuler, "zoomRuler");
-var ZOOM_LEVELS = [1, 1.5, 2, 3, 4, 6, 8, 12, 16];
-var CHROME_PX = 16 + 16 + 28 + 104;
-function useGridZoom(scrollRef, enabled, mounted2, trackRef) {
-  const [index, setIndex] = React32.useState(0);
-  const [avail, setAvail] = React32.useState(null);
-  const indexRef = React32.useRef(index);
-  indexRef.current = index;
-  React32.useLayoutEffect(() => {
-    const el = trackRef?.current ?? scrollRef.current;
-    if (!el || !enabled) return;
-    const measure = /* @__PURE__ */ __name(() => {
-      const w = trackRef?.current ? el.clientWidth : el.clientWidth - CHROME_PX;
-      setAvail(w >= 50 ? w : null);
-    }, "measure");
-    measure();
-    const ro = new ResizeObserver(measure);
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, [scrollRef, trackRef, enabled, mounted2]);
-  const go = React32.useCallback(
-    (next, x) => {
-      const el = scrollRef.current;
-      const from = ZOOM_LEVELS[indexRef.current];
-      const to = ZOOM_LEVELS[next];
-      if (next === indexRef.current) return;
-      setIndex(next);
-      if (!el) return;
-      const before2 = el.scrollLeft;
-      requestAnimationFrame(() => {
-        el.scrollLeft = Math.max(0, (before2 + x) * (to / from) - x);
-      });
-    },
-    [scrollRef]
-  );
-  React32.useEffect(() => {
-    const el = scrollRef.current;
-    if (!el || !enabled) return;
-    const onWheel = /* @__PURE__ */ __name((e) => {
-      if (!(e.ctrlKey || e.metaKey) || e.deltaY === 0) return;
-      e.preventDefault();
-      const at = indexRef.current;
-      const next = Math.min(ZOOM_LEVELS.length - 1, Math.max(0, at + (e.deltaY < 0 ? 1 : -1)));
-      go(next, e.clientX - el.getBoundingClientRect().left);
-    }, "onWheel");
-    el.addEventListener("wheel", onWheel, { passive: false });
-    return () => el.removeEventListener("wheel", onWheel);
-  }, [scrollRef, enabled, mounted2, go]);
-  return {
-    level: enabled ? ZOOM_LEVELS[index] : 1,
-    avail: enabled ? avail : null,
-    zoomIn: /* @__PURE__ */ __name(() => go(Math.min(ZOOM_LEVELS.length - 1, indexRef.current + 1), 0), "zoomIn"),
-    zoomOut: /* @__PURE__ */ __name(() => go(Math.max(0, indexRef.current - 1), 0), "zoomOut"),
-    canIn: index < ZOOM_LEVELS.length - 1,
-    canOut: index > 0
-  };
-}
-__name(useGridZoom, "useGridZoom");
-var button = {
-  width: 18,
-  height: 18,
-  padding: 0,
-  lineHeight: "16px",
-  fontSize: 12,
-  borderRadius: 3,
-  border: "1px solid var(--border, #3a3a42)",
-  background: "transparent",
-  color: "var(--foreground-muted, #a0a0aa)",
-  cursor: "pointer"
-};
-function GridZoomControl({ zoom }) {
-  return /* @__PURE__ */ jsxs("div", { "data-grid-zoom": true, style: { display: "flex", alignItems: "center", gap: 4, fontSize: 10, color: "var(--foreground-muted, #a0a0aa)" }, children: [
-    /* @__PURE__ */ jsx("button", { type: "button", "aria-label": "zoom out", title: "Zoom out (\u2318/Ctrl + scroll)", "data-grid-zoom-out": true, disabled: !zoom.canOut, onClick: zoom.zoomOut, style: { ...button, opacity: zoom.canOut ? 1 : 0.4 }, children: "\u2212" }),
-    /* @__PURE__ */ jsxs("span", { "data-grid-zoom-level": true, style: { minWidth: 24, textAlign: "center", fontVariantNumeric: "tabular-nums" }, children: [
-      zoom.level,
-      "\xD7"
-    ] }),
-    /* @__PURE__ */ jsx("button", { type: "button", "aria-label": "zoom in", title: "Zoom in (\u2318/Ctrl + scroll)", "data-grid-zoom-in": true, disabled: !zoom.canIn, onClick: zoom.zoomIn, style: { ...button, opacity: zoom.canIn ? 1 : 0.4 }, children: "+" })
-  ] });
-}
-__name(GridZoomControl, "GridZoomControl");
 function perText(fn, keep = 16) {
   const kept = /* @__PURE__ */ new Map();
   const f = /* @__PURE__ */ __name(((text) => {
@@ -41103,9 +40657,9 @@ function perText(fn, keep = 16) {
 __name(perText, "perText");
 var DEFER_MS = 250;
 function useDeferredPerText(text, f, delayMs = DEFER_MS) {
-  const [last, setLast] = React32.useState(null);
+  const [last, setLast] = React28.useState(null);
   const kept = text === null ? void 0 : f.cached(text);
-  React32.useEffect(() => {
+  React28.useEffect(() => {
     if (text === null || kept !== void 0) return;
     const id = setTimeout(() => setLast({ text, value: f(text) }), delayMs);
     return () => clearTimeout(id);
@@ -41199,7 +40753,7 @@ function treeGridFrom(probed, silent = "refused") {
 }
 __name(treeGridFrom, "treeGridFrom");
 var NOT_A_GRID = /* @__PURE__ */ new Set(["wrong-surface", "no-note-content", "mixed-pitch-domain", "escaped-source"]);
-var lookOnlyTreeGrid = perText(lookOnlyTreeGridUncached);
+perText(lookOnlyTreeGridUncached);
 function lookOnlyTreeGridUncached(mini) {
   const g = parseStepGrid(mini);
   if (g.ok || g.lookOnly) return null;
@@ -41276,1227 +40830,219 @@ function treePlayhead(cycle, bars) {
   return (cycle % bars + bars) % bars;
 }
 __name(treePlayhead, "treePlayhead");
-function emptyMasterChunk(doc) {
-  const pos = doc.length;
-  return {
-    statementRange: [pos, pos],
-    statementText: "",
-    exprRange: [pos, pos],
-    label: null,
-    headFn: null,
-    miniRange: null,
-    miniString: null,
-    miniVia: null,
-    miniAnchor: null,
-    chain: [{ name: "x", args: [], range: [pos, pos] }],
-    type: "knobs",
-    nested: false
-  };
-}
-__name(emptyMasterChunk, "emptyMasterChunk");
-function deriveMasterChunk(doc) {
-  const line = detectMasterAudioAll(doc);
-  return line ? adaptMasterChunk(doc, line) : emptyMasterChunk(doc);
-}
-__name(deriveMasterChunk, "deriveMasterChunk");
-var EMPTY_DERIVED = {
-  strips: [],
-  chunks: [],
-  masterGain: { value: 1, foreign: false },
-  masterMuted: false,
-  masterChunk: emptyMasterChunk("")
-};
-function jumpCursorToTrack(editor, model, trackOffset, lastJumpRef) {
-  try {
-    const pos = model.getPositionAt?.(trackOffset);
-    if (!pos) return;
-    const changed = lastJumpRef.current !== trackOffset;
-    const focuses = revealTakesFocus();
-    if (changed || focuses && !editor.hasTextFocus?.()) {
-      editor.setPosition?.(pos);
-      editor.revealLineInCenter?.(pos.lineNumber);
-      if (focuses) editor.focus?.();
-    }
-    lastJumpRef.current = trackOffset;
-  } catch {
-  }
-}
-__name(jumpCursorToTrack, "jumpCursorToTrack");
-function useMixerModel() {
-  const { editor, editorRef, writerRef: writebackRef } = useActiveWriter();
-  const [derived, setDerived] = React32.useState(EMPTY_DERIVED);
-  const lastJumpRef = React32.useRef(null);
-  React32.useEffect(() => {
-    lastJumpRef.current = null;
-  }, [editor]);
-  React32.useEffect(() => {
-    if (!editor) {
-      setDerived(EMPTY_DERIVED);
-      return;
-    }
-    const rederive = /* @__PURE__ */ __name(() => {
-      const model2 = editor.getModel?.();
-      if (!model2) {
-        setDerived(EMPTY_DERIVED);
-        return;
-      }
-      const value = model2.getValue();
-      const allChunks = detectAllChunks(value);
-      const strips = buildStripModels(allChunks, value);
-      setDerived({
-        strips,
-        chunks: strips.map((s) => allChunks[s.index]),
-        masterGain: readMasterGain(value),
-        masterMuted: readMasterMute(value),
-        masterChunk: deriveMasterChunk(value)
-      });
-    }, "rederive");
-    rederive();
-    const model = editor.getModel?.();
-    const sub2 = model?.onDidChangeContent?.(rederive);
-    return () => sub2?.dispose?.();
-  }, [editor]);
-  const applyToStrip = React32.useCallback(
-    (id, mutate) => {
-      const ed = editorRef.current;
-      const wb = writebackRef.current;
-      if (!ed || !wb) return;
-      const model = ed.getModel?.();
-      if (!model) return;
-      const doc = model.getValue();
-      const chunks = detectAllChunks(doc);
-      const strip = buildStripModels(chunks, doc).find((s) => s.id === id);
-      if (!strip) return;
-      const fresh = chunks[strip.index];
-      const trackOffset = fresh.statementRange[0];
-      mutate(fresh, wb);
-      jumpCursorToTrack(ed, model, trackOffset, lastJumpRef);
-    },
-    []
-  );
-  const applyToStripAt = React32.useCallback(
-    (anchor, mutate) => {
-      const ed = editorRef.current;
-      const wb = writebackRef.current;
-      if (!ed || !wb) return;
-      const model = ed.getModel?.();
-      if (!model) return;
-      const doc = model.getValue();
-      const fresh = detectAllChunks(doc).find((c) => c.statementRange[0] === anchor);
-      if (!fresh) return;
-      mutate(fresh, wb, doc);
-      jumpCursorToTrack(ed, model, anchor, lastJumpRef);
-    },
-    []
-  );
-  const applyToMaster = React32.useCallback(
-    (mutate) => {
-      const ed = editorRef.current;
-      const wb = writebackRef.current;
-      if (!ed || !wb) return;
-      const model = ed.getModel?.();
-      if (!model) return;
-      mutate(model.getValue(), wb);
-    },
-    []
-  );
-  const applyToMasterChunk = React32.useCallback(
-    (mutate) => {
-      const ed = editorRef.current;
-      const wb = writebackRef.current;
-      if (!ed || !wb) return;
-      const model = ed.getModel?.();
-      if (!model) return;
-      const doc = model.getValue();
-      const line = detectMasterAudioAll(doc);
-      if (line) {
-        mutate(adaptMasterChunk(doc, line), wb);
-        return;
-      }
-      const base = masterAudioLineEdit(doc);
-      if (!base) return;
-      openGesture(wb);
-      commit(wb, base, "mixer");
-      const next = model.getValue();
-      const fresh = detectMasterAudioAll(next);
-      if (fresh) mutate(adaptMasterChunk(next, fresh), wb);
-      closeGesture(wb);
-    },
-    []
-  );
-  const beginGesture = React32.useCallback(() => openGesture(writebackRef.current), [writebackRef]);
-  const endGesture = React32.useCallback(() => closeGesture(writebackRef.current), [writebackRef]);
-  const [selectedId, setSelectedId] = React32.useState(null);
-  const stripsRef = React32.useRef(EMPTY_DERIVED.strips);
-  stripsRef.current = derived.strips;
-  React32.useEffect(() => {
-    if (!editor) {
-      setSelectedId(null);
-      return;
-    }
-    const model = editor.getModel?.();
-    if (!model) {
-      setSelectedId(null);
-      return;
-    }
-    const recompute = /* @__PURE__ */ __name(() => {
-      try {
-        const pos = editor.getPosition?.();
-        if (!pos) {
-          setSelectedId(null);
-          return;
-        }
-        const off = model.getOffsetAt(pos);
-        const sel = stripsRef.current.find(
-          (s) => off >= s.statementRange[0] && off <= s.statementRange[1]
-        )?.id ?? null;
-        setSelectedId((prev) => prev === sel ? prev : sel);
-      } catch {
-      }
-    }, "recompute");
-    recompute();
-    const sub2 = editor.onDidChangeCursorPosition?.(recompute);
-    return () => sub2?.dispose?.();
-  }, [editor, derived.strips]);
-  const selectTrack = React32.useCallback((id) => {
-    const ed = editorRef.current;
-    if (!ed) return;
-    const model = ed.getModel?.();
-    if (!model) return;
-    const strip = buildStripModels(detectAllChunks(model.getValue()), model.getValue()).find((s) => s.id === id);
-    if (!strip) return;
-    jumpCursorToTrack(ed, model, strip.statementRange[0], lastJumpRef);
-  }, []);
-  return {
-    strips: derived.strips,
-    chunks: derived.chunks,
-    applyToStrip,
-    applyToStripAt,
-    masterGain: derived.masterGain,
-    masterMuted: derived.masterMuted,
-    masterChunk: derived.masterChunk,
-    applyToMaster,
-    applyToMasterChunk,
-    beginGesture,
-    endGesture,
-    selectedId,
-    selectTrack
-  };
-}
-__name(useMixerModel, "useMixerModel");
-function StripColorPopover({
-  anchorRect,
-  currentColor,
-  onPick,
-  onReset,
-  onClose
-}) {
-  const ref = React32.useRef(null);
-  React32.useEffect(() => {
-    const onDown = /* @__PURE__ */ __name((e) => {
-      if (ref.current && !ref.current.contains(e.target)) onClose();
-    }, "onDown");
-    const onKey = /* @__PURE__ */ __name((e) => {
-      if (e.key === "Escape") onClose();
-    }, "onKey");
-    const onReflow = /* @__PURE__ */ __name(() => onClose(), "onReflow");
-    const t = setTimeout(() => document.addEventListener("mousedown", onDown), 0);
-    document.addEventListener("keydown", onKey);
-    window.addEventListener("scroll", onReflow, true);
-    window.addEventListener("resize", onReflow);
-    return () => {
-      clearTimeout(t);
-      document.removeEventListener("mousedown", onDown);
-      document.removeEventListener("keydown", onKey);
-      window.removeEventListener("scroll", onReflow, true);
-      window.removeEventListener("resize", onReflow);
-    };
-  }, [onClose]);
-  const POPOVER_WIDTH2 = 8 * 16 + 7 * 4 + 12;
-  const left = typeof window !== "undefined" ? Math.max(8, Math.min(window.innerWidth - 8 - POPOVER_WIDTH2, anchorRect.left)) : anchorRect.left;
-  const top = anchorRect.bottom + 4;
-  const customColor = currentColor && !TRACK_PALETTE_32.includes(currentColor) ? currentColor : "#888888";
-  if (typeof document === "undefined") return null;
-  return createPortal(
-    /* @__PURE__ */ jsxs(
-      "div",
-      {
-        ref,
-        "data-mixer-strip-color-popover": true,
-        role: "dialog",
-        "aria-label": "Pick track color",
-        style: {
-          position: "fixed",
-          top,
-          left,
-          zIndex: 1e3,
-          background: "var(--background-elevated, #1a1a1a)",
-          border: "1px solid var(--border, #333)",
-          padding: 6,
-          borderRadius: 4,
-          display: "flex",
-          flexDirection: "column",
-          gap: 6,
-          boxShadow: "0 12px 40px rgba(0, 0, 0, 0.45)"
-        },
-        children: [
-          /* @__PURE__ */ jsx("div", { style: { display: "grid", gridTemplateColumns: "repeat(8, 16px)", gridGap: 4 }, children: TRACK_PALETTE_32.map((color) => {
-            const isCurrent = color === currentColor;
-            return /* @__PURE__ */ jsx(
-              "button",
-              {
-                type: "button",
-                "data-mixer-strip-swatch": true,
-                "data-color": color,
-                "aria-label": `Color ${color}`,
-                "aria-current": isCurrent ? "true" : void 0,
-                onClick: () => {
-                  onPick(color);
-                  onClose();
-                },
-                style: {
-                  width: 16,
-                  height: 16,
-                  padding: 0,
-                  border: isCurrent ? "2px solid white" : "1px solid rgba(255,255,255,0.18)",
-                  background: color,
-                  cursor: "pointer",
-                  borderRadius: 3,
-                  boxSizing: "border-box"
-                }
-              },
-              color
-            );
-          }) }),
-          /* @__PURE__ */ jsxs(
-            "div",
-            {
-              style: {
-                display: "flex",
-                alignItems: "center",
-                gap: 6,
-                paddingTop: 4,
-                borderTop: "1px solid var(--border, rgba(255,255,255,0.12))",
-                fontSize: 11,
-                color: "var(--foreground-muted, rgba(255,255,255,0.55))"
-              },
-              children: [
-                /* @__PURE__ */ jsx("label", { htmlFor: "mixer-strip-custom-color", style: { flex: 1, cursor: "pointer" }, children: "Custom" }),
-                onReset && /* @__PURE__ */ jsx(
-                  "button",
-                  {
-                    type: "button",
-                    "data-mixer-strip-color-reset": true,
-                    "aria-label": "Reset to default colour",
-                    title: "Reset to the default palette colour",
-                    onClick: () => {
-                      onReset();
-                      onClose();
-                    },
-                    style: {
-                      padding: "1px 6px",
-                      fontSize: 10,
-                      border: "1px solid var(--border, rgba(255,255,255,0.18))",
-                      borderRadius: 3,
-                      background: "transparent",
-                      color: "inherit",
-                      cursor: "pointer"
-                    },
-                    children: "Default"
-                  }
-                ),
-                /* @__PURE__ */ jsx(
-                  "input",
-                  {
-                    id: "mixer-strip-custom-color",
-                    type: "color",
-                    "data-mixer-strip-custom-color": true,
-                    "aria-label": "Custom track color",
-                    defaultValue: customColor,
-                    onChange: (e) => onPick(e.currentTarget.value),
-                    style: {
-                      width: 28,
-                      height: 18,
-                      padding: 0,
-                      border: "1px solid var(--border, rgba(255,255,255,0.18))",
-                      borderRadius: 3,
-                      background: "transparent",
-                      cursor: "pointer"
-                    }
-                  }
-                )
-              ]
-            }
-          )
-        ]
-      }
-    ),
-    document.body
-  );
-}
-__name(StripColorPopover, "StripColorPopover");
-function PatternTrackChip() {
-  const { chunk } = useActiveChunk();
-  const { strips, applyToStripAt } = useMixerModel();
-  const [fileId, setFileId] = React32.useState(() => getActiveFileId());
-  React32.useEffect(() => onActiveEditorChange(() => setFileId(getActiveFileId())), []);
-  const trackMeta = useTrackMetaMap(fileId ?? void 0);
-  const [colorAnchor, setColorAnchor] = React32.useState(null);
-  const [renaming, setRenaming] = React32.useState(false);
-  const settledRef = React32.useRef(false);
-  const openRename = /* @__PURE__ */ __name(() => {
-    settledRef.current = false;
-    setRenaming(true);
-  }, "openRename");
-  const cancelRename = /* @__PURE__ */ __name(() => {
-    settledRef.current = true;
-    setRenaming(false);
-  }, "cancelRename");
-  const anchor = chunk ? chunk.statementRange[0] : null;
-  const strip = anchor != null ? stripContainingOffset(strips, anchor) : void 0;
-  if (!strip) return null;
-  const customColor = trackMeta.get(strip.name)?.color;
-  const dotColor = trackIdentity(strip.name, customColor).color;
-  const bareLabel = strip.label ?? "";
-  const renameSeed = bareLabel !== "" && bareLabel !== "$" ? bareLabel : "";
-  const commitRename = /* @__PURE__ */ __name((raw) => {
-    if (settledRef.current) return;
-    settledRef.current = true;
-    setRenaming(false);
-    const v = raw.trim();
-    if (!v) return;
-    applyToStripAt(strip.statementRange[0], (fresh, wb, doc) => {
-      const taken = new Set(otherTrackNames(doc, fresh.statementRange[0]));
-      if (commit(wb, renameEdit(fresh, v, taken), "rename") !== "written") return;
-      if (fileId) {
-        const prevColor = getTrackMeta(fileId, strip.name).color;
-        if (prevColor && strip.name !== v) {
-          setTrackMeta(fileId, v, { color: prevColor });
-          setTrackMeta(fileId, strip.name, { color: void 0 });
-        }
-      }
-    });
-  }, "commitRename");
-  return /* @__PURE__ */ jsxs(
-    "div",
-    {
-      "data-pattern-track-chip": true,
-      style: {
-        display: "flex",
-        alignItems: "center",
-        gap: 5,
-        minWidth: 0,
-        padding: "3px 8px",
-        background: "var(--surface, #14142a)",
-        border: "1px solid var(--border, #2a2a4a)",
-        borderRadius: "0 0 6px 0",
-        boxShadow: "0 1px 3px rgba(0,0,0,0.35)",
-        fontFamily: 'system-ui, -apple-system, "Segoe UI", sans-serif'
-      },
-      children: [
-        fileId ? /* @__PURE__ */ jsx(
-          "button",
-          {
-            type: "button",
-            "data-pattern-track-dot": true,
-            "aria-label": `Change colour of ${strip.shownName}`,
-            title: `${strip.shownName} \u2014 click to change colour`,
-            onClick: (e) => setColorAnchor(e.currentTarget.getBoundingClientRect()),
-            style: {
-              width: 9,
-              height: 9,
-              padding: 0,
-              border: "none",
-              borderRadius: "50%",
-              background: dotColor,
-              flexShrink: 0,
-              cursor: "pointer"
-            }
-          }
-        ) : /* @__PURE__ */ jsx(
-          "span",
-          {
-            "data-pattern-track-dot": true,
-            style: { width: 9, height: 9, borderRadius: "50%", background: dotColor, flexShrink: 0 }
-          }
-        ),
-        colorAnchor && fileId && /* @__PURE__ */ jsx(
-          StripColorPopover,
-          {
-            anchorRect: colorAnchor,
-            currentColor: dotColor,
-            onPick: (color) => setTrackMeta(fileId, strip.name, { color }),
-            onReset: () => setTrackMeta(fileId, strip.name, { color: void 0 }),
-            onClose: () => setColorAnchor(null)
-          }
-        ),
-        renaming ? /* @__PURE__ */ jsx(
-          "input",
-          {
-            "data-pattern-track-rename": true,
-            autoFocus: true,
-            defaultValue: renameSeed,
-            placeholder: "name this track",
-            spellCheck: false,
-            onFocus: (e) => e.currentTarget.select(),
-            onKeyDown: (e) => {
-              if (e.key === "Enter") {
-                e.preventDefault();
-                commitRename(e.currentTarget.value);
-              } else if (e.key === "Escape") {
-                e.preventDefault();
-                cancelRename();
-              }
-              e.stopPropagation();
-            },
-            onBlur: (e) => commitRename(e.currentTarget.value),
-            style: {
-              minWidth: 0,
-              width: 96,
-              fontSize: 11,
-              fontWeight: 600,
-              fontFamily: "inherit",
-              color: "var(--foreground, #e6e6ea)",
-              background: "rgba(255,255,255,0.08)",
-              border: "1px solid rgba(255,255,255,0.25)",
-              borderRadius: 3,
-              padding: "0 3px",
-              outline: "none"
-            }
-          }
-        ) : /* @__PURE__ */ jsx(
-          "span",
-          {
-            "data-pattern-track-name": true,
-            title: `${strip.shownName} \u2014 double-click to rename`,
-            onDoubleClick: openRename,
-            style: {
-              fontSize: 11,
-              fontWeight: 600,
-              color: "var(--foreground, #e6e6ea)",
-              maxWidth: 160,
-              overflow: "hidden",
-              textOverflow: "ellipsis",
-              whiteSpace: "nowrap",
-              cursor: "text"
-            },
-            children: strip.shownName
-          }
-        )
-      ]
-    }
-  );
-}
-__name(PatternTrackChip, "PatternTrackChip");
-var PHONE_STEP_MIN = 40;
-var PHONE_RULER_HEIGHT = 44;
-function usePhoneGrid() {
-  const layout = usePhoneLayout();
-  return { phone: layout !== "none", upright: layout === "upright" };
-}
-__name(usePhoneGrid, "usePhoneGrid");
-var ALL_IN_VIEW = { start: 0, end: 1, more: false };
-function gridInView(scrollLeft, clientWidth, scrollWidth) {
-  if (!(scrollWidth > 0) || !(clientWidth > 0) || scrollWidth <= clientWidth + 1) return ALL_IN_VIEW;
-  const start = Math.max(0, Math.min(1, scrollLeft / scrollWidth));
-  const end = Math.max(start, Math.min(1, (scrollLeft + clientWidth) / scrollWidth));
-  return { start, end, more: true };
-}
-__name(gridInView, "gridInView");
-function useRulerPan(scrollRef, enabled) {
-  const [inView, setInView] = React32.useState(ALL_IN_VIEW);
-  const [viewWidth, setViewWidth] = React32.useState(0);
-  const [scroller, setScroller] = React32.useState(null);
-  const read5 = React32.useCallback(() => {
-    const sc = scrollRef.current;
-    const next = enabled && sc ? gridInView(sc.scrollLeft, sc.clientWidth, sc.scrollWidth) : ALL_IN_VIEW;
-    setInView((prev) => prev.start === next.start && prev.end === next.end && prev.more === next.more ? prev : next);
-    setViewWidth(enabled && sc ? sc.clientWidth : 0);
-  }, [scrollRef, enabled]);
-  React32.useLayoutEffect(() => {
-    if (scrollRef.current !== scroller) setScroller(scrollRef.current);
-    read5();
-  });
-  React32.useEffect(() => {
-    if (!enabled || !scroller) return;
-    scroller.addEventListener("scroll", read5, { passive: true });
-    window.addEventListener("resize", read5);
-    const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(read5) : null;
-    observer?.observe(scroller);
-    return () => {
-      scroller.removeEventListener("scroll", read5);
-      window.removeEventListener("resize", read5);
-      observer?.disconnect();
-    };
-  }, [enabled, scroller, read5]);
-  const onPointerDown = React32.useCallback(
-    (e) => {
-      const sc = scrollRef.current;
-      if (!sc) return;
-      if (e.pointerType === "mouse" && e.button !== 0) return;
-      e.preventDefault();
-      const pointerId = e.pointerId;
-      const startX = e.clientX;
-      const startLeft = sc.scrollLeft;
-      const move = /* @__PURE__ */ __name((ev) => {
-        if (ev.pointerId !== pointerId) return;
-        sc.scrollLeft = startLeft - (ev.clientX - startX);
-      }, "move");
-      const end = /* @__PURE__ */ __name((ev) => {
-        if (ev.pointerId !== pointerId) return;
-        window.removeEventListener("pointermove", move);
-        window.removeEventListener("pointerup", end);
-        window.removeEventListener("pointercancel", end);
-      }, "end");
-      window.addEventListener("pointermove", move);
-      window.addEventListener("pointerup", end);
-      window.addEventListener("pointercancel", end);
-    },
-    [scrollRef]
-  );
-  return { handlers: enabled ? { onPointerDown } : {}, inView, viewWidth };
-}
-__name(useRulerPan, "useRulerPan");
-var PHONE_GRID_WIDTH = { width: "max-content", minWidth: "100%" };
-function InViewBar({ inView, width }) {
-  return /* @__PURE__ */ jsx(
-    "div",
-    {
-      "data-grid-in-view": true,
-      "data-more": inView.more ? "true" : "false",
-      "aria-hidden": "true",
-      style: {
-        position: "absolute",
-        left: 0,
-        width: Math.max(0, width),
-        top: 6,
-        height: 3,
-        borderRadius: 2,
-        // drawn only when there is something out of view to point at
-        background: inView.more ? "var(--border, #3a3a42)" : "transparent",
-        pointerEvents: "none"
-      },
-      children: /* @__PURE__ */ jsx(
-        "div",
-        {
-          "data-grid-in-view-part": true,
-          style: {
-            position: "absolute",
-            top: 0,
-            bottom: 0,
-            left: `${inView.start * 100}%`,
-            width: `${(inView.end - inView.start) * 100}%`,
-            borderRadius: 2,
-            background: inView.more ? "var(--accent, #8b5cf6)" : "transparent"
-          }
-        }
-      )
-    }
-  );
-}
-__name(InViewBar, "InViewBar");
-function TurnHint({ show }) {
-  if (!show) return null;
-  return /* @__PURE__ */ jsx("span", { "data-grid-turn-hint": true, style: { fontSize: 11, color: "var(--foreground-muted, #a0a0aa)", whiteSpace: "nowrap" }, children: "Drag the numbers, or turn the phone" });
-}
-__name(TurnHint, "TurnHint");
-var BAR_GAP = 8;
-var NAME_PX = 96;
-var ROW_PX = 22;
-function outline(depth) {
-  if (depth <= 1) return "1px solid var(--border, #3a3a42)";
-  if (depth === 2) return "1px solid color-mix(in srgb, var(--border, #3a3a42) 60%, transparent)";
-  return "1px dashed color-mix(in srgb, var(--border, #3a3a42) 50%, transparent)";
-}
-__name(outline, "outline");
-function lineColor(depth) {
-  if (depth <= 1) return "var(--foreground-muted, #6a6a90)";
-  if (depth === 2) return "color-mix(in srgb, var(--foreground-muted, #6a6a90) 55%, transparent)";
-  return "color-mix(in srgb, var(--foreground-muted, #6a6a90) 30%, transparent)";
-}
-__name(lineColor, "lineColor");
-function TreeStepGrid({ grid, reason, notice = null }) {
-  const scrollRef = React32.useRef(null);
-  const phone = usePhoneGrid().phone;
-  const zoom = useGridZoom(scrollRef, !phone, true);
-  const bars = grid.bars;
-  const fit = zoom.avail !== null ? Math.max(40, (zoom.avail - BAR_GAP * (bars - 1)) / bars) : 320;
-  const barPx = fit * zoom.level;
-  const openPx = zoom.level > 1 ? OPEN_PX : Infinity;
-  const x = /* @__PURE__ */ __name((t) => {
-    const b = Math.min(bars - 1, Math.max(0, Math.floor(t)));
-    return b * (barPx + BAR_GAP) + (t - b) * barPx;
-  }, "x");
-  const trackPx = bars * barPx + (bars - 1) * BAR_GAP;
-  const drawings = React32.useMemo(
-    () => grid.rows.map((r) => r.bars ? drawTreeRow(r.bars, barPx, openPx) : null),
-    [grid, barPx, openPx]
-  );
-  const rulerRow = grid.rows.find((r) => r.bars);
-  const ruler = React32.useMemo(
-    () => rulerRow?.bars ? treeRuler(rulerRow.bars, barPx, openPx) : Array.from({ length: bars }, (_, b) => ({ at: b, label: String(b + 1) })),
-    [rulerRow, barPx, openPx, bars]
-  );
-  const headRef = React32.useRef(null);
-  const xRef = React32.useRef(x);
-  xRef.current = x;
-  React32.useEffect(() => {
-    let raf = 0;
-    const tick = /* @__PURE__ */ __name(() => {
-      const el = headRef.current;
-      if (el) {
-        const t = treePlayhead(readCurrentCycle(), bars);
-        if (t === null) el.style.display = "none";
-        else {
-          el.style.display = "block";
-          el.style.transform = `translateX(${xRef.current(t)}px)`;
-          el.dataset.treePlayhead = t.toFixed(4);
-        }
-      }
-      raf = requestAnimationFrame(tick);
-    }, "tick");
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [bars]);
-  const muted3 = "var(--foreground-muted, #a0a0aa)";
-  return /* @__PURE__ */ jsx(
-    "div",
-    {
-      ref: scrollRef,
-      "data-bottom-panel-tab": "sequencer",
-      "data-look-only": "tree",
-      "data-tree-grid": true,
-      "data-tree-bars": bars,
-      "data-pattern-scroll": true,
-      style: {
-        padding: 16,
-        height: "100%",
-        overflow: "auto",
-        boxSizing: "border-box",
-        fontFamily: 'system-ui, -apple-system, "Segoe UI", sans-serif'
-      },
-      children: /* @__PURE__ */ jsxs("div", { style: { display: "flex", flexDirection: "column", gap: 4, width: NAME_PX + 8 + trackPx + 28, paddingRight: 28, minWidth: "100%", boxSizing: "border-box" }, children: [
-        /* @__PURE__ */ jsxs("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, marginBottom: 4, position: "sticky", left: 0, width: zoom.avail !== null ? zoom.avail + NAME_PX + 8 : void 0 }, children: [
-          /* @__PURE__ */ jsx(PatternTrackChip, {}),
-          !phone && /* @__PURE__ */ jsx(GridZoomControl, { zoom })
-        ] }),
-        notice && /* @__PURE__ */ jsx("div", { "data-seq-notice": true, style: { fontSize: 11, color: muted3, paddingBottom: 2 }, children: notice }),
-        /* @__PURE__ */ jsx("div", { "data-seq-look-only": true, style: { fontSize: 11, color: muted3, paddingBottom: 2, position: "sticky", left: 0 }, children: lookOnlyLine({ reason }) }),
-        /* @__PURE__ */ jsxs("div", { role: "table", "aria-label": "Step sequencer, look only", style: { display: "flex", flexDirection: "column", gap: 4 }, children: [
-          /* @__PURE__ */ jsxs("div", { "data-seq-ruler": true, "aria-hidden": "true", style: { display: "flex", gap: 8, height: 12 }, children: [
-            /* @__PURE__ */ jsx("div", { style: { width: NAME_PX, flex: "0 0 auto" } }),
-            /* @__PURE__ */ jsx("div", { style: { position: "relative", width: trackPx, flex: "0 0 auto", height: "100%" }, children: ruler.map(({ at, label }) => {
-              const isBar = !label.includes(".");
-              return /* @__PURE__ */ jsx(
-                "span",
-                {
-                  "data-seq-ruler-label": label,
-                  "data-ruler-bar": isBar ? "" : void 0,
-                  "data-tree-at": at.toFixed(6),
-                  style: {
-                    position: "absolute",
-                    left: x(at),
-                    bottom: 0,
-                    fontSize: 9,
-                    lineHeight: "10px",
-                    whiteSpace: "nowrap",
-                    fontVariantNumeric: "tabular-nums",
-                    fontWeight: isBar ? 600 : 400,
-                    color: isBar ? "var(--foreground, #e6e6ea)" : muted3
-                  },
-                  children: label
-                },
-                label
-              );
-            }) })
-          ] }),
-          grid.rows.map((row, ri) => {
-            const voice = sampleVoice(row.sound);
-            const d = drawings[ri];
-            return /* @__PURE__ */ jsxs("div", { role: "row", "data-tree-row": row.sound, "data-tree-part": row.part, style: { display: "flex", alignItems: "center", gap: 8 }, children: [
-              /* @__PURE__ */ jsx(
-                "span",
-                {
-                  role: "rowheader",
-                  "data-seq-voice": row.sound,
-                  title: row.sound,
-                  style: { width: NAME_PX - 24, marginRight: 24, flex: "0 0 auto", textAlign: "right", fontSize: 11, color: "var(--foreground, #e6e6ea)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" },
-                  children: voice.label
-                }
-              ),
-              /* @__PURE__ */ jsxs(
-                "div",
-                {
-                  role: "cell",
-                  "aria-label": `${row.sound}: ${row.hits.length} ${row.hits.length === 1 ? "hit" : "hits"}, look only`,
-                  "data-tree-why": row.why ?? void 0,
-                  title: lookOnlyLine({ reason }),
-                  style: { position: "relative", width: trackPx, height: ROW_PX, flex: "0 0 auto" },
-                  children: [
-                    d?.steps.map((s) => /* @__PURE__ */ jsx(
-                      "div",
-                      {
-                        "data-tree-step": s.depth,
-                        "data-tree-begin": s.begin.toFixed(6),
-                        "data-tree-end": s.end.toFixed(6),
-                        style: {
-                          position: "absolute",
-                          left: x(s.begin) + 1,
-                          width: Math.max(1, x(s.end) - x(s.begin) - 2),
-                          top: 0,
-                          bottom: 0,
-                          boxSizing: "border-box",
-                          border: outline(s.depth),
-                          borderRadius: 3,
-                          background: "var(--background, #1e1e24)"
-                        }
-                      },
-                      `s${s.begin}`
-                    )),
-                    d?.inner.map((s) => /* @__PURE__ */ jsx(
-                      "div",
-                      {
-                        "data-tree-inner": s.depth,
-                        style: {
-                          position: "absolute",
-                          left: x(s.begin) + 2,
-                          width: Math.max(1, x(s.end) - x(s.begin) - 3),
-                          top: 4,
-                          bottom: 4,
-                          boxSizing: "border-box",
-                          border: "1px solid var(--border, #3a3a42)",
-                          borderRadius: 2,
-                          background: "var(--background-elevated, #26262c)"
-                        }
-                      },
-                      `i${s.begin}`
-                    )),
-                    d?.lines.map((l) => /* @__PURE__ */ jsx(
-                      "div",
-                      {
-                        "data-tree-line": l.depth,
-                        style: { position: "absolute", left: x(l.at) - 1, width: 2, top: 0, bottom: 0, background: lineColor(l.depth), pointerEvents: "none" }
-                      },
-                      `l${l.at}`
-                    )),
-                    row.hits.map((h, i) => /* @__PURE__ */ jsx(
-                      "div",
-                      {
-                        "data-tree-hit": h.begin.toFixed(6),
-                        style: {
-                          position: "absolute",
-                          left: x(h.begin) + 2,
-                          width: Math.max(2, x(Math.min(h.end, bars)) - x(h.begin) - 3),
-                          top: 5,
-                          bottom: 5,
-                          borderRadius: 2,
-                          background: voice.color,
-                          pointerEvents: "none"
-                        }
-                      },
-                      `h${i}`
-                    ))
-                  ]
-                }
-              )
-            ] }, `${row.sound}:${row.part}`);
-          }),
-          /* @__PURE__ */ jsx("div", { style: { position: "relative", height: 0, marginLeft: NAME_PX + 8 }, children: /* @__PURE__ */ jsx(
-            "div",
-            {
-              ref: headRef,
-              "aria-hidden": "true",
-              "data-tree-playhead-line": true,
-              style: {
-                display: "none",
-                position: "absolute",
-                left: 0,
-                bottom: 0,
-                width: 2,
-                height: grid.rows.length * (ROW_PX + 4) + 16,
-                background: "var(--foreground, #e6e6ea)",
-                opacity: 0.6,
-                pointerEvents: "none"
-              }
-            }
-          ) })
-        ] })
-      ] })
-    }
-  );
-}
-__name(TreeStepGrid, "TreeStepGrid");
 
-// src/visualEdit/panels/rollTree.ts
-function eachHit(row, visit) {
+// src/visualEdit/panels/exactGrid.ts
+var MAX_DIVISION = 4096;
+var gcd5 = /* @__PURE__ */ __name((a, b) => b === 0 ? Math.abs(a) : gcd5(b, a % b), "gcd");
+var lcm2 = /* @__PURE__ */ __name((a, b) => a / gcd5(a, b) * b, "lcm");
+var keyOf = /* @__PURE__ */ __name((f) => `${f.n}/${f.d}`, "keyOf");
+function hitCells(row, sound, bar2, out) {
   for (const s of row.steps) {
-    for (const h of s.hits) visit(h);
-    for (const r of s.rows ?? []) eachHit(r, visit);
+    if (s.text === sound) {
+      for (const h of s.hits) {
+        if (fracNum(h.begin) >= 0 && fracNum(h.begin) < 1) out.push({ bar: bar2, begin: frac(h.begin.n, h.begin.d), end: frac(h.end.n, h.end.d), on: true, split: false });
+      }
+    }
+    for (const r of s.rows ?? []) hitCells(r, sound, bar2, out);
   }
+  return out.sort((a, b) => fracNum(a.begin) - fracNum(b.begin));
 }
-__name(eachHit, "eachHit");
-function treeRollOf(mini) {
-  return treeRollFrom(probeTrees(mini));
+__name(hitCells, "hitCells");
+function starts(row, sound, out) {
+  for (const s of row.steps) {
+    if (s.text === sound) for (const h of s.hits) out.add(keyOf(frac(h.begin.n, h.begin.d)));
+    for (const r of s.rows ?? []) starts(r, sound, out);
+  }
+  return out;
 }
-__name(treeRollOf, "treeRollOf");
-function treeRollFrom(probed) {
+__name(starts, "starts");
+function finest(row, d = 1) {
+  for (const s of row.steps) {
+    for (const slot of s.slots) d = lcm2(lcm2(d, frac(slot.begin.n, slot.begin.d).d), frac(slot.end.n, slot.end.d).d);
+    for (const h of s.hits) d = lcm2(d, frac(h.begin.n, h.begin.d).d);
+    for (const r of s.rows ?? []) d = finest(r, d);
+    if (d > MAX_DIVISION) return d;
+  }
+  return d;
+}
+__name(finest, "finest");
+function leafCells(leaf, bar2, division2, mine, snap = 1) {
+  const hits = (leaf.step?.hits ?? []).filter((h) => fracNum(h.begin) >= fracNum(leaf.begin) && fracNum(h.begin) < fracNum(leaf.end));
+  const cell = /* @__PURE__ */ __name((begin, end, split) => ({ bar: bar2, begin, end, on: mine.has(keyOf(begin)), split }), "cell");
+  const span = frac(leaf.end.n * leaf.begin.d - leaf.begin.n * leaf.end.d, leaf.end.d * leaf.begin.d);
+  const whole2 = /* @__PURE__ */ __name((x) => Number.isInteger(x) && x >= 1 ? x : 1, "whole");
+  let own = leaf.step?.euclidPlaces ?? 1;
+  if (own === 1) {
+    let d = 1;
+    const lead = leaf.begin;
+    for (const h of hits) d = lcm2(d, frac(h.begin.n * lead.d - lead.n * h.begin.d, h.begin.d * lead.d).d);
+    own = whole2(span.n * d / span.d);
+  }
+  const parts = lcm2(own, division2 > MAX_DIVISION ? 1 : whole2(span.n * division2 / span.d)) * snap;
+  if (parts <= 1) return [cell(leaf.begin, leaf.end, false)];
+  const place = /* @__PURE__ */ __name((k) => {
+    const step = frac(span.n, span.d * parts);
+    return frac(leaf.begin.n * step.d + k * step.n * leaf.begin.d, leaf.begin.d * step.d);
+  }, "place");
+  const everyOwn = parts / own;
+  return Array.from({ length: parts }, (_, k) => cell(place(k), k === parts - 1 ? leaf.end : place(k + 1), k % everyOwn !== 0));
+}
+__name(leafCells, "leafCells");
+function leavesOf(steps, out = []) {
+  for (const s of steps) {
+    if (s.children) leavesOf(s.children, out);
+    else out.push(s);
+  }
+  return out;
+}
+__name(leavesOf, "leavesOf");
+function exactGridFrom(probed, kept = [], snap = 1, shared = false) {
   const rep = repeatingBars(probed);
+  const grid = treeGridFrom(probed, "allowed");
   if (!rep.ok) return rep;
-  const { bars, trees } = rep;
-  const parts = trees[0].parts.length;
-  const notes = [];
-  const perPart = new Array(parts).fill(0);
-  let numeric = null;
-  let why = null;
-  trees.forEach((t, b) => {
-    t.parts.forEach((row, p) => {
-      eachHit(row, (h) => {
-        if (why) return;
-        const read5 = rollPitch(h.value);
-        if (typeof read5 === "string") {
-          why = read5;
-          return;
-        }
-        if (numeric !== null && numeric !== read5.numeric) {
-          why = "mixed-pitch-domain";
-          return;
-        }
-        numeric = read5.numeric;
-        const midi = read5.numeric ? Number(read5.pitch) : pitchToMidi(read5.pitch);
-        if (midi === null || !Number.isFinite(midi)) {
-          why = "wrong-surface";
-          return;
-        }
-        notes.push({ begin: b + fracNum(h.begin), end: Math.min(bars, b + fracNum(h.end)), midi, part: p });
-        perPart[p]++;
-      });
-    });
-  });
-  if (why) return { ok: false, why };
-  if (notes.length === 0) return { ok: false, why: "no-hits" };
-  notes.sort((x, y) => x.begin - y.begin || x.midi - y.midi);
-  let linesPart = 0;
-  perPart.forEach((n, p) => {
-    if (n > perPart[linesPart]) linesPart = p;
-  });
-  const lines = [];
-  let linesWhy = null;
-  for (const t of trees) {
-    const steps = barStepsOrWhy(t.parts[linesPart], "");
-    if (typeof steps === "string") {
-      linesWhy = steps;
-      break;
+  if (!grid.ok) return grid;
+  const divisions = /* @__PURE__ */ new Map();
+  for (const t of rep.trees) t.parts.forEach((row, p) => divisions.set(p, finest(row, divisions.get(p) ?? 1)));
+  const barDivision = rep.trees.map((t) => {
+    let all = 1;
+    for (const row of t.parts) {
+      const d = finest(row);
+      all = all > MAX_DIVISION || d > MAX_DIVISION ? MAX_DIVISION + 1 : lcm2(all, d);
     }
-    lines.push(steps);
-  }
-  return { ok: true, bars, numeric: numeric ?? false, notes, parts, linesPart, lines: linesWhy ? null : lines, linesWhy };
-}
-__name(treeRollFrom, "treeRollFrom");
-var NOT_A_ROLL = /* @__PURE__ */ new Set(["wrong-surface", "no-note-content", "mixed-pitch-domain", "escaped-source"]);
-var lookOnlyTreeRoll = perText(lookOnlyTreeRollUncached);
-function lookOnlyTreeRollUncached(mini) {
-  const r = parsePianoRoll(mini);
-  if (r.ok || r.lookOnly) return null;
-  if (NOT_A_ROLL.has(r.gate)) return null;
-  const t = treeRollOf(mini);
-  if (!t.ok) return { why: t.why };
-  const { ok: _ok, ...roll } = t;
-  return { roll, reason: r.reason };
-}
-__name(lookOnlyTreeRollUncached, "lookOnlyTreeRollUncached");
-var BAR_GAP2 = 8;
-var ROW_PX2 = 16;
-var KEY_PX = 98;
-function lineColor2(depth) {
-  if (depth <= 1) return "var(--foreground-muted, #6a6a90)";
-  if (depth === 2) return "color-mix(in srgb, var(--foreground-muted, #6a6a90) 55%, transparent)";
-  return "color-mix(in srgb, var(--foreground-muted, #6a6a90) 30%, transparent)";
-}
-__name(lineColor2, "lineColor");
-function TreeRollGrid({ roll, reason }) {
-  const scrollRef = React32.useRef(null);
-  const phone = usePhoneGrid().phone;
-  const zoom = useGridZoom(scrollRef, !phone, true);
-  const { bars } = roll;
-  const fit = zoom.avail !== null ? Math.max(40, (zoom.avail - BAR_GAP2 * (bars - 1)) / bars) : 320;
-  const barPx = fit * zoom.level;
-  const openPx = zoom.level > 1 ? OPEN_PX : Infinity;
-  const x = /* @__PURE__ */ __name((t) => {
-    const b = Math.min(bars - 1, Math.max(0, Math.floor(t)));
-    return b * (barPx + BAR_GAP2) + (t - b) * barPx;
-  }, "x");
-  const trackPx = bars * barPx + (bars - 1) * BAR_GAP2;
-  const rows = React32.useMemo(() => {
-    const ms = roll.notes.map((n) => n.midi);
-    const lo = Math.min(...ms);
-    const hi = Math.max(...ms);
-    return Array.from({ length: hi - lo + 1 }, (_, i) => hi - i);
-  }, [roll]);
-  const rowOf2 = /* @__PURE__ */ __name((midi) => rows[0] - midi, "rowOf");
-  const drawing = React32.useMemo(() => roll.lines ? drawTreeRow(roll.lines, barPx, openPx) : null, [roll, barPx, openPx]);
-  const ruler = React32.useMemo(
-    () => roll.lines ? treeRuler(roll.lines, barPx, openPx) : Array.from({ length: bars }, (_, b) => ({ at: b, label: String(b + 1) })),
-    [roll, barPx, openPx, bars]
-  );
-  const headRef = React32.useRef(null);
-  const xRef = React32.useRef(x);
-  xRef.current = x;
-  React32.useEffect(() => {
-    let raf = 0;
-    const tick = /* @__PURE__ */ __name(() => {
-      const el = headRef.current;
-      if (el) {
-        const t = treePlayhead(readCurrentCycle(), bars);
-        if (t === null) el.style.display = "none";
-        else {
-          el.style.display = "block";
-          el.style.transform = `translateX(${xRef.current(t)}px)`;
-          el.dataset.treePlayhead = t.toFixed(4);
-        }
-      }
-      raf = requestAnimationFrame(tick);
-    }, "tick");
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [bars]);
-  const muted3 = "var(--foreground-muted, #a0a0aa)";
-  const height = rows.length * (ROW_PX2 + 1);
-  return /* @__PURE__ */ jsx(
-    "div",
-    {
-      ref: scrollRef,
-      "data-bottom-panel-tab": "piano-roll",
-      "data-look-only": "tree",
-      "data-tree-roll": true,
-      "data-tree-bars": bars,
-      "data-roll-lines-part": roll.linesPart,
-      "data-pattern-scroll": true,
-      style: { padding: 16, height: "100%", overflow: "auto", boxSizing: "border-box", fontFamily: 'system-ui, -apple-system, "Segoe UI", sans-serif' },
-      children: /* @__PURE__ */ jsxs("div", { style: { display: "flex", flexDirection: "column", gap: 4, width: KEY_PX + 6 + trackPx + 28, paddingRight: 28, minWidth: "100%", boxSizing: "border-box" }, children: [
-        /* @__PURE__ */ jsxs("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, marginBottom: 4, position: "sticky", left: 0, width: zoom.avail !== null ? zoom.avail + KEY_PX + 6 : void 0 }, children: [
-          /* @__PURE__ */ jsx(PatternTrackChip, {}),
-          !phone && /* @__PURE__ */ jsx(GridZoomControl, { zoom })
-        ] }),
-        /* @__PURE__ */ jsx("div", { "data-roll-look-only": true, style: { fontSize: 11, color: muted3, paddingBottom: 2, position: "sticky", left: 0 }, children: lookOnlyLine({ reason }) }),
-        /* @__PURE__ */ jsxs("div", { "data-roll-ruler": true, "aria-hidden": "true", style: { display: "flex", gap: 6, height: 12 }, children: [
-          /* @__PURE__ */ jsx("div", { style: { width: KEY_PX, flex: "0 0 auto" } }),
-          /* @__PURE__ */ jsx("div", { style: { position: "relative", width: trackPx, flex: "0 0 auto", height: "100%" }, children: ruler.map(({ at, label }) => {
-            const isBar = !label.includes(".");
-            return /* @__PURE__ */ jsx(
-              "span",
-              {
-                "data-roll-ruler-label": label,
-                "data-ruler-bar": isBar ? "" : void 0,
-                "data-tree-at": at.toFixed(6),
-                style: { position: "absolute", left: x(at), bottom: 0, fontSize: 9, lineHeight: "10px", whiteSpace: "nowrap", fontVariantNumeric: "tabular-nums", fontWeight: isBar ? 600 : 400, color: isBar ? "var(--foreground, #e6e6ea)" : muted3 },
-                children: label
-              },
-              label
-            );
-          }) })
-        ] }),
-        /* @__PURE__ */ jsxs("div", { role: "table", "aria-label": "Piano roll, look only", style: { display: "flex", gap: 6 }, children: [
-          /* @__PURE__ */ jsx("div", { style: { width: KEY_PX, flex: "0 0 auto", display: "flex", flexDirection: "column", gap: 1 }, children: rows.map((midi) => /* @__PURE__ */ jsx(
-            "div",
-            {
-              role: "rowheader",
-              "data-roll-key": midi,
-              style: {
-                height: ROW_PX2,
-                fontSize: 9,
-                lineHeight: `${ROW_PX2}px`,
-                textAlign: "right",
-                paddingRight: 4,
-                color: muted3,
-                background: !roll.numeric && isBlackKey(midi) ? "var(--background, #1a1a20)" : "var(--background-elevated, #26262c)",
-                borderRadius: 2
-              },
-              children: roll.numeric ? midi : cLabel(midi) ?? noteDisplayName(midi)
-            },
-            midi
-          )) }),
-          /* @__PURE__ */ jsxs("div", { role: "cell", title: lookOnlyLine({ reason }), style: { position: "relative", width: trackPx, height, flex: "0 0 auto" }, children: [
-            rows.map((midi, i) => /* @__PURE__ */ jsx(
-              "div",
-              {
-                style: {
-                  position: "absolute",
-                  left: 0,
-                  right: 0,
-                  top: i * (ROW_PX2 + 1),
-                  height: ROW_PX2,
-                  background: !roll.numeric && isBlackKey(midi) ? "var(--background, #1a1a20)" : "var(--background-elevated, #222228)"
-                }
-              },
-              midi
-            )),
-            Array.from({ length: bars - 1 }, (_, b) => /* @__PURE__ */ jsx("div", { style: { position: "absolute", left: x(b + 1) - BAR_GAP2, width: BAR_GAP2, top: 0, bottom: 0, background: "var(--background, #0f0f12)" } }, `gap${b}`)),
-            drawing?.lines.map((l) => /* @__PURE__ */ jsx(
-              "div",
-              {
-                "data-tree-line": l.depth,
-                style: { position: "absolute", left: x(l.at) - 1, width: 2, top: 0, bottom: 0, background: lineColor2(l.depth), pointerEvents: "none" }
-              },
-              `l${l.at}`
-            )),
-            roll.notes.map((n, i) => {
-              const dim = roll.parts > 1 && n.part !== roll.linesPart;
-              const w = Math.max(3, x(n.end) - x(n.begin) - 1);
-              return /* @__PURE__ */ jsx(
-                "div",
-                {
-                  "data-tree-note": n.midi,
-                  "data-tree-begin": n.begin.toFixed(6),
-                  "data-tree-end": n.end.toFixed(6),
-                  "data-roll-dim": dim ? "" : void 0,
-                  title: roll.numeric ? String(n.midi) : noteDisplayName(n.midi),
-                  style: {
-                    position: "absolute",
-                    left: x(n.begin) + 1,
-                    width: w,
-                    top: rowOf2(n.midi) * (ROW_PX2 + 1) + 1,
-                    height: ROW_PX2 - 2,
-                    boxSizing: "border-box",
-                    borderRadius: 3,
-                    background: "var(--accent, #7c6cf0)",
-                    opacity: dim ? 0.35 : 1,
-                    fontSize: 9,
-                    lineHeight: `${ROW_PX2 - 2}px`,
-                    paddingLeft: 3,
-                    overflow: "hidden",
-                    whiteSpace: "nowrap",
-                    color: "var(--background, #1c1c22)",
-                    pointerEvents: "none"
-                  },
-                  children: w > 24 ? roll.numeric ? String(n.midi) : noteDisplayName(n.midi) : null
-                },
-                i
-              );
-            }),
-            /* @__PURE__ */ jsx(
-              "div",
-              {
-                ref: headRef,
-                "aria-hidden": "true",
-                "data-tree-playhead-line": true,
-                style: { display: "none", position: "absolute", left: -1, top: 0, bottom: 0, width: 2, background: "var(--foreground, #e6e6ea)", opacity: 0.6, pointerEvents: "none" }
-              }
-            )
-          ] })
-        ] })
-      ] })
+    return all;
+  });
+  const written = grid.rows.map((r) => `${r.part}\0${r.sound}`);
+  const extra = kept.filter((k) => !written.includes(`${k.part}\0${k.sound}`) && rep.trees[0].parts[k.part]).map((k) => {
+    const perBar2 = [];
+    let why = null;
+    for (const t of rep.trees) {
+      const steps = barStepsOrWhy(t.parts[k.part], k.sound);
+      if (typeof steps === "string") why = why ?? steps;
+      else perBar2.push(steps);
     }
-  );
-}
-__name(TreeRollGrid, "TreeRollGrid");
-function patternPhase(cycle, bars) {
-  if (cycle === null || !Number.isFinite(cycle)) return null;
-  const b = bars > 0 ? bars : 1;
-  return (cycle % b + b) % b;
-}
-__name(patternPhase, "patternPhase");
-function useExactPlayhead(box, line, layout, column) {
-  const steps = layout?.steps ?? 0;
-  const bars = layout?.bars ?? 1;
-  const layoutKey = layout?.barSteps?.join(",") ?? "";
-  const columnRef = React32.useRef(column);
-  columnRef.current = column;
-  React32.useEffect(() => {
-    if (steps <= 0) return;
-    const counts = layoutKey ? layoutKey.split(",").map(Number) : void 0;
-    let raf = 0;
-    const tick = /* @__PURE__ */ __name(() => {
-      const el = line.current;
-      const root = box.current;
-      if (el && root) {
-        const t = patternPhase(readCurrentCycle(), bars);
-        const at = t === null ? null : Math.min(steps - 1e-9, Math.max(0, cycleToColumn(t, steps, bars, counts)));
-        const c = at === null ? -1 : Math.floor(at);
-        const col = c >= 0 ? columnRef.current(c) : null;
-        if (!col || at === null) el.style.display = "none";
-        else {
-          const r = col.getBoundingClientRect();
-          const x = r.left - root.getBoundingClientRect().left + (at - c) * r.width;
-          el.style.display = "block";
-          el.style.transform = `translateX(${x}px)`;
-          el.dataset.playheadCol = at.toFixed(4);
-        }
+    return { sound: k.sound, part: k.part, bars: why ? null : perBar2, why, hits: [] };
+  });
+  const rows = [...grid.rows, ...extra].map((r) => {
+    const cells = [];
+    for (let b = 0; b < rep.bars; b++) {
+      const row = rep.trees[b].parts[r.part];
+      const steps = barStepsOrWhy(row, r.sound);
+      if (typeof steps === "string") {
+        cells.push(...hitCells(row, r.sound, b, []));
+        continue;
       }
-      raf = requestAnimationFrame(tick);
-    }, "tick");
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [box, line, steps, bars, layoutKey]);
+      const mine = starts(row, r.sound, /* @__PURE__ */ new Set());
+      const division2 = shared ? barDivision[b] : divisions.get(r.part) ?? 1;
+      for (const leaf of leavesOf(steps)) cells.push(...leafCells(leaf, b, division2, mine, snap));
+    }
+    return { ...r, cells };
+  });
+  const firstPlay = /* @__PURE__ */ __name((r) => r.hits[0]?.begin ?? Infinity, "firstPlay");
+  rows.sort((a, b) => a.part - b.part || firstPlay(a) - firstPlay(b));
+  return { ok: true, bars: rep.bars, trees: rep.trees, rows };
 }
-__name(useExactPlayhead, "useExactPlayhead");
-var NOTE_COLOR_MODE_KEY = "stave:visualEdit.noteColorMode";
-var DEFAULT_MODE = "off";
-var clamp01 = /* @__PURE__ */ __name((v) => Math.max(0, Math.min(1, v)), "clamp01");
-function velocityColor(gain) {
-  const g = clamp01(gain);
-  const hue = 210 - g * 198;
-  return `hsl(${Math.round(hue)}, 72%, 56%)`;
-}
-__name(velocityColor, "velocityColor");
-function readStored2() {
-  if (typeof window === "undefined") return DEFAULT_MODE;
-  try {
-    const v = window.localStorage.getItem(NOTE_COLOR_MODE_KEY);
-    return v === "velocity" || v === "off" ? v : DEFAULT_MODE;
-  } catch {
-    return DEFAULT_MODE;
+__name(exactGridFrom, "exactGridFrom");
+var cellAt = /* @__PURE__ */ __name((c) => c.bar + fracNum(c.begin), "cellAt");
+var cellEnd = /* @__PURE__ */ __name((c) => c.bar + fracNum(c.end), "cellEnd");
+function drawnCells(cells, barPx, openPx = OPEN_PX) {
+  const out = [];
+  for (const c of cells) {
+    const wide = (fracNum(c.end) - fracNum(c.begin)) * barPx >= openPx - 1e-6;
+    const last = out[out.length - 1];
+    if (c.split && !wide && last) out[out.length - 1] = { ...last, end: c.end };
+    else out.push(c);
   }
+  return out;
 }
-__name(readStored2, "readStored");
-var current6 = readStored2();
-var listeners15 = /* @__PURE__ */ new Set();
-function setMode(mode) {
-  if (mode === current6) return;
-  current6 = mode;
-  try {
-    window.localStorage.setItem(NOTE_COLOR_MODE_KEY, mode);
-  } catch {
+__name(drawnCells, "drawnCells");
+function removeRowText(mini, bars, row, order) {
+  let text = mini;
+  for (let guard = 0; guard < 4096; guard++) {
+    const g = exactGridFrom(chunkDivisions(text, 2 * bars), [row]);
+    if (!g.ok) return { ok: false, why: g.why };
+    const r = g.rows.find((x) => x.sound === row.sound && x.part === row.part);
+    const on = r?.cells.find((c) => c.on);
+    if (!r || !on) return { ok: true, mini: text };
+    const e = cellEdit(text, g.trees, r, order, on);
+    if (!e.ok) return { ok: false, why: e.why };
+    text = applyStepEdit(text, e.edit);
   }
-  listeners15.forEach((l) => l());
+  return { ok: false, why: "too-many-notes" };
 }
-__name(setMode, "setMode");
-function subscribe6(listener) {
-  listeners15.add(listener);
-  return () => listeners15.delete(listener);
+__name(removeRowText, "removeRowText");
+function playsNumbers(trees) {
+  let any = false;
+  let all = true;
+  const visit = /* @__PURE__ */ __name((row) => {
+    for (const s of row.steps) {
+      for (const h of s.hits) {
+        any = true;
+        const v = Array.isArray(h.value) ? h.value[0] : h.value;
+        if (typeof v !== "number") all = false;
+      }
+      for (const r of s.rows ?? []) visit(r);
+    }
+  }, "visit");
+  for (const t of trees) if (t.ok) t.parts.forEach(visit);
+  return any && all;
 }
-__name(subscribe6, "subscribe");
-function useNoteColorMode() {
-  const mode = React32.useSyncExternalStore(subscribe6, () => current6, () => DEFAULT_MODE);
-  return [mode, setMode];
+__name(playsNumbers, "playsNumbers");
+function cellEdit(mini, trees, row, order, cell, silent = false) {
+  const writerRow = { sound: row.sound, part: row.part, order };
+  const at = stepAddressAtPlace(trees, row, cell.bar, cell.begin);
+  if (at === "inside-a-step") {
+    const inside = splitAddressAtPlace(trees, row, cell.bar, cell.begin);
+    if (!inside) return { ok: false, why: at };
+    const r2 = splitStep(mini, trees, inside.address, inside.at, writerRow);
+    if (r2.ok && silent) return { ok: false, why: "under-a-gain-rest" };
+    return r2.ok ? { ...r2, split: true } : r2;
+  }
+  if (typeof at === "string") return { ok: false, why: at };
+  const r = toggleStep(mini, trees, at, writerRow);
+  return r.ok && silent && !cell.on ? { ok: false, why: "under-a-gain-rest" } : r;
 }
-__name(useNoteColorMode, "useNoteColorMode");
-function getNoteColorMode() {
-  return current6;
+__name(cellEdit, "cellEdit");
+function placesPerBar(rows) {
+  let most = 0;
+  for (const r of rows) {
+    const perBar2 = /* @__PURE__ */ new Map();
+    for (const c of r.cells) perBar2.set(c.bar, (perBar2.get(c.bar) ?? 0) + 1);
+    for (const n of perBar2.values()) most = Math.max(most, n);
+  }
+  return most;
 }
-__name(getNoteColorMode, "getNoteColorMode");
-function setNoteColorMode(mode) {
-  setMode(mode);
+__name(placesPerBar, "placesPerBar");
+function snappable(rows) {
+  return rows.length > 0 && rows.every((r) => r.bars !== null);
 }
-__name(setNoteColorMode, "setNoteColorMode");
-function subscribeNoteColorMode(listener) {
-  return subscribe6(listener);
+__name(snappable, "snappable");
+var MAX_SNAP_PLACES = 256;
+function exactSlotState(target, own, current8) {
+  if (target === current8) return "active";
+  if (own <= 0 || target < own || target % own !== 0 || target > MAX_SNAP_PLACES) return "disabled";
+  return "view";
 }
-__name(subscribeNoteColorMode, "subscribeNoteColorMode");
+__name(exactSlotState, "exactSlotState");
+function snapFor(target, own) {
+  if (target === null || own <= 0 || target % own !== 0 || target < own) return 1;
+  return target / own;
+}
+__name(snapFor, "snapFor");
 function useLiftResolution(steps, slotState2, onScaleTo, onResolution, effect) {
-  const slotStateRef = React32.useRef(slotState2);
+  const slotStateRef = React28.useRef(slotState2);
   slotStateRef.current = slotState2;
-  const onScaleToRef = React32.useRef(onScaleTo);
+  const onScaleToRef = React28.useRef(onScaleTo);
   onScaleToRef.current = onScaleTo;
-  const effectRef = React32.useRef(effect);
+  const effectRef = React28.useRef(effect);
   effectRef.current = effect;
-  const stableSlotState = React32.useCallback((t) => slotStateRef.current(t), []);
-  const stableScaleTo = React32.useCallback((t) => onScaleToRef.current(t), []);
+  const stableSlotState = React28.useCallback((t) => slotStateRef.current(t), []);
+  const stableScaleTo = React28.useCallback((t) => onScaleToRef.current(t), []);
   const hasEffect = effect !== void 0;
-  const stableEffect = React32.useCallback(
+  const stableEffect = React28.useCallback(
     (t) => effectRef.current?.(t) ?? NO_RESOLUTION_EFFECT,
     []
   );
-  React32.useEffect(() => {
+  React28.useEffect(() => {
     if (!onResolution) return;
     onResolution(
       steps == null ? null : {
@@ -42507,20 +41053,20 @@ function useLiftResolution(steps, slotState2, onScaleTo, onResolution, effect) {
       }
     );
   }, [steps, onResolution, stableSlotState, stableScaleTo, hasEffect, stableEffect]);
-  React32.useEffect(() => {
+  React28.useEffect(() => {
     return () => onResolution?.(null);
   }, [onResolution]);
 }
 __name(useLiftResolution, "useLiftResolution");
 function useViewProver(mini, parse8) {
-  const cacheRef = React32.useRef({
+  const cacheRef = React28.useRef({
     mini: null,
     answers: /* @__PURE__ */ new Map()
   });
-  const parseRef = React32.useRef(parse8);
+  const parseRef = React28.useRef(parse8);
   parseRef.current = parse8;
   const key3 = mini ?? null;
-  return React32.useCallback(
+  return React28.useCallback(
     (scale2) => {
       if (key3 == null) return false;
       const c = cacheRef.current;
@@ -42585,9 +41131,9 @@ function ResolutionControl({
   onScaleTo,
   effect
 }) {
-  const [open, setOpen] = React32.useState(false);
-  const rootRef = React32.useRef(null);
-  React32.useEffect(() => {
+  const [open, setOpen] = React28.useState(false);
+  const rootRef = React28.useRef(null);
+  React28.useEffect(() => {
     if (!open) return;
     const onDown = /* @__PURE__ */ __name((e) => {
       if (!rootRef.current?.contains(e.target)) setOpen(false);
@@ -42759,400 +41305,86 @@ function ResolutionControl({
   );
 }
 __name(ResolutionControl, "ResolutionControl");
-var CLICK_SLOP_PX = 4;
-function ExtendHandle({ length, gridRef, cellAttr, cols, lastBarCols }) {
-  const selfRef = React32.useRef(null);
-  const [frame, setFrame] = React32.useState(null);
-  const [added, setAdded] = React32.useState(0);
-  const [engaged, setEngaged] = React32.useState(false);
-  const dragRef = React32.useRef(null);
-  const swallowClick = React32.useRef(false);
-  const measure = React32.useCallback(() => {
-    const grid = gridRef.current;
-    const parent = selfRef.current?.offsetParent;
-    if (!grid || !parent || cols < 1) return;
-    const last = grid.querySelectorAll(`[${cellAttr}$=":${cols - 1}"]`);
-    const prev = grid.querySelector(`[${cellAttr}$=":${cols - 2}"]`);
-    if (last.length === 0) return;
-    const p = parent.getBoundingClientRect();
-    const g = grid.getBoundingClientRect();
-    const l = last[0].getBoundingClientRect();
-    const right = Math.max(...Array.from(last, (c) => c.getBoundingClientRect().right));
-    const pitch = prev ? l.left - prev.getBoundingClientRect().left : l.width + 1;
-    const next = {
-      left: right - p.left + parent.scrollLeft + 3,
-      top: g.top - p.top + parent.scrollTop,
-      height: g.height,
-      pitch: Math.max(pitch, 1),
-      maxRight: parent.clientWidth
-    };
-    setFrame(
-      (f) => f && f.left === next.left && f.top === next.top && f.height === next.height && f.pitch === next.pitch && f.maxRight === next.maxRight ? f : next
-    );
-  }, [gridRef, cellAttr, cols]);
-  React32.useLayoutEffect(measure);
-  React32.useEffect(() => {
-    const grid = gridRef.current;
-    if (!grid || typeof ResizeObserver === "undefined") return;
-    const ro = new ResizeObserver(() => measure());
-    ro.observe(grid);
+var ZOOM_LEVELS = [1, 1.5, 2, 3, 4, 6, 8, 12, 16];
+var CHROME_PX = 16 + 16 + 28 + 104;
+function useGridZoom(scrollRef, enabled, mounted2, trackRef) {
+  const [index, setIndex] = React28.useState(0);
+  const [avail, setAvail] = React28.useState(null);
+  const indexRef = React28.useRef(index);
+  indexRef.current = index;
+  React28.useLayoutEffect(() => {
+    const el = trackRef?.current ?? scrollRef.current;
+    if (!el || !enabled) return;
+    const measure = /* @__PURE__ */ __name(() => {
+      const w = trackRef?.current ? el.clientWidth : el.clientWidth - CHROME_PX;
+      setAvail(w >= 50 ? w : null);
+    }, "measure");
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
     return () => ro.disconnect();
-  }, [gridRef, measure]);
-  const perBar2 = Math.max(1, lastBarCols ?? Math.round(cols / length.bars));
-  const barsFor = /* @__PURE__ */ __name((n) => Math.ceil(n / perBar2), "barsFor");
-  const verdict = engaged ? length.verdict() : null;
-  const blocked = verdict && !verdict.duplicate.ok ? verdict.duplicate.reason : null;
-  const appendBlocked = verdict && !verdict.append.ok ? verdict.append.reason : null;
-  const onPointerDown = /* @__PURE__ */ __name((e) => {
-    if (e.button !== 0) return;
-    e.preventDefault();
-    e.currentTarget.setPointerCapture(e.pointerId);
-    dragRef.current = { x: e.clientX, moved: false };
-    setAdded(0);
-  }, "onPointerDown");
-  const onPointerMove = /* @__PURE__ */ __name((e) => {
-    const d = dragRef.current;
-    if (!d || !frame) return;
-    const dx = e.clientX - d.x;
-    if (!d.moved && Math.abs(dx) < CLICK_SLOP_PX) return;
-    d.moved = true;
-    setAdded(appendBlocked ? 0 : Math.max(0, Math.floor(dx / frame.pitch + 0.5)));
-  }, "onPointerMove");
-  const onPointerUp = /* @__PURE__ */ __name(() => {
-    const d = dragRef.current;
-    dragRef.current = null;
-    if (!d?.moved) return;
-    swallowClick.current = true;
-    const n = added;
-    setAdded(0);
-    if (n > 0) length.onAddBars(barsFor(n));
-  }, "onPointerUp");
-  const ghostWidth = frame ? added * frame.pitch : 0;
-  const label = blocked ? `Can't continue this pattern: ${blocked}` : "Add a bar that continues the pattern (click) or empty bars (drag)";
-  return /* @__PURE__ */ jsxs(Fragment, { children: [
-    frame && added > 0 && /* @__PURE__ */ jsx(
-      "div",
-      {
-        "data-extend-ghost": added,
-        "aria-hidden": "true",
-        style: {
-          position: "absolute",
-          left: frame.left - 2,
-          top: frame.top,
-          width: ghostWidth,
-          height: frame.height,
-          boxSizing: "border-box",
-          border: "1px dashed var(--accent, #6b6bcb)",
-          borderRadius: 2,
-          background: "rgba(107, 107, 203, 0.10)",
-          pointerEvents: "none"
-        }
-      }
-    ),
-    frame && added > 0 && /* @__PURE__ */ jsx(
-      "div",
-      {
-        role: "status",
-        "data-extend-tip": true,
-        style: {
-          position: "absolute",
-          // under the grid, ending at the handle — or at the panel's edge when a long
-          // drag has carried the handle past it (to its right is the inspector)
-          left: Math.min(frame.left + ghostWidth + 22, frame.maxRight),
-          top: frame.top + frame.height + 6,
-          transform: "translateX(-100%)",
-          whiteSpace: "nowrap",
-          padding: "4px 8px",
-          fontSize: 11,
-          color: "var(--foreground, #e6e6ea)",
-          background: "var(--surface-2, #14142a)",
-          border: "1px solid var(--border, #34345a)",
-          borderRadius: 4,
-          pointerEvents: "none",
-          zIndex: 4
-        },
-        children: `+${added} ${added === 1 ? "step" : "steps"} \u2192 adds ${barsFor(added)} ${barsFor(added) === 1 ? "bar" : "bars"}`
-      }
-    ),
-    /* @__PURE__ */ jsx(
-      "button",
-      {
-        ref: selfRef,
-        type: "button",
-        "data-extend-handle": true,
-        "aria-label": label,
-        title: label,
-        "aria-disabled": blocked && appendBlocked ? "true" : void 0,
-        onPointerEnter: () => setEngaged(true),
-        onPointerLeave: () => setEngaged(false),
-        onFocus: () => setEngaged(true),
-        onBlur: () => setEngaged(false),
-        onPointerDown,
-        onPointerMove,
-        onPointerUp,
-        onPointerCancel: () => {
-          dragRef.current = null;
-          setAdded(0);
-        },
-        onClick: () => {
-          if (swallowClick.current) {
-            swallowClick.current = false;
-            return;
-          }
-          length.onDuplicate();
-        },
-        style: {
-          position: "absolute",
-          left: (frame?.left ?? 0) + ghostWidth,
-          top: frame?.top ?? 0,
-          height: frame?.height ?? 0,
-          width: 22,
-          visibility: frame ? "visible" : "hidden",
-          boxSizing: "border-box",
-          padding: 0,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          borderRadius: 3,
-          border: `1px ${added > 0 ? "solid" : "dashed"} ${added > 0 ? "var(--accent, #6b6bcb)" : "var(--border, #3a3a5a)"}`,
-          background: added > 0 ? "rgba(107, 107, 203, 0.16)" : "transparent",
-          color: "var(--foreground-muted, #9a9ac0)",
-          cursor: blocked && appendBlocked ? "not-allowed" : added > 0 ? "ew-resize" : "pointer",
-          opacity: blocked && appendBlocked ? 0.4 : 1,
-          touchAction: "none"
-        },
-        children: /* @__PURE__ */ jsx("svg", { width: "12", height: "12", viewBox: "0 0 12 12", "aria-hidden": "true", children: /* @__PURE__ */ jsx("path", { d: "M6 1.5v9M1.5 6h9", stroke: "currentColor", strokeWidth: "1.6", strokeLinecap: "round" }) })
-      }
-    )
+  }, [scrollRef, trackRef, enabled, mounted2]);
+  const go = React28.useCallback(
+    (next, x) => {
+      const el = scrollRef.current;
+      const from = ZOOM_LEVELS[indexRef.current];
+      const to = ZOOM_LEVELS[next];
+      if (next === indexRef.current) return;
+      setIndex(next);
+      if (!el) return;
+      const before2 = el.scrollLeft;
+      requestAnimationFrame(() => {
+        el.scrollLeft = Math.max(0, (before2 + x) * (to / from) - x);
+      });
+    },
+    [scrollRef]
+  );
+  React28.useEffect(() => {
+    const el = scrollRef.current;
+    if (!el || !enabled) return;
+    const onWheel = /* @__PURE__ */ __name((e) => {
+      if (!(e.ctrlKey || e.metaKey) || e.deltaY === 0) return;
+      e.preventDefault();
+      const at = indexRef.current;
+      const next = Math.min(ZOOM_LEVELS.length - 1, Math.max(0, at + (e.deltaY < 0 ? 1 : -1)));
+      go(next, e.clientX - el.getBoundingClientRect().left);
+    }, "onWheel");
+    el.addEventListener("wheel", onWheel, { passive: false });
+    return () => el.removeEventListener("wheel", onWheel);
+  }, [scrollRef, enabled, mounted2, go]);
+  return {
+    level: enabled ? ZOOM_LEVELS[index] : 1,
+    avail: enabled ? avail : null,
+    zoomIn: /* @__PURE__ */ __name(() => go(Math.min(ZOOM_LEVELS.length - 1, indexRef.current + 1), 0), "zoomIn"),
+    zoomOut: /* @__PURE__ */ __name(() => go(Math.max(0, indexRef.current - 1), 0), "zoomOut"),
+    canIn: index < ZOOM_LEVELS.length - 1,
+    canOut: index > 0
+  };
+}
+__name(useGridZoom, "useGridZoom");
+var button = {
+  width: 18,
+  height: 18,
+  padding: 0,
+  lineHeight: "16px",
+  fontSize: 12,
+  borderRadius: 3,
+  border: "1px solid var(--border, #3a3a42)",
+  background: "transparent",
+  color: "var(--foreground-muted, #a0a0aa)",
+  cursor: "pointer"
+};
+function GridZoomControl({ zoom }) {
+  return /* @__PURE__ */ jsxs("div", { "data-grid-zoom": true, style: { display: "flex", alignItems: "center", gap: 4, fontSize: 10, color: "var(--foreground-muted, #a0a0aa)" }, children: [
+    /* @__PURE__ */ jsx("button", { type: "button", "aria-label": "zoom out", title: "Zoom out (\u2318/Ctrl + scroll)", "data-grid-zoom-out": true, disabled: !zoom.canOut, onClick: zoom.zoomOut, style: { ...button, opacity: zoom.canOut ? 1 : 0.4 }, children: "\u2212" }),
+    /* @__PURE__ */ jsxs("span", { "data-grid-zoom-level": true, style: { minWidth: 24, textAlign: "center", fontVariantNumeric: "tabular-nums" }, children: [
+      zoom.level,
+      "\xD7"
+    ] }),
+    /* @__PURE__ */ jsx("button", { type: "button", "aria-label": "zoom in", title: "Zoom in (\u2318/Ctrl + scroll)", "data-grid-zoom-in": true, disabled: !zoom.canIn, onClick: zoom.zoomIn, style: { ...button, opacity: zoom.canIn ? 1 : 0.4 }, children: "+" })
   ] });
 }
-__name(ExtendHandle, "ExtendHandle");
-var GRID_MODE_KEY = "stave:visualEdit.gridMode";
-var DEFAULT_MODE2 = "exact";
-function readStored3() {
-  if (typeof window === "undefined") return DEFAULT_MODE2;
-  try {
-    const v = window.localStorage.getItem(GRID_MODE_KEY);
-    return v === "exact" || v === "lcm" ? v : DEFAULT_MODE2;
-  } catch {
-    return DEFAULT_MODE2;
-  }
-}
-__name(readStored3, "readStored");
-var current7 = readStored3();
-var listeners16 = /* @__PURE__ */ new Set();
-function subscribe7(listener) {
-  listeners16.add(listener);
-  return () => listeners16.delete(listener);
-}
-__name(subscribe7, "subscribe");
-function useGridMode() {
-  return React32.useSyncExternalStore(subscribe7, () => current7, () => DEFAULT_MODE2);
-}
-__name(useGridMode, "useGridMode");
-function getGridMode() {
-  return current7;
-}
-__name(getGridMode, "getGridMode");
-function setGridMode(mode) {
-  if (mode === current7) return;
-  current7 = mode;
-  try {
-    window.localStorage.setItem(GRID_MODE_KEY, mode);
-  } catch {
-  }
-  listeners16.forEach((l) => l());
-}
-__name(setGridMode, "setGridMode");
-
-// src/visualEdit/panels/exactGrid.ts
-var MAX_DIVISION = 4096;
-var gcd5 = /* @__PURE__ */ __name((a, b) => b === 0 ? Math.abs(a) : gcd5(b, a % b), "gcd");
-var lcm2 = /* @__PURE__ */ __name((a, b) => a / gcd5(a, b) * b, "lcm");
-var keyOf2 = /* @__PURE__ */ __name((f) => `${f.n}/${f.d}`, "keyOf");
-function hitCells(row, sound, bar2, out) {
-  for (const s of row.steps) {
-    if (s.text === sound) {
-      for (const h of s.hits) {
-        if (fracNum(h.begin) >= 0 && fracNum(h.begin) < 1) out.push({ bar: bar2, begin: frac(h.begin.n, h.begin.d), end: frac(h.end.n, h.end.d), on: true, split: false });
-      }
-    }
-    for (const r of s.rows ?? []) hitCells(r, sound, bar2, out);
-  }
-  return out.sort((a, b) => fracNum(a.begin) - fracNum(b.begin));
-}
-__name(hitCells, "hitCells");
-function starts(row, sound, out) {
-  for (const s of row.steps) {
-    if (s.text === sound) for (const h of s.hits) out.add(keyOf2(frac(h.begin.n, h.begin.d)));
-    for (const r of s.rows ?? []) starts(r, sound, out);
-  }
-  return out;
-}
-__name(starts, "starts");
-function finest(row, d = 1) {
-  for (const s of row.steps) {
-    for (const slot of s.slots) d = lcm2(lcm2(d, frac(slot.begin.n, slot.begin.d).d), frac(slot.end.n, slot.end.d).d);
-    for (const h of s.hits) d = lcm2(d, frac(h.begin.n, h.begin.d).d);
-    for (const r of s.rows ?? []) d = finest(r, d);
-    if (d > MAX_DIVISION) return d;
-  }
-  return d;
-}
-__name(finest, "finest");
-function leafCells(leaf, bar2, division2, mine, snap = 1) {
-  const hits = (leaf.step?.hits ?? []).filter((h) => fracNum(h.begin) >= fracNum(leaf.begin) && fracNum(h.begin) < fracNum(leaf.end));
-  const cell = /* @__PURE__ */ __name((begin, end, split) => ({ bar: bar2, begin, end, on: mine.has(keyOf2(begin)), split }), "cell");
-  const span = frac(leaf.end.n * leaf.begin.d - leaf.begin.n * leaf.end.d, leaf.end.d * leaf.begin.d);
-  const whole2 = /* @__PURE__ */ __name((x) => Number.isInteger(x) && x >= 1 ? x : 1, "whole");
-  let own = leaf.step?.euclidPlaces ?? 1;
-  if (own === 1) {
-    let d = 1;
-    const lead = leaf.begin;
-    for (const h of hits) d = lcm2(d, frac(h.begin.n * lead.d - lead.n * h.begin.d, h.begin.d * lead.d).d);
-    own = whole2(span.n * d / span.d);
-  }
-  const parts = lcm2(own, division2 > MAX_DIVISION ? 1 : whole2(span.n * division2 / span.d)) * snap;
-  if (parts <= 1) return [cell(leaf.begin, leaf.end, false)];
-  const place = /* @__PURE__ */ __name((k) => {
-    const step = frac(span.n, span.d * parts);
-    return frac(leaf.begin.n * step.d + k * step.n * leaf.begin.d, leaf.begin.d * step.d);
-  }, "place");
-  const everyOwn = parts / own;
-  return Array.from({ length: parts }, (_, k) => cell(place(k), k === parts - 1 ? leaf.end : place(k + 1), k % everyOwn !== 0));
-}
-__name(leafCells, "leafCells");
-function leavesOf(steps, out = []) {
-  for (const s of steps) {
-    if (s.children) leavesOf(s.children, out);
-    else out.push(s);
-  }
-  return out;
-}
-__name(leavesOf, "leavesOf");
-function exactGridFrom(probed, kept = [], snap = 1) {
-  const rep = repeatingBars(probed);
-  const grid = treeGridFrom(probed, "allowed");
-  if (!rep.ok) return rep;
-  if (!grid.ok) return grid;
-  const divisions = /* @__PURE__ */ new Map();
-  for (const t of rep.trees) t.parts.forEach((row, p) => divisions.set(p, finest(row, divisions.get(p) ?? 1)));
-  const written = grid.rows.map((r) => `${r.part}\0${r.sound}`);
-  const extra = kept.filter((k) => !written.includes(`${k.part}\0${k.sound}`) && rep.trees[0].parts[k.part]).map((k) => {
-    const perBar2 = [];
-    let why = null;
-    for (const t of rep.trees) {
-      const steps = barStepsOrWhy(t.parts[k.part], k.sound);
-      if (typeof steps === "string") why = why ?? steps;
-      else perBar2.push(steps);
-    }
-    return { sound: k.sound, part: k.part, bars: why ? null : perBar2, why, hits: [] };
-  });
-  const rows = [...grid.rows, ...extra].map((r) => {
-    const cells = [];
-    for (let b = 0; b < rep.bars; b++) {
-      const row = rep.trees[b].parts[r.part];
-      const steps = barStepsOrWhy(row, r.sound);
-      if (typeof steps === "string") {
-        cells.push(...hitCells(row, r.sound, b, []));
-        continue;
-      }
-      const mine = starts(row, r.sound, /* @__PURE__ */ new Set());
-      for (const leaf of leavesOf(steps)) cells.push(...leafCells(leaf, b, divisions.get(r.part) ?? 1, mine, snap));
-    }
-    return { ...r, cells };
-  });
-  const firstPlay = /* @__PURE__ */ __name((r) => r.hits[0]?.begin ?? Infinity, "firstPlay");
-  rows.sort((a, b) => a.part - b.part || firstPlay(a) - firstPlay(b));
-  return { ok: true, bars: rep.bars, trees: rep.trees, rows };
-}
-__name(exactGridFrom, "exactGridFrom");
-var cellAt = /* @__PURE__ */ __name((c) => c.bar + fracNum(c.begin), "cellAt");
-var cellEnd = /* @__PURE__ */ __name((c) => c.bar + fracNum(c.end), "cellEnd");
-function drawnCells(cells, barPx, openPx = OPEN_PX) {
-  const out = [];
-  for (const c of cells) {
-    const wide = (fracNum(c.end) - fracNum(c.begin)) * barPx >= openPx - 1e-6;
-    const last = out[out.length - 1];
-    if (c.split && !wide && last) out[out.length - 1] = { ...last, end: c.end };
-    else out.push(c);
-  }
-  return out;
-}
-__name(drawnCells, "drawnCells");
-function removeRowText(mini, bars, row, order) {
-  let text = mini;
-  for (let guard = 0; guard < 4096; guard++) {
-    const g = exactGridFrom(chunkDivisions(text, 2 * bars), [row]);
-    if (!g.ok) return { ok: false, why: g.why };
-    const r = g.rows.find((x) => x.sound === row.sound && x.part === row.part);
-    const on = r?.cells.find((c) => c.on);
-    if (!r || !on) return { ok: true, mini: text };
-    const e = cellEdit(text, g.trees, r, order, on);
-    if (!e.ok) return { ok: false, why: e.why };
-    text = applyStepEdit(text, e.edit);
-  }
-  return { ok: false, why: "too-many-notes" };
-}
-__name(removeRowText, "removeRowText");
-function playsNumbers(trees) {
-  let any = false;
-  let all = true;
-  const visit = /* @__PURE__ */ __name((row) => {
-    for (const s of row.steps) {
-      for (const h of s.hits) {
-        any = true;
-        const v = Array.isArray(h.value) ? h.value[0] : h.value;
-        if (typeof v !== "number") all = false;
-      }
-      for (const r of s.rows ?? []) visit(r);
-    }
-  }, "visit");
-  for (const t of trees) if (t.ok) t.parts.forEach(visit);
-  return any && all;
-}
-__name(playsNumbers, "playsNumbers");
-function cellEdit(mini, trees, row, order, cell, silent = false) {
-  const writerRow = { sound: row.sound, part: row.part, order };
-  const at = stepAddressAtPlace(trees, row, cell.bar, cell.begin);
-  if (at === "inside-a-step") {
-    const inside = splitAddressAtPlace(trees, row, cell.bar, cell.begin);
-    if (!inside) return { ok: false, why: at };
-    const r2 = splitStep(mini, trees, inside.address, inside.at, writerRow);
-    if (r2.ok && silent) return { ok: false, why: "under-a-gain-rest" };
-    return r2.ok ? { ...r2, split: true } : r2;
-  }
-  if (typeof at === "string") return { ok: false, why: at };
-  const r = toggleStep(mini, trees, at, writerRow);
-  return r.ok && silent && !cell.on ? { ok: false, why: "under-a-gain-rest" } : r;
-}
-__name(cellEdit, "cellEdit");
-function placesPerBar(rows) {
-  let most = 0;
-  for (const r of rows) {
-    const perBar2 = /* @__PURE__ */ new Map();
-    for (const c of r.cells) perBar2.set(c.bar, (perBar2.get(c.bar) ?? 0) + 1);
-    for (const n of perBar2.values()) most = Math.max(most, n);
-  }
-  return most;
-}
-__name(placesPerBar, "placesPerBar");
-function snappable(rows) {
-  return rows.length > 0 && rows.every((r) => r.bars !== null);
-}
-__name(snappable, "snappable");
-var MAX_SNAP_PLACES = 256;
-function exactSlotState(target, own, current8) {
-  if (target === current8) return "active";
-  if (own <= 0 || target < own || target % own !== 0 || target > MAX_SNAP_PLACES) return "disabled";
-  return "view";
-}
-__name(exactSlotState, "exactSlotState");
-function snapFor(target, own) {
-  if (target === null || own <= 0 || target % own !== 0 || target < own) return 1;
-  return target / own;
-}
-__name(snapFor, "snapFor");
+__name(GridZoomControl, "GridZoomControl");
 
 // src/keys/chord.ts
 function isMacPlatform() {
@@ -43525,14 +41757,1239 @@ function runGridGesture(scope2, id, dryRun) {
   return mounted.get(scope2)?.(action, dryRun) ?? false;
 }
 __name(runGridGesture, "runGridGesture");
+var PHONE_STEP_MIN = 40;
+var PHONE_RULER_HEIGHT = 44;
+function usePhoneGrid() {
+  const layout = usePhoneLayout();
+  return { phone: layout !== "none", upright: layout === "upright" };
+}
+__name(usePhoneGrid, "usePhoneGrid");
+var ALL_IN_VIEW = { start: 0, end: 1, more: false };
+function gridInView(scrollLeft, clientWidth, scrollWidth) {
+  if (!(scrollWidth > 0) || !(clientWidth > 0) || scrollWidth <= clientWidth + 1) return ALL_IN_VIEW;
+  const start = Math.max(0, Math.min(1, scrollLeft / scrollWidth));
+  const end = Math.max(start, Math.min(1, (scrollLeft + clientWidth) / scrollWidth));
+  return { start, end, more: true };
+}
+__name(gridInView, "gridInView");
+function useRulerPan(scrollRef, enabled) {
+  const [inView, setInView] = React28.useState(ALL_IN_VIEW);
+  const [viewWidth, setViewWidth] = React28.useState(0);
+  const [scroller, setScroller] = React28.useState(null);
+  const read5 = React28.useCallback(() => {
+    const sc = scrollRef.current;
+    const next = enabled && sc ? gridInView(sc.scrollLeft, sc.clientWidth, sc.scrollWidth) : ALL_IN_VIEW;
+    setInView((prev) => prev.start === next.start && prev.end === next.end && prev.more === next.more ? prev : next);
+    setViewWidth(enabled && sc ? sc.clientWidth : 0);
+  }, [scrollRef, enabled]);
+  React28.useLayoutEffect(() => {
+    if (scrollRef.current !== scroller) setScroller(scrollRef.current);
+    read5();
+  });
+  React28.useEffect(() => {
+    if (!enabled || !scroller) return;
+    scroller.addEventListener("scroll", read5, { passive: true });
+    window.addEventListener("resize", read5);
+    const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(read5) : null;
+    observer?.observe(scroller);
+    return () => {
+      scroller.removeEventListener("scroll", read5);
+      window.removeEventListener("resize", read5);
+      observer?.disconnect();
+    };
+  }, [enabled, scroller, read5]);
+  const onPointerDown = React28.useCallback(
+    (e) => {
+      const sc = scrollRef.current;
+      if (!sc) return;
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      e.preventDefault();
+      const pointerId = e.pointerId;
+      const startX = e.clientX;
+      const startLeft = sc.scrollLeft;
+      const move = /* @__PURE__ */ __name((ev) => {
+        if (ev.pointerId !== pointerId) return;
+        sc.scrollLeft = startLeft - (ev.clientX - startX);
+      }, "move");
+      const end = /* @__PURE__ */ __name((ev) => {
+        if (ev.pointerId !== pointerId) return;
+        window.removeEventListener("pointermove", move);
+        window.removeEventListener("pointerup", end);
+        window.removeEventListener("pointercancel", end);
+      }, "end");
+      window.addEventListener("pointermove", move);
+      window.addEventListener("pointerup", end);
+      window.addEventListener("pointercancel", end);
+    },
+    [scrollRef]
+  );
+  return { handlers: enabled ? { onPointerDown } : {}, inView, viewWidth };
+}
+__name(useRulerPan, "useRulerPan");
+var PHONE_GRID_WIDTH = { width: "max-content", minWidth: "100%" };
+function InViewBar({ inView, width }) {
+  return /* @__PURE__ */ jsx(
+    "div",
+    {
+      "data-grid-in-view": true,
+      "data-more": inView.more ? "true" : "false",
+      "aria-hidden": "true",
+      style: {
+        position: "absolute",
+        left: 0,
+        width: Math.max(0, width),
+        top: 6,
+        height: 3,
+        borderRadius: 2,
+        // drawn only when there is something out of view to point at
+        background: inView.more ? "var(--border, #3a3a42)" : "transparent",
+        pointerEvents: "none"
+      },
+      children: /* @__PURE__ */ jsx(
+        "div",
+        {
+          "data-grid-in-view-part": true,
+          style: {
+            position: "absolute",
+            top: 0,
+            bottom: 0,
+            left: `${inView.start * 100}%`,
+            width: `${(inView.end - inView.start) * 100}%`,
+            borderRadius: 2,
+            background: inView.more ? "var(--accent, #8b5cf6)" : "transparent"
+          }
+        }
+      )
+    }
+  );
+}
+__name(InViewBar, "InViewBar");
+function TurnHint({ show }) {
+  if (!show) return null;
+  return /* @__PURE__ */ jsx("span", { "data-grid-turn-hint": true, style: { fontSize: 11, color: "var(--foreground-muted, #a0a0aa)", whiteSpace: "nowrap" }, children: "Drag the numbers, or turn the phone" });
+}
+__name(TurnHint, "TurnHint");
+var NOTE_COLOR_MODE_KEY = "stave:visualEdit.noteColorMode";
+var DEFAULT_MODE = "off";
+var clamp01 = /* @__PURE__ */ __name((v) => Math.max(0, Math.min(1, v)), "clamp01");
+function velocityColor(gain) {
+  const g = clamp01(gain);
+  const hue = 210 - g * 198;
+  return `hsl(${Math.round(hue)}, 72%, 56%)`;
+}
+__name(velocityColor, "velocityColor");
+function readStored2() {
+  if (typeof window === "undefined") return DEFAULT_MODE;
+  try {
+    const v = window.localStorage.getItem(NOTE_COLOR_MODE_KEY);
+    return v === "velocity" || v === "off" ? v : DEFAULT_MODE;
+  } catch {
+    return DEFAULT_MODE;
+  }
+}
+__name(readStored2, "readStored");
+var current6 = readStored2();
+var listeners15 = /* @__PURE__ */ new Set();
+function setMode(mode) {
+  if (mode === current6) return;
+  current6 = mode;
+  try {
+    window.localStorage.setItem(NOTE_COLOR_MODE_KEY, mode);
+  } catch {
+  }
+  listeners15.forEach((l) => l());
+}
+__name(setMode, "setMode");
+function subscribe6(listener) {
+  listeners15.add(listener);
+  return () => listeners15.delete(listener);
+}
+__name(subscribe6, "subscribe");
+function useNoteColorMode() {
+  const mode = React28.useSyncExternalStore(subscribe6, () => current6, () => DEFAULT_MODE);
+  return [mode, setMode];
+}
+__name(useNoteColorMode, "useNoteColorMode");
+function getNoteColorMode() {
+  return current6;
+}
+__name(getNoteColorMode, "getNoteColorMode");
+function setNoteColorMode(mode) {
+  setMode(mode);
+}
+__name(setNoteColorMode, "setNoteColorMode");
+function subscribeNoteColorMode(listener) {
+  return subscribe6(listener);
+}
+__name(subscribeNoteColorMode, "subscribeNoteColorMode");
+function emptyMasterChunk(doc) {
+  const pos = doc.length;
+  return {
+    statementRange: [pos, pos],
+    statementText: "",
+    exprRange: [pos, pos],
+    label: null,
+    headFn: null,
+    miniRange: null,
+    miniString: null,
+    miniVia: null,
+    miniAnchor: null,
+    chain: [{ name: "x", args: [], range: [pos, pos] }],
+    type: "knobs",
+    nested: false
+  };
+}
+__name(emptyMasterChunk, "emptyMasterChunk");
+function deriveMasterChunk(doc) {
+  const line = detectMasterAudioAll(doc);
+  return line ? adaptMasterChunk(doc, line) : emptyMasterChunk(doc);
+}
+__name(deriveMasterChunk, "deriveMasterChunk");
+var EMPTY_DERIVED = {
+  strips: [],
+  chunks: [],
+  masterGain: { value: 1, foreign: false },
+  masterMuted: false,
+  masterChunk: emptyMasterChunk("")
+};
+function jumpCursorToTrack(editor, model, trackOffset, lastJumpRef) {
+  try {
+    const pos = model.getPositionAt?.(trackOffset);
+    if (!pos) return;
+    const changed = lastJumpRef.current !== trackOffset;
+    const focuses = revealTakesFocus();
+    if (changed || focuses && !editor.hasTextFocus?.()) {
+      editor.setPosition?.(pos);
+      editor.revealLineInCenter?.(pos.lineNumber);
+      if (focuses) editor.focus?.();
+    }
+    lastJumpRef.current = trackOffset;
+  } catch {
+  }
+}
+__name(jumpCursorToTrack, "jumpCursorToTrack");
+function useMixerModel() {
+  const { editor, editorRef, writerRef: writebackRef } = useActiveWriter();
+  const [derived, setDerived] = React28.useState(EMPTY_DERIVED);
+  const lastJumpRef = React28.useRef(null);
+  React28.useEffect(() => {
+    lastJumpRef.current = null;
+  }, [editor]);
+  React28.useEffect(() => {
+    if (!editor) {
+      setDerived(EMPTY_DERIVED);
+      return;
+    }
+    const rederive = /* @__PURE__ */ __name(() => {
+      const model2 = editor.getModel?.();
+      if (!model2) {
+        setDerived(EMPTY_DERIVED);
+        return;
+      }
+      const value = model2.getValue();
+      const allChunks = detectAllChunks(value);
+      const strips = buildStripModels(allChunks, value);
+      setDerived({
+        strips,
+        chunks: strips.map((s) => allChunks[s.index]),
+        masterGain: readMasterGain(value),
+        masterMuted: readMasterMute(value),
+        masterChunk: deriveMasterChunk(value)
+      });
+    }, "rederive");
+    rederive();
+    const model = editor.getModel?.();
+    const sub2 = model?.onDidChangeContent?.(rederive);
+    return () => sub2?.dispose?.();
+  }, [editor]);
+  const applyToStrip = React28.useCallback(
+    (id, mutate) => {
+      const ed = editorRef.current;
+      const wb = writebackRef.current;
+      if (!ed || !wb) return;
+      const model = ed.getModel?.();
+      if (!model) return;
+      const doc = model.getValue();
+      const chunks = detectAllChunks(doc);
+      const strip = buildStripModels(chunks, doc).find((s) => s.id === id);
+      if (!strip) return;
+      const fresh = chunks[strip.index];
+      const trackOffset = fresh.statementRange[0];
+      mutate(fresh, wb);
+      jumpCursorToTrack(ed, model, trackOffset, lastJumpRef);
+    },
+    []
+  );
+  const applyToStripAt = React28.useCallback(
+    (anchor, mutate) => {
+      const ed = editorRef.current;
+      const wb = writebackRef.current;
+      if (!ed || !wb) return;
+      const model = ed.getModel?.();
+      if (!model) return;
+      const doc = model.getValue();
+      const fresh = detectAllChunks(doc).find((c) => c.statementRange[0] === anchor);
+      if (!fresh) return;
+      mutate(fresh, wb, doc);
+      jumpCursorToTrack(ed, model, anchor, lastJumpRef);
+    },
+    []
+  );
+  const applyToMaster = React28.useCallback(
+    (mutate) => {
+      const ed = editorRef.current;
+      const wb = writebackRef.current;
+      if (!ed || !wb) return;
+      const model = ed.getModel?.();
+      if (!model) return;
+      mutate(model.getValue(), wb);
+    },
+    []
+  );
+  const applyToMasterChunk = React28.useCallback(
+    (mutate) => {
+      const ed = editorRef.current;
+      const wb = writebackRef.current;
+      if (!ed || !wb) return;
+      const model = ed.getModel?.();
+      if (!model) return;
+      const doc = model.getValue();
+      const line = detectMasterAudioAll(doc);
+      if (line) {
+        mutate(adaptMasterChunk(doc, line), wb);
+        return;
+      }
+      const base = masterAudioLineEdit(doc);
+      if (!base) return;
+      openGesture(wb);
+      commit(wb, base, "mixer");
+      const next = model.getValue();
+      const fresh = detectMasterAudioAll(next);
+      if (fresh) mutate(adaptMasterChunk(next, fresh), wb);
+      closeGesture(wb);
+    },
+    []
+  );
+  const beginGesture = React28.useCallback(() => openGesture(writebackRef.current), [writebackRef]);
+  const endGesture = React28.useCallback(() => closeGesture(writebackRef.current), [writebackRef]);
+  const [selectedId, setSelectedId] = React28.useState(null);
+  const stripsRef = React28.useRef(EMPTY_DERIVED.strips);
+  stripsRef.current = derived.strips;
+  React28.useEffect(() => {
+    if (!editor) {
+      setSelectedId(null);
+      return;
+    }
+    const model = editor.getModel?.();
+    if (!model) {
+      setSelectedId(null);
+      return;
+    }
+    const recompute = /* @__PURE__ */ __name(() => {
+      try {
+        const pos = editor.getPosition?.();
+        if (!pos) {
+          setSelectedId(null);
+          return;
+        }
+        const off = model.getOffsetAt(pos);
+        const sel = stripsRef.current.find(
+          (s) => off >= s.statementRange[0] && off <= s.statementRange[1]
+        )?.id ?? null;
+        setSelectedId((prev) => prev === sel ? prev : sel);
+      } catch {
+      }
+    }, "recompute");
+    recompute();
+    const sub2 = editor.onDidChangeCursorPosition?.(recompute);
+    return () => sub2?.dispose?.();
+  }, [editor, derived.strips]);
+  const selectTrack = React28.useCallback((id) => {
+    const ed = editorRef.current;
+    if (!ed) return;
+    const model = ed.getModel?.();
+    if (!model) return;
+    const strip = buildStripModels(detectAllChunks(model.getValue()), model.getValue()).find((s) => s.id === id);
+    if (!strip) return;
+    jumpCursorToTrack(ed, model, strip.statementRange[0], lastJumpRef);
+  }, []);
+  return {
+    strips: derived.strips,
+    chunks: derived.chunks,
+    applyToStrip,
+    applyToStripAt,
+    masterGain: derived.masterGain,
+    masterMuted: derived.masterMuted,
+    masterChunk: derived.masterChunk,
+    applyToMaster,
+    applyToMasterChunk,
+    beginGesture,
+    endGesture,
+    selectedId,
+    selectTrack
+  };
+}
+__name(useMixerModel, "useMixerModel");
+function StripColorPopover({
+  anchorRect,
+  currentColor,
+  onPick,
+  onReset,
+  onClose
+}) {
+  const ref = React28.useRef(null);
+  React28.useEffect(() => {
+    const onDown = /* @__PURE__ */ __name((e) => {
+      if (ref.current && !ref.current.contains(e.target)) onClose();
+    }, "onDown");
+    const onKey = /* @__PURE__ */ __name((e) => {
+      if (e.key === "Escape") onClose();
+    }, "onKey");
+    const onReflow = /* @__PURE__ */ __name(() => onClose(), "onReflow");
+    const t = setTimeout(() => document.addEventListener("mousedown", onDown), 0);
+    document.addEventListener("keydown", onKey);
+    window.addEventListener("scroll", onReflow, true);
+    window.addEventListener("resize", onReflow);
+    return () => {
+      clearTimeout(t);
+      document.removeEventListener("mousedown", onDown);
+      document.removeEventListener("keydown", onKey);
+      window.removeEventListener("scroll", onReflow, true);
+      window.removeEventListener("resize", onReflow);
+    };
+  }, [onClose]);
+  const POPOVER_WIDTH2 = 8 * 16 + 7 * 4 + 12;
+  const left = typeof window !== "undefined" ? Math.max(8, Math.min(window.innerWidth - 8 - POPOVER_WIDTH2, anchorRect.left)) : anchorRect.left;
+  const top = anchorRect.bottom + 4;
+  const customColor = currentColor && !TRACK_PALETTE_32.includes(currentColor) ? currentColor : "#888888";
+  if (typeof document === "undefined") return null;
+  return createPortal(
+    /* @__PURE__ */ jsxs(
+      "div",
+      {
+        ref,
+        "data-mixer-strip-color-popover": true,
+        role: "dialog",
+        "aria-label": "Pick track color",
+        style: {
+          position: "fixed",
+          top,
+          left,
+          zIndex: 1e3,
+          background: "var(--background-elevated, #1a1a1a)",
+          border: "1px solid var(--border, #333)",
+          padding: 6,
+          borderRadius: 4,
+          display: "flex",
+          flexDirection: "column",
+          gap: 6,
+          boxShadow: "0 12px 40px rgba(0, 0, 0, 0.45)"
+        },
+        children: [
+          /* @__PURE__ */ jsx("div", { style: { display: "grid", gridTemplateColumns: "repeat(8, 16px)", gridGap: 4 }, children: TRACK_PALETTE_32.map((color) => {
+            const isCurrent = color === currentColor;
+            return /* @__PURE__ */ jsx(
+              "button",
+              {
+                type: "button",
+                "data-mixer-strip-swatch": true,
+                "data-color": color,
+                "aria-label": `Color ${color}`,
+                "aria-current": isCurrent ? "true" : void 0,
+                onClick: () => {
+                  onPick(color);
+                  onClose();
+                },
+                style: {
+                  width: 16,
+                  height: 16,
+                  padding: 0,
+                  border: isCurrent ? "2px solid white" : "1px solid rgba(255,255,255,0.18)",
+                  background: color,
+                  cursor: "pointer",
+                  borderRadius: 3,
+                  boxSizing: "border-box"
+                }
+              },
+              color
+            );
+          }) }),
+          /* @__PURE__ */ jsxs(
+            "div",
+            {
+              style: {
+                display: "flex",
+                alignItems: "center",
+                gap: 6,
+                paddingTop: 4,
+                borderTop: "1px solid var(--border, rgba(255,255,255,0.12))",
+                fontSize: 11,
+                color: "var(--foreground-muted, rgba(255,255,255,0.55))"
+              },
+              children: [
+                /* @__PURE__ */ jsx("label", { htmlFor: "mixer-strip-custom-color", style: { flex: 1, cursor: "pointer" }, children: "Custom" }),
+                onReset && /* @__PURE__ */ jsx(
+                  "button",
+                  {
+                    type: "button",
+                    "data-mixer-strip-color-reset": true,
+                    "aria-label": "Reset to default colour",
+                    title: "Reset to the default palette colour",
+                    onClick: () => {
+                      onReset();
+                      onClose();
+                    },
+                    style: {
+                      padding: "1px 6px",
+                      fontSize: 10,
+                      border: "1px solid var(--border, rgba(255,255,255,0.18))",
+                      borderRadius: 3,
+                      background: "transparent",
+                      color: "inherit",
+                      cursor: "pointer"
+                    },
+                    children: "Default"
+                  }
+                ),
+                /* @__PURE__ */ jsx(
+                  "input",
+                  {
+                    id: "mixer-strip-custom-color",
+                    type: "color",
+                    "data-mixer-strip-custom-color": true,
+                    "aria-label": "Custom track color",
+                    defaultValue: customColor,
+                    onChange: (e) => onPick(e.currentTarget.value),
+                    style: {
+                      width: 28,
+                      height: 18,
+                      padding: 0,
+                      border: "1px solid var(--border, rgba(255,255,255,0.18))",
+                      borderRadius: 3,
+                      background: "transparent",
+                      cursor: "pointer"
+                    }
+                  }
+                )
+              ]
+            }
+          )
+        ]
+      }
+    ),
+    document.body
+  );
+}
+__name(StripColorPopover, "StripColorPopover");
+function PatternTrackChip() {
+  const { chunk } = useActiveChunk();
+  const { strips, applyToStripAt } = useMixerModel();
+  const [fileId, setFileId] = React28.useState(() => getActiveFileId());
+  React28.useEffect(() => onActiveEditorChange(() => setFileId(getActiveFileId())), []);
+  const trackMeta = useTrackMetaMap(fileId ?? void 0);
+  const [colorAnchor, setColorAnchor] = React28.useState(null);
+  const [renaming, setRenaming] = React28.useState(false);
+  const settledRef = React28.useRef(false);
+  const openRename = /* @__PURE__ */ __name(() => {
+    settledRef.current = false;
+    setRenaming(true);
+  }, "openRename");
+  const cancelRename = /* @__PURE__ */ __name(() => {
+    settledRef.current = true;
+    setRenaming(false);
+  }, "cancelRename");
+  const anchor = chunk ? chunk.statementRange[0] : null;
+  const strip = anchor != null ? stripContainingOffset(strips, anchor) : void 0;
+  if (!strip) return null;
+  const customColor = trackMeta.get(strip.name)?.color;
+  const dotColor = trackIdentity(strip.name, customColor).color;
+  const bareLabel = strip.label ?? "";
+  const renameSeed = bareLabel !== "" && bareLabel !== "$" ? bareLabel : "";
+  const commitRename = /* @__PURE__ */ __name((raw) => {
+    if (settledRef.current) return;
+    settledRef.current = true;
+    setRenaming(false);
+    const v = raw.trim();
+    if (!v) return;
+    applyToStripAt(strip.statementRange[0], (fresh, wb, doc) => {
+      const taken = new Set(otherTrackNames(doc, fresh.statementRange[0]));
+      if (commit(wb, renameEdit(fresh, v, taken), "rename") !== "written") return;
+      if (fileId) {
+        const prevColor = getTrackMeta(fileId, strip.name).color;
+        if (prevColor && strip.name !== v) {
+          setTrackMeta(fileId, v, { color: prevColor });
+          setTrackMeta(fileId, strip.name, { color: void 0 });
+        }
+      }
+    });
+  }, "commitRename");
+  return /* @__PURE__ */ jsxs(
+    "div",
+    {
+      "data-pattern-track-chip": true,
+      style: {
+        display: "flex",
+        alignItems: "center",
+        gap: 5,
+        minWidth: 0,
+        padding: "3px 8px",
+        background: "var(--surface, #14142a)",
+        border: "1px solid var(--border, #2a2a4a)",
+        borderRadius: "0 0 6px 0",
+        boxShadow: "0 1px 3px rgba(0,0,0,0.35)",
+        fontFamily: 'system-ui, -apple-system, "Segoe UI", sans-serif'
+      },
+      children: [
+        fileId ? /* @__PURE__ */ jsx(
+          "button",
+          {
+            type: "button",
+            "data-pattern-track-dot": true,
+            "aria-label": `Change colour of ${strip.shownName}`,
+            title: `${strip.shownName} \u2014 click to change colour`,
+            onClick: (e) => setColorAnchor(e.currentTarget.getBoundingClientRect()),
+            style: {
+              width: 9,
+              height: 9,
+              padding: 0,
+              border: "none",
+              borderRadius: "50%",
+              background: dotColor,
+              flexShrink: 0,
+              cursor: "pointer"
+            }
+          }
+        ) : /* @__PURE__ */ jsx(
+          "span",
+          {
+            "data-pattern-track-dot": true,
+            style: { width: 9, height: 9, borderRadius: "50%", background: dotColor, flexShrink: 0 }
+          }
+        ),
+        colorAnchor && fileId && /* @__PURE__ */ jsx(
+          StripColorPopover,
+          {
+            anchorRect: colorAnchor,
+            currentColor: dotColor,
+            onPick: (color) => setTrackMeta(fileId, strip.name, { color }),
+            onReset: () => setTrackMeta(fileId, strip.name, { color: void 0 }),
+            onClose: () => setColorAnchor(null)
+          }
+        ),
+        renaming ? /* @__PURE__ */ jsx(
+          "input",
+          {
+            "data-pattern-track-rename": true,
+            autoFocus: true,
+            defaultValue: renameSeed,
+            placeholder: "name this track",
+            spellCheck: false,
+            onFocus: (e) => e.currentTarget.select(),
+            onKeyDown: (e) => {
+              if (e.key === "Enter") {
+                e.preventDefault();
+                commitRename(e.currentTarget.value);
+              } else if (e.key === "Escape") {
+                e.preventDefault();
+                cancelRename();
+              }
+              e.stopPropagation();
+            },
+            onBlur: (e) => commitRename(e.currentTarget.value),
+            style: {
+              minWidth: 0,
+              width: 96,
+              fontSize: 11,
+              fontWeight: 600,
+              fontFamily: "inherit",
+              color: "var(--foreground, #e6e6ea)",
+              background: "rgba(255,255,255,0.08)",
+              border: "1px solid rgba(255,255,255,0.25)",
+              borderRadius: 3,
+              padding: "0 3px",
+              outline: "none"
+            }
+          }
+        ) : /* @__PURE__ */ jsx(
+          "span",
+          {
+            "data-pattern-track-name": true,
+            title: `${strip.shownName} \u2014 double-click to rename`,
+            onDoubleClick: openRename,
+            style: {
+              fontSize: 11,
+              fontWeight: 600,
+              color: "var(--foreground, #e6e6ea)",
+              maxWidth: 160,
+              overflow: "hidden",
+              textOverflow: "ellipsis",
+              whiteSpace: "nowrap",
+              cursor: "text"
+            },
+            children: strip.shownName
+          }
+        )
+      ]
+    }
+  );
+}
+__name(PatternTrackChip, "PatternTrackChip");
+
+// src/visualEdit/panels/rollTree.ts
+function eachHit(row, visit) {
+  for (const s of row.steps) {
+    for (const h of s.hits) visit(h);
+    for (const r of s.rows ?? []) eachHit(r, visit);
+  }
+}
+__name(eachHit, "eachHit");
+function treeRollOf(mini) {
+  return treeRollFrom(probeTrees(mini));
+}
+__name(treeRollOf, "treeRollOf");
+function treeRollFrom(probed) {
+  const rep = repeatingBars(probed);
+  if (!rep.ok) return rep;
+  const { bars, trees } = rep;
+  const parts = trees[0].parts.length;
+  const notes = [];
+  const perPart = new Array(parts).fill(0);
+  let numeric = null;
+  let why = null;
+  trees.forEach((t, b) => {
+    t.parts.forEach((row, p) => {
+      eachHit(row, (h) => {
+        if (why) return;
+        const read5 = rollPitch(h.value);
+        if (typeof read5 === "string") {
+          why = read5;
+          return;
+        }
+        if (numeric !== null && numeric !== read5.numeric) {
+          why = "mixed-pitch-domain";
+          return;
+        }
+        numeric = read5.numeric;
+        const midi = read5.numeric ? Number(read5.pitch) : pitchToMidi(read5.pitch);
+        if (midi === null || !Number.isFinite(midi)) {
+          why = "wrong-surface";
+          return;
+        }
+        notes.push({ begin: b + fracNum(h.begin), end: Math.min(bars, b + fracNum(h.end)), midi, part: p });
+        perPart[p]++;
+      });
+    });
+  });
+  if (why) return { ok: false, why };
+  if (notes.length === 0) return { ok: false, why: "no-hits" };
+  notes.sort((x, y) => x.begin - y.begin || x.midi - y.midi);
+  let linesPart = 0;
+  perPart.forEach((n, p) => {
+    if (n > perPart[linesPart]) linesPart = p;
+  });
+  const lines = [];
+  let linesWhy = null;
+  for (const t of trees) {
+    const steps = barStepsOrWhy(t.parts[linesPart], "");
+    if (typeof steps === "string") {
+      linesWhy = steps;
+      break;
+    }
+    lines.push(steps);
+  }
+  return { ok: true, bars, numeric: numeric ?? false, notes, parts, linesPart, lines: linesWhy ? null : lines, linesWhy };
+}
+__name(treeRollFrom, "treeRollFrom");
+var NOT_A_ROLL = /* @__PURE__ */ new Set(["wrong-surface", "no-note-content", "mixed-pitch-domain", "escaped-source"]);
+var lookOnlyTreeRoll = perText(lookOnlyTreeRollUncached);
+function lookOnlyTreeRollUncached(mini) {
+  const r = parsePianoRoll(mini);
+  if (r.ok || r.lookOnly) return null;
+  if (NOT_A_ROLL.has(r.gate)) return null;
+  const t = treeRollOf(mini);
+  if (!t.ok) return { why: t.why };
+  const { ok: _ok, ...roll } = t;
+  return { roll, reason: r.reason };
+}
+__name(lookOnlyTreeRollUncached, "lookOnlyTreeRollUncached");
+
+// src/visualEdit/panels/soundCatalog.ts
+var INSTRUMENTS = [
+  {
+    group: "Synths",
+    options: [
+      { value: "sawtooth", label: "Sawtooth" },
+      { value: "square", label: "Square" },
+      { value: "triangle", label: "Triangle" },
+      { value: "sine", label: "Sine" }
+    ]
+  },
+  {
+    group: "Keys",
+    options: [
+      { value: "piano", label: "Piano" },
+      { value: "gm_epiano1", label: "E-Piano" },
+      { value: "gm_harpsichord", label: "Harpsichord" },
+      { value: "gm_church_organ", label: "Organ" },
+      { value: "gm_vibraphone", label: "Vibraphone" },
+      { value: "gm_marimba", label: "Marimba" }
+    ]
+  },
+  {
+    group: "Strings",
+    options: [
+      { value: "gm_violin", label: "Violin" },
+      { value: "gm_cello", label: "Cello" },
+      { value: "gm_string_ensemble_1", label: "String Ensemble" },
+      { value: "gm_pizzicato_strings", label: "Pizzicato Strings" }
+    ]
+  },
+  {
+    group: "Winds & Brass",
+    options: [
+      { value: "gm_alto_sax", label: "Alto Sax" },
+      { value: "gm_tenor_sax", label: "Tenor Sax" },
+      { value: "gm_flute", label: "Flute" },
+      { value: "gm_clarinet", label: "Clarinet" },
+      { value: "gm_trumpet", label: "Trumpet" },
+      { value: "gm_trombone", label: "Trombone" }
+    ]
+  },
+  {
+    group: "Guitar & Bass",
+    options: [
+      { value: "gm_acoustic_guitar_nylon", label: "Nylon Guitar" },
+      { value: "gm_electric_guitar_clean", label: "Electric Guitar" },
+      { value: "gm_acoustic_bass", label: "Acoustic Bass" },
+      { value: "gm_synth_bass_1", label: "Synth Bass" }
+    ]
+  },
+  {
+    group: "Voice & Pad",
+    options: [
+      { value: "gm_choir_aahs", label: "Choir" },
+      { value: "gm_pad_warm", label: "Warm Pad" },
+      { value: "gm_lead_2_sawtooth", label: "Saw Lead" }
+    ]
+  }
+];
+var DRUM_KITS = [
+  {
+    group: "Roland",
+    options: [
+      { value: "RolandTR808", label: "Roland TR-808" },
+      { value: "RolandTR909", label: "Roland TR-909" },
+      { value: "RolandTR707", label: "Roland TR-707" },
+      { value: "RolandTR727", label: "Roland TR-727" },
+      { value: "RolandTR606", label: "Roland TR-606" },
+      { value: "RolandTR505", label: "Roland TR-505" },
+      { value: "RolandTR626", label: "Roland TR-626" },
+      { value: "RolandCompurhythm1000", label: "Roland CR-1000" },
+      { value: "RolandCompurhythm78", label: "Roland CR-78" },
+      { value: "RolandR8", label: "Roland R-8" }
+    ]
+  },
+  {
+    group: "Yamaha",
+    options: [
+      { value: "YamahaRX5", label: "Yamaha RX5" },
+      { value: "YamahaRX21", label: "Yamaha RX21" },
+      { value: "YamahaRY30", label: "Yamaha RY30" },
+      { value: "YamahaRM50", label: "Yamaha RM50" },
+      { value: "YamahaTG33", label: "Yamaha TG33" }
+    ]
+  },
+  {
+    group: "Akai",
+    options: [
+      { value: "AkaiLinn", label: "Akai Linn" },
+      { value: "AkaiMPC60", label: "Akai MPC60" },
+      { value: "AkaiXR10", label: "Akai XR10" }
+    ]
+  },
+  {
+    group: "Linn",
+    options: [
+      { value: "LinnDrum", label: "LinnDrum" },
+      { value: "LinnLM1", label: "Linn LM-1" },
+      { value: "LinnLM2", label: "Linn LM-2" },
+      { value: "Linn9000", label: "Linn 9000" }
+    ]
+  },
+  {
+    group: "Other classics",
+    options: [
+      { value: "AlesisHR16", label: "Alesis HR-16" },
+      { value: "AlesisSR16", label: "Alesis SR-16" },
+      { value: "BossDR55", label: "Boss DR-55" },
+      { value: "BossDR110", label: "Boss DR-110" },
+      { value: "BossDR550", label: "Boss DR-550" },
+      { value: "CasioRZ1", label: "Casio RZ-1" },
+      { value: "EmuDrumulator", label: "E-mu Drumulator" },
+      { value: "EmuSP12", label: "E-mu SP-12" },
+      { value: "KorgKR55", label: "Korg KR-55" },
+      { value: "KorgMinipops", label: "Korg Mini Pops" },
+      { value: "OberheimDMX", label: "Oberheim DMX" },
+      { value: "SequentialCircuitsDrumtracks", label: "Sequential Drumtraks" },
+      { value: "SimmonsSDS5", label: "Simmons SDS-5" },
+      { value: "RhythmAce", label: "Rhythm Ace" }
+    ]
+  }
+];
+var DRUM_SOUNDS = [
+  { value: "bd", label: "Kick (bd)" },
+  { value: "sd", label: "Snare (sd)" },
+  { value: "rim", label: "Rim (rim)" },
+  { value: "cp", label: "Clap (cp)" },
+  { value: "hh", label: "Hi-Hat (hh)" },
+  { value: "oh", label: "Open Hat (oh)" },
+  { value: "lt", label: "Low Tom (lt)" },
+  { value: "mt", label: "Mid Tom (mt)" },
+  { value: "ht", label: "Hi Tom (ht)" },
+  { value: "cr", label: "Crash (cr)" },
+  { value: "rd", label: "Ride (rd)" },
+  { value: "sh", label: "Shaker (sh)" },
+  { value: "cb", label: "Cowbell (cb)" },
+  { value: "perc", label: "Perc (perc)" },
+  { value: "tb", label: "Tambourine (tb)" }
+];
+
+// src/visualEdit/panels/tabs.ts
+var PATTERN_TAB_ID = "pattern";
+var MIXER_CONSOLE_TAB_ID = "mixer-console";
+var SEQUENCER_TAB_ID = "sequencer";
+var MIXER_TAB_ID = "mixer";
+var PIANO_ROLL_TAB_ID = "piano-roll";
+var VISUAL_EDIT_TABS = [
+  {
+    id: PATTERN_TAB_ID,
+    title: "Pattern",
+    hint: "Click a drum or melodic pattern to edit it here.",
+    icon: "symbol-array"
+  },
+  {
+    id: MIXER_CONSOLE_TAB_ID,
+    title: "Mixer",
+    hint: "Every track as a channel strip \u2014 fader, pan, mute, meter.",
+    icon: "settings"
+  }
+];
+var BAR_GAP = 8;
+var ROW_PX = 16;
+var KEY_PX = 98;
+function lineColor(depth) {
+  if (depth <= 1) return "var(--foreground-muted, #6a6a90)";
+  if (depth === 2) return "color-mix(in srgb, var(--foreground-muted, #6a6a90) 55%, transparent)";
+  return "color-mix(in srgb, var(--foreground-muted, #6a6a90) 30%, transparent)";
+}
+__name(lineColor, "lineColor");
+function TreeRollGrid({ roll, reason }) {
+  const scrollRef = React28.useRef(null);
+  const phone = usePhoneGrid().phone;
+  const zoom = useGridZoom(scrollRef, !phone, true);
+  const { bars } = roll;
+  const fit = zoom.avail !== null ? Math.max(40, (zoom.avail - BAR_GAP * (bars - 1)) / bars) : 320;
+  const barPx = fit * zoom.level;
+  const openPx = zoom.level > 1 ? OPEN_PX : Infinity;
+  const x = /* @__PURE__ */ __name((t) => {
+    const b = Math.min(bars - 1, Math.max(0, Math.floor(t)));
+    return b * (barPx + BAR_GAP) + (t - b) * barPx;
+  }, "x");
+  const trackPx = bars * barPx + (bars - 1) * BAR_GAP;
+  const rows = React28.useMemo(() => {
+    const ms = roll.notes.map((n) => n.midi);
+    const lo = Math.min(...ms);
+    const hi = Math.max(...ms);
+    return Array.from({ length: hi - lo + 1 }, (_, i) => hi - i);
+  }, [roll]);
+  const rowOf2 = /* @__PURE__ */ __name((midi) => rows[0] - midi, "rowOf");
+  const drawing = React28.useMemo(() => roll.lines ? drawTreeRow(roll.lines, barPx, openPx) : null, [roll, barPx, openPx]);
+  const ruler = React28.useMemo(
+    () => roll.lines ? treeRuler(roll.lines, barPx, openPx) : Array.from({ length: bars }, (_, b) => ({ at: b, label: String(b + 1) })),
+    [roll, barPx, openPx, bars]
+  );
+  const headRef = React28.useRef(null);
+  const xRef = React28.useRef(x);
+  xRef.current = x;
+  React28.useEffect(() => {
+    let raf = 0;
+    const tick = /* @__PURE__ */ __name(() => {
+      const el = headRef.current;
+      if (el) {
+        const t = treePlayhead(readCurrentCycle(), bars);
+        if (t === null) el.style.display = "none";
+        else {
+          el.style.display = "block";
+          el.style.transform = `translateX(${xRef.current(t)}px)`;
+          el.dataset.treePlayhead = t.toFixed(4);
+        }
+      }
+      raf = requestAnimationFrame(tick);
+    }, "tick");
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [bars]);
+  const muted3 = "var(--foreground-muted, #a0a0aa)";
+  const height = rows.length * (ROW_PX + 1);
+  return /* @__PURE__ */ jsx(
+    "div",
+    {
+      ref: scrollRef,
+      "data-bottom-panel-tab": "piano-roll",
+      "data-look-only": "tree",
+      "data-tree-roll": true,
+      "data-tree-bars": bars,
+      "data-roll-lines-part": roll.linesPart,
+      "data-pattern-scroll": true,
+      style: { padding: 16, height: "100%", overflow: "auto", boxSizing: "border-box", fontFamily: 'system-ui, -apple-system, "Segoe UI", sans-serif' },
+      children: /* @__PURE__ */ jsxs("div", { style: { display: "flex", flexDirection: "column", gap: 4, width: KEY_PX + 6 + trackPx + 28, paddingRight: 28, minWidth: "100%", boxSizing: "border-box" }, children: [
+        /* @__PURE__ */ jsxs("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, marginBottom: 4, position: "sticky", left: 0, width: zoom.avail !== null ? zoom.avail + KEY_PX + 6 : void 0 }, children: [
+          /* @__PURE__ */ jsx(PatternTrackChip, {}),
+          !phone && /* @__PURE__ */ jsx(GridZoomControl, { zoom })
+        ] }),
+        /* @__PURE__ */ jsx("div", { "data-roll-look-only": true, style: { fontSize: 11, color: muted3, paddingBottom: 2, position: "sticky", left: 0 }, children: lookOnlyLine({ reason }) }),
+        /* @__PURE__ */ jsxs("div", { "data-roll-ruler": true, "aria-hidden": "true", style: { display: "flex", gap: 6, height: 12 }, children: [
+          /* @__PURE__ */ jsx("div", { style: { width: KEY_PX, flex: "0 0 auto" } }),
+          /* @__PURE__ */ jsx("div", { style: { position: "relative", width: trackPx, flex: "0 0 auto", height: "100%" }, children: ruler.map(({ at, label }) => {
+            const isBar = !label.includes(".");
+            return /* @__PURE__ */ jsx(
+              "span",
+              {
+                "data-roll-ruler-label": label,
+                "data-ruler-bar": isBar ? "" : void 0,
+                "data-tree-at": at.toFixed(6),
+                style: { position: "absolute", left: x(at), bottom: 0, fontSize: 9, lineHeight: "10px", whiteSpace: "nowrap", fontVariantNumeric: "tabular-nums", fontWeight: isBar ? 600 : 400, color: isBar ? "var(--foreground, #e6e6ea)" : muted3 },
+                children: label
+              },
+              label
+            );
+          }) })
+        ] }),
+        /* @__PURE__ */ jsxs("div", { role: "table", "aria-label": "Piano roll, look only", style: { display: "flex", gap: 6 }, children: [
+          /* @__PURE__ */ jsx("div", { style: { width: KEY_PX, flex: "0 0 auto", display: "flex", flexDirection: "column", gap: 1 }, children: rows.map((midi) => /* @__PURE__ */ jsx(
+            "div",
+            {
+              role: "rowheader",
+              "data-roll-key": midi,
+              style: {
+                height: ROW_PX,
+                fontSize: 9,
+                lineHeight: `${ROW_PX}px`,
+                textAlign: "right",
+                paddingRight: 4,
+                color: muted3,
+                background: !roll.numeric && isBlackKey(midi) ? "var(--background, #1a1a20)" : "var(--background-elevated, #26262c)",
+                borderRadius: 2
+              },
+              children: roll.numeric ? midi : cLabel(midi) ?? noteDisplayName(midi)
+            },
+            midi
+          )) }),
+          /* @__PURE__ */ jsxs("div", { role: "cell", title: lookOnlyLine({ reason }), style: { position: "relative", width: trackPx, height, flex: "0 0 auto" }, children: [
+            rows.map((midi, i) => /* @__PURE__ */ jsx(
+              "div",
+              {
+                style: {
+                  position: "absolute",
+                  left: 0,
+                  right: 0,
+                  top: i * (ROW_PX + 1),
+                  height: ROW_PX,
+                  background: !roll.numeric && isBlackKey(midi) ? "var(--background, #1a1a20)" : "var(--background-elevated, #222228)"
+                }
+              },
+              midi
+            )),
+            Array.from({ length: bars - 1 }, (_, b) => /* @__PURE__ */ jsx("div", { style: { position: "absolute", left: x(b + 1) - BAR_GAP, width: BAR_GAP, top: 0, bottom: 0, background: "var(--background, #0f0f12)" } }, `gap${b}`)),
+            drawing?.lines.map((l) => /* @__PURE__ */ jsx(
+              "div",
+              {
+                "data-tree-line": l.depth,
+                style: { position: "absolute", left: x(l.at) - 1, width: 2, top: 0, bottom: 0, background: lineColor(l.depth), pointerEvents: "none" }
+              },
+              `l${l.at}`
+            )),
+            roll.notes.map((n, i) => {
+              const dim = roll.parts > 1 && n.part !== roll.linesPart;
+              const w = Math.max(3, x(n.end) - x(n.begin) - 1);
+              return /* @__PURE__ */ jsx(
+                "div",
+                {
+                  "data-tree-note": n.midi,
+                  "data-tree-begin": n.begin.toFixed(6),
+                  "data-tree-end": n.end.toFixed(6),
+                  "data-roll-dim": dim ? "" : void 0,
+                  title: roll.numeric ? String(n.midi) : noteDisplayName(n.midi),
+                  style: {
+                    position: "absolute",
+                    left: x(n.begin) + 1,
+                    width: w,
+                    top: rowOf2(n.midi) * (ROW_PX + 1) + 1,
+                    height: ROW_PX - 2,
+                    boxSizing: "border-box",
+                    borderRadius: 3,
+                    background: "var(--accent, #7c6cf0)",
+                    opacity: dim ? 0.35 : 1,
+                    fontSize: 9,
+                    lineHeight: `${ROW_PX - 2}px`,
+                    paddingLeft: 3,
+                    overflow: "hidden",
+                    whiteSpace: "nowrap",
+                    color: "var(--background, #1c1c22)",
+                    pointerEvents: "none"
+                  },
+                  children: w > 24 ? roll.numeric ? String(n.midi) : noteDisplayName(n.midi) : null
+                },
+                i
+              );
+            }),
+            /* @__PURE__ */ jsx(
+              "div",
+              {
+                ref: headRef,
+                "aria-hidden": "true",
+                "data-tree-playhead-line": true,
+                style: { display: "none", position: "absolute", left: -1, top: 0, bottom: 0, width: 2, background: "var(--foreground, #e6e6ea)", opacity: 0.6, pointerEvents: "none" }
+              }
+            )
+          ] })
+        ] })
+      ] })
+    }
+  );
+}
+__name(TreeRollGrid, "TreeRollGrid");
+var keyOf2 = /* @__PURE__ */ __name((at, mini) => `${at}:${mini ?? ""}`, "keyOf");
+function stepWriteEdits(fresh, from, edit) {
+  const [start, end] = fresh.miniRange;
+  return end - start === from.length ? [{ range: [start + edit.from, start + edit.to], text: edit.insert }] : gridWriteEdits(fresh, applyStepEdit(from, edit), null);
+}
+__name(stepWriteEdits, "stepWriteEdits");
+function useGridModel(opts) {
+  const { chunk, applyEdit, beginGesture, endGesture } = useActiveChunk();
+  const [model, setModel] = React28.useState(null);
+  const [read5, setRead] = React28.useState(null);
+  const modelRef = React28.useRef(null);
+  React28.useEffect(() => {
+    modelRef.current = model;
+  }, [model]);
+  const optsRef = React28.useRef(opts);
+  optsRef.current = opts;
+  const viewScale = opts.viewScale ?? UNREFINED;
+  const modelScaleRef = React28.useRef(UNREFINED);
+  const ownEchoRef = React28.useRef(null);
+  const keepRef = React28.useRef(null);
+  const patternKeyRef = React28.useRef(null);
+  const patternKey = React28.useMemo(() => {
+    if (!chunk) return patternKeyRef.current = null;
+    const key3 = keyOf2(chunk.exprRange[0], chunk.miniString);
+    if (key3 !== ownEchoRef.current) patternKeyRef.current = key3;
+    return patternKeyRef.current;
+  }, [chunk]);
+  React28.useEffect(() => {
+    const o = optsRef.current;
+    if (!chunk || chunk.miniString === null || !o.eligible(chunk)) {
+      modelRef.current = null;
+      setModel(null);
+      setRead(null);
+      return;
+    }
+    const held2 = reconcileGrid(
+      o,
+      chunk.miniString,
+      readChunkGain(chunk),
+      viewScale,
+      modelRef.current,
+      modelScaleRef.current
+    );
+    if (!held2) {
+      modelRef.current = null;
+      setModel(null);
+      setRead(null);
+      return;
+    }
+    setRead(held2.read);
+    modelScaleRef.current = viewScale;
+    const pending2 = keepRef.current;
+    keepRef.current = null;
+    const kept = pending2 && pending2.mini === chunk.miniString && held2.model !== modelRef.current ? pending2.keep(held2.model) : held2.model;
+    modelRef.current = kept;
+    setModel(kept);
+  }, [chunk, viewScale]);
+  const writeModel = React28.useCallback(
+    (next) => {
+      if (modelRef.current?.lookOnly) return;
+      const o = optsRef.current;
+      const plan = gridWritePlan(o, next);
+      if (plan == null) return;
+      if (plan.spellsRefinement) modelScaleRef.current = UNREFINED;
+      modelRef.current = plan.written;
+      setModel(plan.written);
+      if (plan.spellsRefinement) o.onViewScaleConsumed?.();
+      applyEdit((fresh, wb) => {
+        ownEchoRef.current = keyOf2(fresh.exprRange[0], plan.mini);
+        commit(wb, gridWriteEdits(fresh, plan.mini, plan.gain), o.source);
+      });
+    },
+    [applyEdit]
+  );
+  const mutate = React28.useCallback(
+    (fn) => {
+      const prev = modelRef.current;
+      if (prev == null) return;
+      const next = fn(prev);
+      if (next === prev) return;
+      writeModel(next);
+    },
+    [writeModel]
+  );
+  const settle2 = React28.useCallback((next) => writeModel(next), [writeModel]);
+  const writeMini = React28.useCallback(
+    (mini) => {
+      if (modelRef.current?.lookOnly) return;
+      applyEdit((fresh, wb) => {
+        commit(wb, gridWriteEdits(fresh, mini, null), optsRef.current.source);
+      });
+    },
+    [applyEdit]
+  );
+  const writeStep = React28.useCallback(
+    (from, edit, keep) => {
+      if (modelRef.current?.lookOnly) return false;
+      let wrote = false;
+      let written = null;
+      const drawn = modelRef.current?.steps;
+      applyEdit((fresh, wb) => {
+        if (fresh.miniString !== from || !fresh.miniRange) return;
+        const after = applyStepEdit(from, edit);
+        written = after;
+        keepRef.current = keep ? { mini: after, keep } : null;
+        ownEchoRef.current = keyOf2(fresh.exprRange[0], after);
+        wrote = commit(wb, stepWriteEdits(fresh, from, edit), optsRef.current.source) === "written";
+      });
+      const o = optsRef.current;
+      if (wrote && written !== null && (o.viewScale ?? UNREFINED) !== UNREFINED) {
+        const natural = o.parse(written, UNREFINED);
+        if (natural.ok && natural.model.steps === drawn) {
+          modelScaleRef.current = UNREFINED;
+          o.onViewScaleConsumed?.();
+        }
+      }
+      return wrote;
+    },
+    [applyEdit]
+  );
+  return { model, read: read5, chunk, mutate, settle: settle2, writeMini, writeStep, beginGesture, endGesture, patternKey, applyEdit };
+}
+__name(useGridModel, "useGridModel");
 function usePatternLength(chunk, model, parse8, writeMini) {
   const mini = model ? chunk?.miniString ?? null : null;
   const bars = model?.bars ?? 1;
   const gain = chunk ? readChunkGain(chunk) : null;
   const velocity = gain?.mini != null;
-  const parseRef = React32.useRef(parse8);
+  const parseRef = React28.useRef(parse8);
   parseRef.current = parse8;
-  const cache3 = React32.useRef(null);
+  const cache3 = React28.useRef(null);
   const verdict = /* @__PURE__ */ __name(() => {
     if (mini === null || gain === null) return null;
     const key3 = `${bars}|${velocity}|${mini}`;
@@ -43560,14 +43017,47 @@ function report(attempted, reason) {
   emitLog({ level: "warn", runtime: "stave", message: `${attempted} \u2014 ${reason}, so it was left unchanged.` });
 }
 __name(report, "report");
+function VisualEditStandby({
+  panel,
+  hint,
+  icon
+}) {
+  return React28.createElement(
+    "div",
+    {
+      "data-bottom-panel-tab": `${panel}-standby`,
+      style: {
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+        gap: 10,
+        height: "100%",
+        minHeight: 96,
+        padding: 24,
+        textAlign: "center",
+        color: "var(--foreground-muted, #a0a0aa)",
+        fontSize: 12,
+        fontFamily: 'system-ui, -apple-system, "Segoe UI", sans-serif'
+      }
+    },
+    icon ? React28.createElement("span", {
+      className: `codicon codicon-${icon}`,
+      "aria-hidden": true,
+      style: { fontSize: 22, opacity: 0.6 }
+    }) : null,
+    React28.createElement("span", null, hint)
+  );
+}
+__name(VisualEditStandby, "VisualEditStandby");
 function opensRhythmLine(call) {
   const raw = call.args[0]?.raw ?? "";
   return call.name === "struct" && (/^["'`]/.test(raw) || /\.pick\w*\(\s*\[\s*["'`]/.test(raw));
 }
 __name(opensRhythmLine, "opensRhythmLine");
-var BAR_GAP3 = 8;
-var NAME_PX2 = 96;
-var ROW_PX3 = 22;
+var BAR_GAP2 = 8;
+var NAME_PX = 96;
+var ROW_PX2 = 22;
 var RESIZE_ZONE_PX = 8;
 var DRAG_THRESHOLD = 4;
 var STEP_REFUSALS = {
@@ -43596,18 +43086,18 @@ function report2(attempted, why) {
   });
 }
 __name(report2, "report");
-function outline2(depth) {
+function outline(depth) {
   if (depth <= 1) return "1px solid var(--border, #3a3a42)";
   if (depth === 2) return "1px solid color-mix(in srgb, var(--border, #3a3a42) 60%, transparent)";
   return "1px dashed color-mix(in srgb, var(--border, #3a3a42) 50%, transparent)";
 }
-__name(outline2, "outline");
-function lineColor3(depth) {
+__name(outline, "outline");
+function lineColor2(depth) {
   if (depth <= 1) return "var(--foreground-muted, #6a6a90)";
   if (depth === 2) return "color-mix(in srgb, var(--foreground-muted, #6a6a90) 55%, transparent)";
   return "color-mix(in srgb, var(--foreground-muted, #6a6a90) 30%, transparent)";
 }
-__name(lineColor3, "lineColor");
+__name(lineColor2, "lineColor");
 var NO_ROWS = [];
 var cellKeyOf = /* @__PURE__ */ __name((ri, c) => `${ri}:${c.bar}:${c.begin.n}/${c.begin.d}`, "cellKeyOf");
 var listOf = /* @__PURE__ */ __name((items) => items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`, "listOf");
@@ -43616,35 +43106,39 @@ function parseForLength(mini, _scale) {
   return g.ok ? { ok: true, model: { bars: g.bars } } : { ok: false, reason: "this pattern doesn't open as a grid" };
 }
 __name(parseForLength, "parseForLength");
-function ExactStepGrid({ notice = null, onResolution }) {
+function ExactStepGrid({
+  notice = null,
+  onResolution,
+  shared = false
+}) {
   const { chunk, applyEdit, beginGesture, endGesture } = useActiveChunk();
   const mini = chunk?.miniString ?? null;
   const eligible = !!chunk && mini !== null && opensStepGrid(chunk);
   const stmtId = chunk ? chunk.statementRange[0] : null;
-  const [kept, setKept] = React32.useState([]);
-  const ownWrite = React32.useRef(null);
-  const lastText = React32.useRef({ stmt: stmtId, mini });
-  React32.useEffect(() => {
+  const [kept, setKept] = React28.useState([]);
+  const ownWrite = React28.useRef(null);
+  const lastText = React28.useRef({ stmt: stmtId, mini });
+  React28.useEffect(() => {
     const was = lastText.current;
     lastText.current = { stmt: stmtId, mini };
     if (was.stmt !== stmtId || was.mini !== mini && ownWrite.current !== mini) setKept([]);
   }, [stmtId, mini]);
-  const probed = React32.useMemo(() => eligible ? probeTrees(mini) : null, [eligible, mini]);
-  const [slotsWanted, setSlotsWanted] = React32.useState(null);
-  const ownPlaces = React32.useMemo(() => {
-    const g = probed ? exactGridFrom(probed, kept) : null;
+  const probed = React28.useMemo(() => eligible ? probeTrees(mini) : null, [eligible, mini]);
+  const [slotsWanted, setSlotsWanted] = React28.useState(null);
+  const ownPlaces = React28.useMemo(() => {
+    const g = probed ? exactGridFrom(probed, kept, 1, shared) : null;
     return g && g.ok ? placesPerBar(g.rows) : 0;
-  }, [probed, kept]);
+  }, [probed, kept, shared]);
   const snap = snapFor(slotsWanted, ownPlaces);
-  const grid = React32.useMemo(() => probed ? exactGridFrom(probed, kept, snap) : null, [probed, kept, snap]);
+  const grid = React28.useMemo(() => probed ? exactGridFrom(probed, kept, snap, shared) : null, [probed, kept, snap, shared]);
   const ok = grid && grid.ok && !playsNumbers(grid.trees) ? grid : null;
   const bars = ok?.bars ?? 1;
-  const gain = React32.useMemo(() => chunk ? readChunkGain(chunk) : null, [chunk]);
-  const gridRef_ = React32.useRef(ok);
+  const gain = React28.useMemo(() => chunk ? readChunkGain(chunk) : null, [chunk]);
+  const gridRef_ = React28.useRef(ok);
   gridRef_.current = ok;
-  const miniRef = React32.useRef(mini);
+  const miniRef = React28.useRef(mini);
   miniRef.current = mini;
-  const writeEdit = React32.useCallback(
+  const writeEdit = React28.useCallback(
     (from, edit) => {
       let wrote = false;
       applyEdit((fresh, wb) => {
@@ -43656,7 +43150,7 @@ function ExactStepGrid({ notice = null, onResolution }) {
     },
     [applyEdit]
   );
-  const writeMini = React32.useCallback(
+  const writeMini = React28.useCallback(
     (text) => {
       applyEdit((fresh, wb) => {
         ownWrite.current = text;
@@ -43675,25 +43169,25 @@ function ExactStepGrid({ notice = null, onResolution }) {
   );
   const length = usePatternLength(chunk, ok ? { bars: ok.bars } : null, parseForLength, writeMini);
   const span = bars;
-  const playedNotes = React32.useMemo(() => chunk && ok ? stepNotes(chunk, span) : null, [chunk, ok, span]);
+  const playedNotes = React28.useMemo(() => chunk && ok ? stepNotes(chunk, span) : null, [chunk, ok, span]);
   const [colorMode] = useNoteColorMode();
   const phone = usePhoneGrid();
-  const scrollRef = React32.useRef(null);
+  const scrollRef = React28.useRef(null);
   const rulerPan = useRulerPan(scrollRef, phone.phone);
   const zoom = useGridZoom(scrollRef, !phone.phone, !!ok);
-  const maxCellsInBar = React32.useMemo(() => {
+  const maxCellsInBar = React28.useMemo(() => {
     let most = 1;
     for (const r of ok?.rows ?? []) {
       const perBar2 = /* @__PURE__ */ new Map();
-      for (const c of r.cells) if (!c.split) perBar2.set(c.bar, (perBar2.get(c.bar) ?? 0) + 1);
+      for (const c of r.cells) if (shared || !c.split) perBar2.set(c.bar, (perBar2.get(c.bar) ?? 0) + 1);
       for (const n of perBar2.values()) most = Math.max(most, n);
     }
     return most;
-  }, [ok]);
-  const fit = zoom.avail !== null ? Math.max(40, (zoom.avail - BAR_GAP3 * (bars - 1)) / bars) : 320;
+  }, [ok, shared]);
+  const fit = zoom.avail !== null ? Math.max(40, (zoom.avail - BAR_GAP2 * (bars - 1)) / bars) : 320;
   const fingerPx = PHONE_STEP_MIN + 2;
   const halfPx = phone.phone ? fingerPx : OPEN_PX;
-  const narrowest = React32.useMemo(() => {
+  const narrowest = React28.useMemo(() => {
     let w = 1;
     for (const r of ok?.rows ?? []) for (const c of r.cells) w = Math.min(w, cellEnd(c) - cellAt(c));
     return w;
@@ -43703,23 +43197,23 @@ function ExactStepGrid({ notice = null, onResolution }) {
   const openPx = zoom.level > 1 ? OPEN_PX : Infinity;
   const x = /* @__PURE__ */ __name((t) => {
     const b = Math.min(bars - 1, Math.max(0, Math.floor(t)));
-    return b * (barPx + BAR_GAP3) + (t - b) * barPx;
+    return b * (barPx + BAR_GAP2) + (t - b) * barPx;
   }, "x");
-  const xRef = React32.useRef(x);
+  const xRef = React28.useRef(x);
   xRef.current = x;
-  const trackPx = bars * barPx + (bars - 1) * BAR_GAP3;
+  const trackPx = bars * barPx + (bars - 1) * BAR_GAP2;
   const rows = ok?.rows ?? NO_ROWS;
-  const drawn = React32.useMemo(() => rows.map((r) => drawnCells(r.cells, barPx, halfPx)), [rows, barPx, halfPx]);
-  const levelAt = React32.useMemo(() => {
+  const drawn = React28.useMemo(() => rows.map((r) => shared ? r.cells : drawnCells(r.cells, barPx, halfPx)), [rows, barPx, halfPx, shared]);
+  const levelAt = React28.useMemo(() => {
     const times = [.../* @__PURE__ */ new Set([...drawn.flatMap((cs) => cs.map(cellAt)), ...rows.flatMap((r) => r.hits.map((h) => h.begin))])];
     const levels = gain ? gainLevelsAt(gain, times) : null;
     const out = /* @__PURE__ */ new Map();
     if (levels) times.forEach((t, i) => out.set(t.toFixed(9), levels[i]));
     return out;
   }, [drawn, rows, gain]);
-  const drawings = React32.useMemo(() => rows.map((r) => r.bars ? drawTreeRow(r.bars, barPx, openPx) : null), [rows, barPx, openPx]);
+  const drawings = React28.useMemo(() => rows.map((r) => r.bars ? drawTreeRow(r.bars, barPx, openPx) : null), [rows, barPx, openPx]);
   const orderOf = /* @__PURE__ */ __name((r) => rows.filter((k) => k.part === r.part).map((k) => k.sound), "orderOf");
-  const answers = React32.useMemo(() => {
+  const answers = React28.useMemo(() => {
     const out = /* @__PURE__ */ new Map();
     if (!ok || mini === null) return out;
     rows.forEach((r, ri) => {
@@ -43728,9 +43222,9 @@ function ExactStepGrid({ notice = null, onResolution }) {
     });
     return out;
   }, [ok, mini, drawn, levelAt]);
-  const answersRef = React32.useRef(answers);
+  const answersRef = React28.useRef(answers);
   answersRef.current = answers;
-  const resizable = React32.useMemo(() => {
+  const resizable = React28.useMemo(() => {
     const out = /* @__PURE__ */ new Set();
     if (!ok || mini === null) return out;
     rows.forEach((r, ri) => {
@@ -43744,15 +43238,15 @@ function ExactStepGrid({ notice = null, onResolution }) {
     });
     return out;
   }, [ok, mini]);
-  const [cursor, setCursor] = React32.useState(null);
+  const [cursor, setCursor] = React28.useState(null);
   const liveCursor = cursor && cursor.row < rows.length && cursor.col < bars ? cursor : null;
-  const cursorRef = React32.useRef(liveCursor);
+  const cursorRef = React28.useRef(liveCursor);
   cursorRef.current = liveCursor;
-  const stops = React32.useMemo(() => rows.map((r) => r.cells.filter((c) => !c.split).map(cellAt)), [rows]);
-  const stopsRef = React32.useRef(stops);
+  const stops = React28.useMemo(() => rows.map((r) => r.cells.filter((c) => shared || !c.split).map(cellAt)), [rows, shared]);
+  const stopsRef = React28.useRef(stops);
   stopsRef.current = stops;
-  const stmtRef = React32.useRef(stmtId);
-  React32.useEffect(() => {
+  const stmtRef = React28.useRef(stmtId);
+  React28.useEffect(() => {
     if (stmtRef.current !== stmtId) {
       stmtRef.current = stmtId;
       setCursor(null);
@@ -43760,15 +43254,15 @@ function ExactStepGrid({ notice = null, onResolution }) {
     }
   }, [stmtId]);
   const tab = liveCursor ?? { row: 0, col: 0 };
-  const focusNext = React32.useRef(false);
-  const gridBox = React32.useRef(null);
-  React32.useEffect(() => {
+  const focusNext = React28.useRef(false);
+  const gridBox = React28.useRef(null);
+  React28.useEffect(() => {
     if (!focusNext.current) return;
     focusNext.current = false;
     gridBox.current?.querySelector('[role="gridcell"][aria-selected="true"]')?.focus();
   });
   const cellHolding = /* @__PURE__ */ __name((ri, t) => drawn[ri]?.find((c) => cellAt(c) <= t + 1e-9 && t < cellEnd(c) - 1e-9) ?? null, "cellHolding");
-  const paint2 = React32.useCallback(
+  const paint2 = React28.useCallback(
     (ri, cell, on, drag = false) => {
       if (cell.on === on) return { refused: false };
       const answer = answersRef.current.get(cellKeyOf(ri, cell));
@@ -43786,9 +43280,9 @@ function ExactStepGrid({ notice = null, onResolution }) {
     const { refused: refused2, why } = paint2(ri, cell, on);
     if (refused2) report2(on ? "Couldn't add that hit" : "Couldn't remove that hit", why ? refusalLine(why, !on) : void 0);
   }, "paintOne");
-  const paintOneRef = React32.useRef(paintOne);
+  const paintOneRef = React28.useRef(paintOne);
   paintOneRef.current = paintOne;
-  const resizeNote2 = React32.useCallback(
+  const resizeNote2 = React28.useCallback(
     (ri, cell, to, dryRun = false) => {
       const g = gridRef_.current;
       const from = miniRef.current;
@@ -43803,8 +43297,8 @@ function ExactStepGrid({ notice = null, onResolution }) {
     },
     [writeEdit]
   );
-  const press = React32.useRef(null);
-  React32.useEffect(() => {
+  const press = React28.useRef(null);
+  React28.useEffect(() => {
     const onMove = /* @__PURE__ */ __name((e) => {
       const g = press.current;
       if (!g) return;
@@ -43898,15 +43392,15 @@ function ExactStepGrid({ notice = null, onResolution }) {
     }
     return true;
   }, "runGesture");
-  const runRef = React32.useRef(runGesture);
+  const runRef = React28.useRef(runGesture);
   runRef.current = runGesture;
-  React32.useEffect(() => mountGridGestures(GRID_SCOPE.sequencer, (a, dry) => runRef.current(a, dry)), []);
-  const headRef = React32.useRef(null);
-  const [playAt, setPlayAt] = React32.useState(null);
-  const edges2 = React32.useMemo(() => [...new Set(rows.flatMap((r) => r.cells.map(cellAt)))].sort((a, b) => a - b), [rows]);
-  const edgesRef = React32.useRef(edges2);
+  React28.useEffect(() => mountGridGestures(GRID_SCOPE.sequencer, (a, dry) => runRef.current(a, dry)), []);
+  const headRef = React28.useRef(null);
+  const [playAt, setPlayAt] = React28.useState(null);
+  const edges2 = React28.useMemo(() => [...new Set(rows.flatMap((r) => r.cells.map(cellAt)))].sort((a, b) => a - b), [rows]);
+  const edgesRef = React28.useRef(edges2);
   edgesRef.current = edges2;
-  React32.useEffect(() => {
+  React28.useEffect(() => {
     let raf = 0;
     const tick = /* @__PURE__ */ __name(() => {
       const t = treePlayhead(readCurrentCycle(), bars);
@@ -43929,13 +43423,15 @@ function ExactStepGrid({ notice = null, onResolution }) {
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
   }, [bars]);
+  const rulerRef = React28.useRef(null);
+  useRulerFit(rulerRef, "data-seq-ruler-label");
   const lookRoll = useDeferredPerText(eligible && grid?.ok && playsNumbers(grid.trees) ? mini : null, lookOnlyTreeRoll);
   const rulerRow = rows[liveCursor?.row ?? 0]?.bars ? rows[liveCursor?.row ?? 0] : rows.find((r) => r.bars);
   const ruler = rulerRow?.bars ? treeRuler(rulerRow.bars, barPx, openPx) : Array.from({ length: bars }, (_, b) => ({ at: b, label: String(b + 1) }));
   const chordChart = chunk?.headFn === "chord" || chordLanes(rows.map((r) => r.sound));
   if (!ok) {
     if (lookRoll && "roll" in lookRoll) return /* @__PURE__ */ jsx(TreeRollGrid, { roll: lookRoll.roll, reason: lookRoll.reason });
-    return React32.createElement(VisualEditStandby, {
+    return React28.createElement(VisualEditStandby, {
       panel: SEQUENCER_TAB_ID,
       hint: eligible ? "This pattern isn't grid-editable \u2014 edit it as code." : "Click a drum pattern to edit it as a step grid.",
       icon: "symbol-array"
@@ -43949,7 +43445,8 @@ function ExactStepGrid({ notice = null, onResolution }) {
     {
       ref: scrollRef,
       "data-bottom-panel-tab": "sequencer",
-      "data-exact-grid": true,
+      "data-exact-grid": shared ? void 0 : "",
+      "data-lcm-grid": shared ? "" : void 0,
       "data-tree-bars": bars,
       "data-pattern-scroll": true,
       onPointerDownCapture: (e) => {
@@ -43964,8 +43461,8 @@ function ExactStepGrid({ notice = null, onResolution }) {
         runGesture(action, false, true);
       },
       style: { padding: phone.phone ? "16px 16px 16px 0" : 16, height: "100%", overflow: "auto", outline: "none", boxSizing: "border-box", fontFamily: 'system-ui, -apple-system, "Segoe UI", sans-serif', touchAction: "none" },
-      children: /* @__PURE__ */ jsxs("div", { style: { position: "relative", display: "flex", flexDirection: "column", gap: 4, width: NAME_PX2 + 8 + trackPx + 28, paddingRight: 28, minWidth: "100%", boxSizing: "border-box" }, children: [
-        /* @__PURE__ */ jsxs("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, marginBottom: 4, position: "sticky", left: 0, width: phone.phone ? Math.max(0, rulerPan.viewWidth - 44) : zoom.avail !== null ? zoom.avail + NAME_PX2 + 8 : void 0, boxSizing: "border-box" }, children: [
+      children: /* @__PURE__ */ jsxs("div", { style: { position: "relative", display: "flex", flexDirection: "column", gap: 4, width: NAME_PX + 8 + trackPx + 28, paddingRight: 28, minWidth: "100%", boxSizing: "border-box" }, children: [
+        /* @__PURE__ */ jsxs("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, marginBottom: 4, position: "sticky", left: 0, width: phone.phone ? Math.max(0, rulerPan.viewWidth - 44) : zoom.avail !== null ? zoom.avail + NAME_PX + 8 : void 0, boxSizing: "border-box" }, children: [
           /* @__PURE__ */ jsx(PatternTrackChip, {}),
           !phone.phone && /* @__PURE__ */ jsx(GridZoomControl, { zoom }),
           /* @__PURE__ */ jsx(TurnHint, { show: phone.upright && rulerPan.inView.more })
@@ -43982,8 +43479,8 @@ function ExactStepGrid({ notice = null, onResolution }) {
         !anyWrites && rows.length > 0 && /* @__PURE__ */ jsx("div", { "data-seq-look-only": true, style: { fontSize: 11, color: muted3, paddingBottom: 2 }, children: lookOnlyLine({ reason: "the grid can't reach this pattern's own text" }) }),
         /* @__PURE__ */ jsxs("div", { ref: gridBox, role: "grid", "aria-label": "Step sequencer", style: { display: "flex", flexDirection: "column", gap: 4, position: "relative" }, children: [
           phone.phone && /* @__PURE__ */ jsx("div", { style: { position: "sticky", left: 104, width: 0, height: 0, marginBottom: -4 }, children: /* @__PURE__ */ jsx(InViewBar, { inView: rulerPan.inView, width: rulerPan.viewWidth - 16 - 104 }) }),
-          /* @__PURE__ */ jsxs("div", { "data-seq-ruler": true, "aria-hidden": "true", ...rulerPan.handlers, style: { display: "flex", gap: 8, height: phone.phone ? PHONE_RULER_HEIGHT : 12, ...phone.phone ? { touchAction: "none", cursor: "grab" } : {} }, children: [
-            /* @__PURE__ */ jsx("div", { style: { width: NAME_PX2, flex: "0 0 auto", alignSelf: "stretch", ...pinned } }),
+          /* @__PURE__ */ jsxs("div", { ref: rulerRef, "data-seq-ruler": true, "aria-hidden": "true", ...rulerPan.handlers, style: { display: "flex", gap: 8, height: phone.phone ? PHONE_RULER_HEIGHT : 12, ...phone.phone ? { touchAction: "none", cursor: "grab" } : {} }, children: [
+            /* @__PURE__ */ jsx("div", { style: { width: NAME_PX, flex: "0 0 auto", alignSelf: "stretch", ...pinned } }),
             /* @__PURE__ */ jsxs("div", { style: { position: "relative", width: trackPx, flex: "0 0 auto", height: "100%" }, children: [
               Array.from({ length: bars }, (_, b) => (
                 // what the `+` handle measures: one bar is one of its columns
@@ -44008,7 +43505,7 @@ function ExactStepGrid({ notice = null, onResolution }) {
             const voice = sampleVoice(row.sound);
             const d = drawings[ri];
             return /* @__PURE__ */ jsxs("div", { role: "row", "data-tree-row": row.sound, "data-tree-part": row.part, style: { display: "flex", alignItems: "center", gap: 8 }, children: [
-              /* @__PURE__ */ jsxs("div", { role: "rowheader", style: { display: "flex", alignItems: "center", gap: 8, flex: "0 0 auto", alignSelf: "stretch", width: NAME_PX2, boxSizing: "border-box", ...pinned }, children: [
+              /* @__PURE__ */ jsxs("div", { role: "rowheader", style: { display: "flex", alignItems: "center", gap: 8, flex: "0 0 auto", alignSelf: "stretch", width: NAME_PX, boxSizing: "border-box", ...pinned }, children: [
                 /* @__PURE__ */ jsx("span", { "data-seq-voice": row.sound, title: row.sound, style: { width: 72, textAlign: "right", fontSize: 11, color: "var(--foreground, #e6e6ea)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }, children: voice.label }),
                 /* @__PURE__ */ jsx(
                   "button",
@@ -44032,10 +43529,10 @@ function ExactStepGrid({ notice = null, onResolution }) {
                   }
                 )
               ] }),
-              /* @__PURE__ */ jsxs("div", { role: "none", "data-tree-why": row.why ?? void 0, style: { position: "relative", width: trackPx, height: ROW_PX3, flex: "0 0 auto" }, children: [
-                d?.steps.map((s) => /* @__PURE__ */ jsx("div", { "data-tree-step": s.depth, style: { position: "absolute", left: x(s.begin) + 1, width: Math.max(1, x(s.end) - x(s.begin) - 2), top: 0, bottom: 0, boxSizing: "border-box", border: outline2(s.depth), borderRadius: 3, background: d.inner.some((k) => k.begin >= s.begin && k.begin < s.end) ? "var(--background, #1e1e24)" : "var(--background-elevated, #26262c)", pointerEvents: "none" } }, `s${s.begin}`)),
+              /* @__PURE__ */ jsxs("div", { role: "none", "data-tree-why": row.why ?? void 0, style: { position: "relative", width: trackPx, height: ROW_PX2, flex: "0 0 auto" }, children: [
+                d?.steps.map((s) => /* @__PURE__ */ jsx("div", { "data-tree-step": s.depth, style: { position: "absolute", left: x(s.begin) + 1, width: Math.max(1, x(s.end) - x(s.begin) - 2), top: 0, bottom: 0, boxSizing: "border-box", border: outline(s.depth), borderRadius: 3, background: d.inner.some((k) => k.begin >= s.begin && k.begin < s.end) ? "var(--background, #1e1e24)" : "var(--background-elevated, #26262c)", pointerEvents: "none" } }, `s${s.begin}`)),
                 d?.inner.map((s) => /* @__PURE__ */ jsx("div", { "data-tree-inner": s.depth, style: { position: "absolute", left: x(s.begin) + 2, width: Math.max(1, x(s.end) - x(s.begin) - 3), top: 4, bottom: 4, boxSizing: "border-box", border: "1px solid var(--border, #3a3a42)", borderRadius: 2, background: "var(--background-elevated, #26262c)", pointerEvents: "none" } }, `i${s.begin}`)),
-                d?.lines.map((l) => /* @__PURE__ */ jsx("div", { "data-tree-line": l.depth, style: { position: "absolute", left: x(l.at) - 1, width: 2, top: 0, bottom: 0, background: lineColor3(l.depth), pointerEvents: "none" } }, `l${l.at}`)),
+                d?.lines.map((l) => /* @__PURE__ */ jsx("div", { "data-tree-line": l.depth, style: { position: "absolute", left: x(l.at) - 1, width: 2, top: 0, bottom: 0, background: lineColor2(l.depth), pointerEvents: "none" } }, `l${l.at}`)),
                 row.hits.map((h, i) => (
                   // full height: velocity is not edited on this grid (#2606); By velocity tints by level
                   /* @__PURE__ */ jsx("div", { "data-seq-fill": true, "data-tree-hit": h.begin.toFixed(6), style: { position: "absolute", left: x(h.begin) + 2, width: Math.max(2, x(Math.min(h.end, bars)) - x(h.begin) - 3), top: 3, bottom: 3, borderRadius: 2, background: colorMode === "velocity" ? velocityColor(Math.min(1, Math.max(0, levelAt.get(h.begin.toFixed(9)) ?? 1))) : voice.color, pointerEvents: "none" } }, `h${i}`)
@@ -44050,8 +43547,10 @@ function ExactStepGrid({ notice = null, onResolution }) {
                   const isCursor = liveCursor?.row === ri && inCell(liveCursor.col);
                   const isTab = tab.row === ri && (inCell(tab.col) || tab.col === 0 && at === 0);
                   const plays = cell.on && playedNotes ? playedNotes.notes.get(stepNoteKey(row.sound, at))?.join(" / ") ?? null : null;
-                  const held2 = !cell.on && row.hits.some((h) => h.begin < at - 1e-9 && at < h.end - 1e-9);
-                  const stepNo = row.cells.filter((c) => !c.split && cellAt(c) <= at + 1e-9).length;
+                  const holder = cell.on ? void 0 : row.hits.find((h) => h.begin < at - 1e-9 && at < h.end - 1e-9);
+                  const held2 = !!holder;
+                  const stepNoAt = /* @__PURE__ */ __name((t) => row.cells.filter((c) => (shared || !c.split) && cellAt(c) <= t + 1e-9).length, "stepNoAt");
+                  const stepNo = stepNoAt(at);
                   return /* @__PURE__ */ jsx(
                     "button",
                     {
@@ -44060,9 +43559,9 @@ function ExactStepGrid({ notice = null, onResolution }) {
                       "aria-selected": isCursor,
                       "aria-pressed": cell.on,
                       "aria-disabled": can ? void 0 : true,
-                      "aria-label": held2 ? `${row.sound} step ${stepNo}, held` : `${row.sound} step ${stepNo}${plays ? `, plays ${plays}` : ""}`,
+                      "aria-label": holder ? `${row.sound} step ${stepNo}, held from step ${stepNoAt(holder.begin)}` : `${row.sound} step ${stepNo}${plays ? `, plays ${plays}` : ""}`,
                       tabIndex: isTab ? 0 : -1,
-                      "data-seq-cell": key3,
+                      "data-seq-cell": shared ? `${ri}:${row.cells.indexOf(cell)}` : key3,
                       "data-seq-at": at.toFixed(6),
                       "data-seq-cell-inert": can ? void 0 : "true",
                       "data-seq-splits": splits ? "true" : void 0,
@@ -44085,7 +43584,7 @@ function ExactStepGrid({ notice = null, onResolution }) {
                         overflow: "hidden",
                         boxSizing: "border-box",
                         background: "transparent",
-                        border: playAt !== null && inCell(playAt) ? "1px solid var(--foreground, #e6e6ea)" : cell.split ? "none" : "1px solid color-mix(in srgb, var(--border, #3a3a42) 70%, transparent)",
+                        border: playAt !== null && inCell(playAt) ? "1px solid var(--foreground, #e6e6ea)" : cell.split && !shared ? "none" : "1px solid color-mix(in srgb, var(--border, #3a3a42) 70%, transparent)",
                         borderRadius: 3,
                         cursor: can ? "pointer" : "default"
                       },
@@ -44101,7 +43600,7 @@ function ExactStepGrid({ notice = null, onResolution }) {
                   return /* @__PURE__ */ jsx(
                     "span",
                     {
-                      "data-seq-resize": cellKeyOf(ri, cell),
+                      "data-seq-resize": shared ? `${ri}:${row.cells.indexOf(cell)}` : cellKeyOf(ri, cell),
                       "aria-label": `resize ${row.sound}`,
                       onPointerDown: (e) => onResizeDown(ri, cell, e),
                       style: { position: "absolute", top: 0, bottom: 0, left: end - RESIZE_ZONE_PX, width: RESIZE_ZONE_PX, cursor: "ew-resize", background: "var(--foreground, #e6e6ea)", opacity: 0.45, borderRadius: "0 2px 2px 0" }
@@ -44112,13 +43611,13 @@ function ExactStepGrid({ notice = null, onResolution }) {
               ] })
             ] }, `${row.sound}:${row.part}`);
           }),
-          /* @__PURE__ */ jsx("div", { style: { position: "relative", height: 0, marginLeft: NAME_PX2 + 8 }, children: /* @__PURE__ */ jsx(
+          /* @__PURE__ */ jsx("div", { style: { position: "relative", height: 0, marginLeft: NAME_PX + 8 }, children: /* @__PURE__ */ jsx(
             "div",
             {
               ref: headRef,
               "aria-hidden": "true",
               "data-seq-playhead-line": true,
-              style: { display: "none", position: "absolute", left: 0, bottom: 0, width: 2, marginLeft: -1, height: rows.length * (ROW_PX3 + 4) + 16, background: "var(--foreground, #e6e6ea)", opacity: 0.5, pointerEvents: "none", zIndex: 3 }
+              style: { display: "none", position: "absolute", left: 0, bottom: 0, width: 2, marginLeft: -1, height: rows.length * (ROW_PX2 + 4) + 16, background: "var(--foreground, #e6e6ea)", opacity: 0.5, pointerEvents: "none", zIndex: 3 }
             }
           ) })
         ] }),
@@ -44150,999 +43649,48 @@ function ExactStepGrid({ notice = null, onResolution }) {
   );
 }
 __name(ExactStepGrid, "ExactStepGrid");
-var SEQ_HINT = "Click a drum pattern to edit it as a step grid.";
-var DRAG_THRESHOLD2 = 4;
-var RESIZE_ZONE_PX2 = 8;
-var clamp012 = /* @__PURE__ */ __name((v) => Math.max(0, Math.min(1, v)), "clamp01");
-function reportRefusal(attempted, why) {
-  emitLog({
-    level: "warn",
-    runtime: "stave",
-    message: why ? `${attempted} \u2014 ${why.charAt(0).toLowerCase()}${why.slice(1)}` : `${attempted} \u2014 writing it would change the pattern in ways you didn't ask for, so it was left unchanged.`
-  });
-}
-__name(reportRefusal, "reportRefusal");
-function stepRefusalLine(why, on) {
-  switch (why) {
-    case "inside-a-step":
-      return "This column is part of a longer step \u2014 click where the step begins, or change it in the code view.";
-    case "step-is-generated":
-      return "This hit is made by an operator on its step (like *4 or (3,8)) \u2014 change it in the code view.";
-    case "step-is-replicated":
-      return "This step is written once and repeated with ! \u2014 change it in the code view.";
-    case "step-is-a-random-choice":
-    case "step-under-a-generator":
-      return "This step plays by chance (? or |) \u2014 change it in the code view.";
-    case "loop-shorter-than-the-pattern":
-      return "This step also plays in bars the grid doesn't show \u2014 change it in the code view.";
-    case "step-crosses-a-bar":
-      return "This note runs over a bar line \u2014 switch it where it starts, or change it in the code view.";
-    case "step-is-a-group":
-      return on ? "This hit sits in a group the grid cannot take it out of \u2014 change it in the code view." : "This step holds a group the grid can't add a sound to \u2014 change it in the code view.";
-    default:
-      return "The grid can't find this step's own text to change \u2014 change it in the code view.";
+var GRID_MODE_KEY = "stave:visualEdit.gridMode";
+var DEFAULT_MODE2 = "exact";
+function readStored3() {
+  if (typeof window === "undefined") return DEFAULT_MODE2;
+  try {
+    const v = window.localStorage.getItem(GRID_MODE_KEY);
+    return v === "exact" || v === "lcm" ? v : DEFAULT_MODE2;
+  } catch {
+    return DEFAULT_MODE2;
   }
 }
-__name(stepRefusalLine, "stepRefusalLine");
-function opensRhythmLine2(call) {
-  const raw = call.args[0]?.raw ?? "";
-  return call.name === "struct" && (/^["'`]/.test(raw) || /\.pick\w*\(\s*\[\s*["'`]/.test(raw));
+__name(readStored3, "readStored");
+var current7 = readStored3();
+var listeners16 = /* @__PURE__ */ new Set();
+function subscribe7(listener) {
+  listeners16.add(listener);
+  return () => listeners16.delete(listener);
 }
-__name(opensRhythmLine2, "opensRhythmLine");
+__name(subscribe7, "subscribe");
+function useGridMode() {
+  return React28.useSyncExternalStore(subscribe7, () => current7, () => DEFAULT_MODE2);
+}
+__name(useGridMode, "useGridMode");
+function getGridMode() {
+  return current7;
+}
+__name(getGridMode, "getGridMode");
+function setGridMode(mode) {
+  if (mode === current7) return;
+  current7 = mode;
+  try {
+    window.localStorage.setItem(GRID_MODE_KEY, mode);
+  } catch {
+  }
+  listeners16.forEach((l) => l());
+}
+__name(setGridMode, "setGridMode");
 function SequencerGrid(props = {}) {
   const mode = useGridMode();
-  return mode === "exact" ? /* @__PURE__ */ jsx(ExactStepGrid, { notice: props.notice ?? null, onResolution: props.onResolution }) : /* @__PURE__ */ jsx(ColumnStepGrid, { ...props });
+  return /* @__PURE__ */ jsx(ExactStepGrid, { notice: props.notice ?? null, onResolution: props.onResolution, shared: mode === "lcm" });
 }
 __name(SequencerGrid, "SequencerGrid");
-function ColumnStepGrid({ onResolution, notice = null } = {}) {
-  const [viewScale, setViewScale] = React32.useState(UNREFINED);
-  const { chunk, model, read: read5, mutate, writeMini, writeStep, beginGesture, endGesture, patternKey } = useGridModel({
-    ...stepGridCodec,
-    source: "seq",
-    eligible: opensStepGrid,
-    viewScale,
-    onViewScaleConsumed: /* @__PURE__ */ __name(() => setViewScale(UNREFINED), "onViewScaleConsumed")
-  });
-  const length = usePatternLength(chunk, model, stepGridCodec.parse, writeMini);
-  React32.useEffect(() => {
-    setViewScale(UNREFINED);
-  }, [patternKey]);
-  const playingStep = usePlayingStep(
-    model?.steps ?? 0,
-    model?.bars ?? 1,
-    model ? columnCount(model) : 0,
-    model?.barSteps
-  );
-  const [colorMode] = useNoteColorMode();
-  const span = model?.bars ?? 1;
-  const playedNotes = React32.useMemo(() => chunk ? stepNotes(chunk, span) : null, [chunk, span]);
-  const gestureRef = React32.useRef(null);
-  const paintSoundRef = React32.useRef(null);
-  const laneKey = model ? model.lanes.map((l) => l.sound).join("\0") : "";
-  const chordHead = chunk?.headFn === "chord";
-  const isChordChart = React32.useMemo(
-    () => chordHead || chordLanes(laneKey === "" ? [] : laneKey.split("\0")),
-    [chordHead, laneKey]
-  );
-  const boxes = React32.useMemo(() => {
-    if (!model) return null;
-    return model.lanes.map((lane) => rowBoxes(lane.cells, model.steps, void 0, isCellOn));
-  }, [model]);
-  const boxesRef = React32.useRef(boxes);
-  boxesRef.current = boxes;
-  const boxWidth = /* @__PURE__ */ __name((laneIndex) => boxesRef.current?.[laneIndex]?.[0]?.width ?? 1, "boxWidth");
-  const stepMini = chunk?.miniString ?? null;
-  const stepTrees = React32.useMemo(
-    () => model && stepMini !== null && !model.lookOnly ? chunkDivisions(stepMini, model.bars ?? 1) : null,
-    // the tree depends on the text and the bar count, not on every model a drag makes
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [stepMini, model?.bars, !!model, !!model?.lookOnly]
-  );
-  const stepToggles = React32.useMemo(() => {
-    if (!model || !stepTrees || stepMini === null) return null;
-    return model.lanes.map((lane, li) => {
-      const w = boxes?.[li]?.[0]?.width ?? 1;
-      const order = model.lanes.filter((l) => (l.part ?? 0) === (lane.part ?? 0)).map((l) => l.sound);
-      const row = { sound: lane.sound, part: lane.part, order };
-      return lane.cells.map((_, si) => {
-        if (si % w !== 0) return null;
-        const at = stepAddressAt(model, stepTrees, li, si);
-        if (at === "inside-a-step") {
-          const inside = splitAddressAt(model, stepTrees, li, si);
-          if (!inside) return { ok: false, why: at };
-          const r = splitStep(stepMini, stepTrees, inside.address, inside.at, row);
-          return r.ok ? { ...r, split: true } : r;
-        }
-        if (typeof at === "string") return { ok: false, why: at };
-        return toggleStep(stepMini, stepTrees, at, row);
-      });
-    });
-  }, [model, boxes, stepTrees, stepMini]);
-  const stepTreesRef = React32.useRef(stepTrees);
-  stepTreesRef.current = stepTrees;
-  const modelRef = React32.useRef(model);
-  modelRef.current = model;
-  const stepTogglesRef = React32.useRef(stepToggles);
-  stepTogglesRef.current = stepToggles;
-  const stepMiniRef = React32.useRef(stepMini);
-  stepMiniRef.current = stepMini;
-  const toggleable = React32.useMemo(
-    () => stepToggles ? stepToggles.map((row) => row.map((r) => !!r && r.ok)) : model ? model.lanes.map((l) => l.cells.map(() => false)) : null,
-    [stepToggles, model]
-  );
-  const placesNotes = React32.useMemo(
-    () => model && boxes && toggleable ? boxesPlaceNotes(model.lanes, boxes, isCellOn, toggleable) : false,
-    [model, boxes, toggleable]
-  );
-  const coverage = React32.useMemo(
-    () => model ? model.lanes.map((lane) => laneCoverage(lane.cells, model.steps)) : null,
-    [model]
-  );
-  const stepStarts = React32.useMemo(() => {
-    if (!model) return null;
-    const out = /* @__PURE__ */ new Map();
-    for (const [part, cols] of writtenStepStarts(linesModel(model, read5))) out.set(part, new Set(cols));
-    return out;
-  }, [model, read5]);
-  const stepGroups = React32.useMemo(() => {
-    if (!model || !boxes || !coverage) return null;
-    return model.lanes.map((lane, li) => {
-      const part = lane.part ?? 0;
-      const owners2 = model.lanes.flatMap(
-        (l, i) => (l.part ?? 0) === part ? [(c) => coverage[i]?.[c]?.start] : []
-      );
-      return groupBoxesBySteps(boxes[li], void 0, model.steps, owners2);
-    });
-  }, [model, boxes, coverage]);
-  const miniText2 = chunk?.miniString ?? null;
-  const hasModel = !!model;
-  const stepEligible = !!chunk && opensStepGrid(chunk);
-  const lookTree = useDeferredPerText(!hasModel && stepEligible ? miniText2 : null, lookOnlyTreeGrid);
-  const silentHead = !!chunk && !["s", "sound", "chord"].includes(chunk.headFn ?? "");
-  const lookRoll = useDeferredPerText(!hasModel && stepEligible && silentHead && lookTree === null ? miniText2 : null, lookOnlyTreeRoll);
-  const editNodes = React32.useMemo(
-    () => model && stepTrees ? model.lanes.map((_, li) => laneSteps(model, stepTrees, li)) : null,
-    [model, stepTrees]
-  );
-  const resizable = React32.useMemo(() => {
-    if (!model || !stepTrees || stepMini === null) return null;
-    return model.lanes.map((lane, li) => {
-      const out = /* @__PURE__ */ new Set();
-      const row = { sound: lane.sound, part: lane.part };
-      lane.cells.forEach((c, si) => {
-        if (!isCellOn(c)) return;
-        const at = stepAddressAt(model, stepTrees, li, si);
-        if (typeof at === "string") return;
-        if (resizeStepBy(stepMini, stepTrees, at, 1, row).ok || resizeStepBy(stepMini, stepTrees, at, -1, row).ok) out.add(si);
-      });
-      return out;
-    });
-  }, [model, stepTrees, stepMini]);
-  const resizeNote2 = /* @__PURE__ */ __name((li, head, to, dryRun = false) => {
-    const m = modelRef.current;
-    const trees = stepTreesRef.current;
-    const mini = stepMiniRef.current;
-    const lane = m?.lanes[li];
-    if (!m || !trees || mini === null || !lane) return false;
-    const at = stepAddressAt(m, trees, li, head);
-    if (typeof at === "string") return false;
-    const row = { sound: lane.sound, part: lane.part };
-    let r;
-    if ("by" in to) r = resizeStepBy(mini, trees, at, to.by, row);
-    else {
-      const end = endInBar(m, head, to.end);
-      if (!end) return false;
-      r = resizeStep(mini, trees, at, end, row);
-    }
-    if (!r.ok) return false;
-    return dryRun || writeEdit(mini, r.edit);
-  }, "resizeNote");
-  const writeEdit = React32.useCallback(
-    (mini, edit) => {
-      const shown = modelRef.current?.lanes ?? [];
-      const keep = /* @__PURE__ */ __name((read6) => {
-        const same4 = /* @__PURE__ */ __name((a, b) => a.sound === b.sound && (a.part ?? 0) === (b.part ?? 0), "same");
-        const lanes = shown.map(
-          (l) => read6.lanes.find((r) => same4(r, l)) ?? { sound: l.sound, part: l.part, cells: Array(read6.steps).fill(false) }
-        );
-        for (const r of read6.lanes) if (!shown.some((l) => same4(r, l))) lanes.push(r);
-        return lanes.every((l, i) => l === read6.lanes[i]) && lanes.length === read6.lanes.length ? read6 : { ...read6, lanes };
-      }, "keep");
-      return writeStep(mini, edit, keep);
-    },
-    [writeStep]
-  );
-  const paintCell = React32.useCallback(
-    (laneIndex, stepIndex, value, drag = false) => {
-      const lane = modelRef.current?.lanes[laneIndex];
-      if (!lane || stepIndex >= lane.cells.length || isCellOn(lane.cells[stepIndex]) === value) return { refused: false };
-      const answer = stepTogglesRef.current?.[laneIndex]?.[stepIndex];
-      const mini = stepMiniRef.current;
-      if (!answer || mini === null) return { refused: true };
-      if (!answer.ok) return { refused: true, why: answer.why };
-      if (drag && "split" in answer && answer.split) return { refused: false };
-      return { refused: !writeEdit(mini, answer.edit) };
-    },
-    [writeEdit]
-  );
-  const paintOne = React32.useCallback(
-    (laneIndex, stepIndex, value) => {
-      const { refused: refused2, why } = paintCell(laneIndex, stepIndex, value);
-      if (refused2) {
-        reportRefusal(value ? "Couldn't add that hit" : "Couldn't remove that hit", why ? stepRefusalLine(why, !value) : void 0);
-      }
-    },
-    [paintCell]
-  );
-  const addVoice = React32.useCallback(
-    (sound) => {
-      mutate((prev) => addLane(prev, sound));
-    },
-    [mutate]
-  );
-  const removeVoice = React32.useCallback(
-    (sound) => {
-      mutate((prev) => removeLane(prev, sound));
-    },
-    [mutate]
-  );
-  const canDrawView = useViewProver(chunk?.miniString, stepGridCodec.parse);
-  const scaleToSlots = React32.useCallback(
-    (target) => {
-      if (!model) return;
-      const press = slotPress(stepGridCodec, model, target, canDrawView);
-      if (press.kind === "view") setViewScale(press.scale);
-      else if (press.kind === "write") mutate((prev) => stepGridCodec.quantizeTo(prev, target));
-    },
-    [model, canDrawView, mutate]
-  );
-  useLiftResolution(
-    model?.steps ?? null,
-    (t) => model ? stepGridCodec.slotState(model, t, canDrawView) : "disabled",
-    scaleToSlots,
-    onResolution,
-    // #1061 — what the press would COST, asked of the very op `scaleToSlots` runs, so
-    // the sentence in the tooltip and the write the user gets are the same computation.
-    // A free-zone target never reaches the op, and reports nothing, which is correct:
-    // looking closer costs nothing.
-    (t) => model ? slotPressCost(stepGridCodec, model, t, canDrawView) : NO_RESOLUTION_EFFECT
-  );
-  React32.useEffect(() => {
-    const onMove = /* @__PURE__ */ __name((e) => {
-      const g = gestureRef.current;
-      if (!g) return;
-      if (g.mode === "pending" && Math.abs(e.clientX - g.startX) > DRAG_THRESHOLD2) {
-        g.mode = "paint";
-        paintOne(g.lane, g.step, g.paintValue);
-      }
-    }, "onMove");
-    const onUp = /* @__PURE__ */ __name(() => {
-      const g = gestureRef.current;
-      if (!g) return;
-      gestureRef.current = null;
-      if (g.mode === "pending") paintOne(g.lane, g.step, false);
-      endGesture();
-    }, "onUp");
-    window.addEventListener("pointermove", onMove);
-    window.addEventListener("pointerup", onUp);
-    return () => {
-      window.removeEventListener("pointermove", onMove);
-      window.removeEventListener("pointerup", onUp);
-    };
-  }, [paintOne, endGesture]);
-  const onCellDown = /* @__PURE__ */ __name((laneIndex, stepIndex, current8, e) => {
-    beginGesture();
-    paintSoundRef.current = model?.lanes[laneIndex]?.sound ?? null;
-    if (current8) {
-      gestureRef.current = {
-        lane: laneIndex,
-        step: stepIndex,
-        startX: e.clientX,
-        mode: "pending",
-        paintValue: false
-      };
-    } else {
-      gestureRef.current = {
-        lane: laneIndex,
-        step: stepIndex,
-        startX: e.clientX,
-        mode: "paint",
-        paintValue: true
-      };
-      paintOne(laneIndex, stepIndex, true);
-    }
-  }, "onCellDown");
-  const onResizeDown = /* @__PURE__ */ __name((laneIndex, startCol) => {
-    beginGesture();
-    gestureRef.current = {
-      lane: laneIndex,
-      step: startCol,
-      startX: 0,
-      mode: "resize",
-      paintValue: false
-    };
-  }, "onResizeDown");
-  const onCellEnter = /* @__PURE__ */ __name((laneIndex, stepIndex, width) => {
-    const g = gestureRef.current;
-    if (!g) return;
-    if (g.mode === "resize") {
-      resizeNote2(g.lane, g.step, { end: stepIndex + width });
-      return;
-    }
-    if (g.mode !== "paint") return;
-    if (laneIndex !== g.lane || modelRef.current?.lanes[laneIndex]?.sound !== paintSoundRef.current) return;
-    paintCell(laneIndex, stepIndex, g.paintValue, true);
-  }, "onCellEnter");
-  const [cursor, setCursor] = React32.useState(null);
-  const stopsRef = React32.useRef(null);
-  const rowsN = model?.lanes.length ?? 0;
-  const colsN = model?.steps ?? 0;
-  const liveCursor = cursor && cursor.row < rowsN && cursor.col < colsN ? cursor : null;
-  const cursorRef = React32.useRef(liveCursor);
-  cursorRef.current = liveCursor;
-  const stmtId = chunk ? chunk.statementRange[0] : null;
-  const stmtRef = React32.useRef(stmtId);
-  React32.useEffect(() => {
-    if (stmtRef.current !== stmtId) {
-      stmtRef.current = stmtId;
-      setCursor(null);
-    }
-  }, [stmtId]);
-  const focusCursorRef = React32.useRef(false);
-  const gridRef = React32.useRef(null);
-  React32.useEffect(() => {
-    if (!focusCursorRef.current) return;
-    focusCursorRef.current = false;
-    gridRef.current?.querySelector('[role="gridcell"][aria-selected="true"] > [data-seq-cell]')?.focus();
-  });
-  const paintByKey = /* @__PURE__ */ __name((laneIndex, stepIndex, value) => {
-    beginGesture();
-    paintOne(laneIndex, stepIndex, value);
-    endGesture();
-  }, "paintByKey");
-  const resizeByKey = /* @__PURE__ */ __name((at, action, dryRun) => {
-    if (!model || action !== "shorter" && action !== "longer") return false;
-    const cells = model.lanes[at.row]?.cells ?? [];
-    let head = -1;
-    for (let si = at.col; si >= 0; si--) {
-      const c = cells[si];
-      if (isCellOn(c)) {
-        if (si + Math.ceil(c.duration) > at.col) head = si;
-        break;
-      }
-    }
-    if (head < 0) return false;
-    const by = action === "longer" ? 1 : -1;
-    if (!resizeNote2(at.row, head, { by }, true)) return false;
-    if (!dryRun) {
-      beginGesture();
-      resizeNote2(at.row, head, { by });
-      endGesture();
-      focusCursorRef.current = true;
-      setCursor({ row: at.row, col: head });
-    }
-    return true;
-  }, "resizeByKey");
-  const refuseKey = /* @__PURE__ */ __name((on, dryRun, at) => {
-    const answer = at ? stepToggles?.[at.row]?.[at.col] : null;
-    const why = answer && !answer.ok ? stepRefusalLine(answer.why, on) : void 0;
-    if (!dryRun) reportRefusal(on ? "Couldn't remove that hit" : "Couldn't add that hit", why);
-    return false;
-  }, "refuseKey");
-  const runGesture = /* @__PURE__ */ __name((action, dryRun, fromKey = false) => {
-    if (!model || rowsN === 0 || colsN === 0) return false;
-    const at = cursorRef.current ?? (fromKey ? { row: 0, col: 0 } : null);
-    if (model.lookOnly && !isCursorMove(action)) return false;
-    if (isCursorMove(action)) {
-      if (dryRun) return true;
-      focusCursorRef.current = true;
-      setCursor(moveStepCursor(at ?? { row: 0, col: 0 }, action, rowsN, colsN, (r) => stopsRef.current?.[r] ?? null));
-      return true;
-    }
-    if (!at) return false;
-    if (isNoteEdit(action)) return resizeByKey(at, action, dryRun);
-    const stops = stopsRef.current?.[at.row];
-    const boxW = boxWidth(at.row);
-    const col = stops && stops.length > 0 ? stopAt(stops, at.col) : at.col - at.col % boxW;
-    const cell = model.lanes[at.row]?.cells[col];
-    const on = cell !== void 0 && isCellOn(cell);
-    switch (action) {
-      case "toggle":
-        if (!(toggleable?.[at.row]?.[col] ?? false)) return refuseKey(on, dryRun, { row: at.row, col });
-        if (!dryRun) {
-          if (!cursorRef.current) setCursor(at);
-          paintByKey(at.row, col, !on);
-        }
-        return true;
-      case "remove":
-        if (!on) return false;
-        if (!(toggleable?.[at.row]?.[col] ?? false)) return refuseKey(on, dryRun, { row: at.row, col });
-        if (!dryRun) paintByKey(at.row, col, false);
-        return true;
-      default:
-        return false;
-    }
-  }, "runGesture");
-  const runGestureRef = React32.useRef(runGesture);
-  runGestureRef.current = runGesture;
-  React32.useEffect(
-    () => mountGridGestures(GRID_SCOPE.sequencer, (action, dryRun) => runGestureRef.current(action, dryRun)),
-    []
-  );
-  const rulerRef = React32.useRef(null);
-  useRulerFit(rulerRef, "data-seq-ruler-label");
-  const phoneGrid = usePhoneGrid();
-  const scrollRef = React32.useRef(null);
-  const rulerPan = useRulerPan(scrollRef, phoneGrid.phone);
-  const stepMin = phoneGrid.phone ? PHONE_STEP_MIN : 16;
-  const zoom = useGridZoom(scrollRef, !phoneGrid.phone, !!model);
-  const zoomed = !phoneGrid.phone;
-  const fitPer = model && zoom.avail !== null ? (() => {
-    const lay = drawnLayout(model, model.steps);
-    let total = 0;
-    let bars = 0;
-    for (let c = 0; c < model.steps; c++) {
-      total += lay.weight(c);
-      if (lay.barStart(c)) bars++;
-    }
-    return Math.max(1, (zoom.avail - 2 * (model.steps - 1) - 8 * bars) / total);
-  })() : null;
-  const minPer = !zoomed || fitPer === null ? stepMin : zoom.level === 1 ? Math.min(stepMin, fitPer) : Math.min(fitPer, 56) * zoom.level;
-  const maxPer = zoomed ? 56 * zoom.level : 56;
-  const pinned = phoneGrid.phone ? { position: "sticky", left: 0, zIndex: 2, background: "var(--background, #0f0f12)" } : {};
-  const playheadRef = React32.useRef(null);
-  useExactPlayhead(gridRef, playheadRef, model, (c) => gridRef.current?.querySelector(`[data-seq-col="ruler:${c}"]`) ?? null);
-  if (!model) {
-    if (lookTree && "grid" in lookTree) return /* @__PURE__ */ jsx(TreeStepGrid, { grid: lookTree.grid, reason: lookTree.reason, notice });
-    if (lookRoll && "roll" in lookRoll) return /* @__PURE__ */ jsx(TreeRollGrid, { roll: lookRoll.roll, reason: lookRoll.reason });
-    return React32.createElement(VisualEditStandby, {
-      panel: SEQUENCER_TAB_ID,
-      hint: chunk && opensStepGrid(chunk) ? "This pattern isn't grid-editable \u2014 edit it as code." : SEQ_HINT,
-      icon: "symbol-array"
-    });
-  }
-  const layout = drawnLayout(model, model.steps);
-  const lookOnly = model.lookOnly ?? null;
-  const tabCell = liveCursor ?? { row: 0, col: 0 };
-  const rulerPart = model.lanes[liveCursor?.row ?? 0]?.part ?? 0;
-  stopsRef.current = model.lanes.map((_, li) => {
-    const nodes = editNodes?.[li];
-    const steps = nodes ? leafStops(nodes) : (stepGroups?.[li] ?? []).flatMap(groupStops);
-    const hits = (stepToggles?.[li] ?? []).flatMap((a, si) => a && a.ok && !("split" in a && a.split) ? [si] : []);
-    return [.../* @__PURE__ */ new Set([...steps, ...hits])].sort((a, b) => a - b);
-  });
-  const ruler = rulerLabels(model, model.steps, [...stepStarts?.get(rulerPart) ?? []]);
-  return /* @__PURE__ */ jsx(
-    "div",
-    {
-      ref: scrollRef,
-      onPointerDownCapture: (e) => {
-        e.target.closest("[data-seq-cell]")?.focus({ preventScroll: true });
-      },
-      onKeyDown: (e) => {
-        if (!e.target.closest?.("[data-seq-cell]")) return;
-        const action = matchGridKey(GRID_SCOPE.sequencer, e.nativeEvent);
-        if (!action) return;
-        e.preventDefault();
-        e.stopPropagation();
-        runGesture(action, false, true);
-      },
-      "data-bottom-panel-tab": "sequencer",
-      "data-look-only": lookOnly ? lookOnly.gate : void 0,
-      "data-pattern-scroll": true,
-      style: {
-        // on a phone there is no padding on the left: a pinned row name sticks at the
-        // edge of the padding, and steps scrolling past would show in the gap beside it
-        padding: phoneGrid.phone ? "16px 16px 16px 0" : 16,
-        height: "100%",
-        overflow: "auto",
-        outline: "none",
-        fontFamily: 'system-ui, -apple-system, "Segoe UI", sans-serif',
-        touchAction: "none"
-      },
-      children: /* @__PURE__ */ jsxs("div", { style: { position: "relative", display: "flex", flexDirection: "column", gap: 4, width: "100%", paddingRight: 28, boxSizing: "border-box", ...phoneGrid.phone ? PHONE_GRID_WIDTH : {} }, children: [
-        /* @__PURE__ */ jsxs(
-          "div",
-          {
-            style: {
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-              gap: 12,
-              marginBottom: 4,
-              // on a phone this line is the panel's width and stays put while the steps
-              // scroll. (44: the panel's 16 px on the right and this box's own 28 — a line
-              // any wider would itself make the grid wider than the screen.)
-              ...phoneGrid.phone ? { justifyContent: "flex-start", position: "sticky", left: 0, width: Math.max(0, rulerPan.viewWidth - 44), paddingLeft: 16, boxSizing: "border-box" } : {}
-            },
-            children: [
-              /* @__PURE__ */ jsx(PatternTrackChip, {}),
-              zoomed && /* @__PURE__ */ jsx(GridZoomControl, { zoom }),
-              /* @__PURE__ */ jsx(TurnHint, { show: phoneGrid.upright && rulerPan.inView.more })
-            ]
-          }
-        ),
-        isChordChart && /* @__PURE__ */ jsxs(
-          "div",
-          {
-            "data-seq-chord-chart": true,
-            style: {
-              fontSize: 11,
-              color: "var(--foreground-muted, #a0a0aa)",
-              paddingBottom: 2
-            },
-            children: [
-              "Chord chart \u2014 each lane is a chord, not a sound.",
-              chunk?.chain.some(opensRhythmLine2) && " They play to the rhythm in .struct(\u2026): click into a rhythm line to see them on it and edit it."
-            ]
-          }
-        ),
-        playedNotes && /* @__PURE__ */ jsxs("div", { "data-seq-sound-first": true, style: { fontSize: 11, color: "var(--foreground-muted, #a0a0aa)", paddingBottom: 2 }, children: [
-          "The sounds set the rhythm here: each step plays the note written where it starts",
-          playedNotes.unheard.length > 0 ? `, so ${listOf2(playedNotes.unheard)} never ${playedNotes.unheard.length === 1 ? "plays" : "play"}.` : "."
-        ] }),
-        notice && /* @__PURE__ */ jsx("div", { "data-seq-notice": true, style: { fontSize: 11, color: "var(--foreground-muted, #a0a0aa)", paddingBottom: 2 }, children: notice }),
-        lookOnly && /* @__PURE__ */ jsx(
-          "div",
-          {
-            "data-seq-look-only": true,
-            style: {
-              fontSize: 11,
-              color: "var(--foreground-muted, #a0a0aa)",
-              paddingBottom: 2
-            },
-            children: lookOnlyLine(lookOnly)
-          }
-        ),
-        !placesNotes && !lookOnly && /* @__PURE__ */ jsx(
-          "div",
-          {
-            "data-seq-no-placement": true,
-            style: {
-              fontSize: 11,
-              color: "var(--foreground-muted, #a0a0aa)",
-              paddingBottom: 2
-            },
-            children: "Edits the notes already here \u2014 to add one, use the code view."
-          }
-        ),
-        /* @__PURE__ */ jsxs("div", { ref: gridRef, role: "grid", "aria-label": "Step sequencer", style: { display: "flex", flexDirection: "column", gap: 4, position: "relative" }, children: [
-          /* @__PURE__ */ jsx(
-            "div",
-            {
-              ref: playheadRef,
-              "aria-hidden": "true",
-              "data-seq-playhead-line": true,
-              style: { display: "none", position: "absolute", left: 0, top: 0, bottom: 0, width: 2, marginLeft: -1, background: "var(--foreground, #e6e6ea)", opacity: 0.5, pointerEvents: "none", zIndex: 3 }
-            }
-          ),
-          phoneGrid.phone && // which part of the pattern is on screen. It sits over the top of the ruler
-          // and stays put while the ruler's numbers scroll under it; its width is the
-          // panel's, not the pattern's.
-          // (104: past the row names' column and its gap, which is pinned over this row)
-          /* @__PURE__ */ jsx("div", { style: { position: "sticky", left: 104, width: 0, height: 0, marginBottom: -4 }, children: /* @__PURE__ */ jsx(InViewBar, { inView: rulerPan.inView, width: rulerPan.viewWidth - 16 - 104 }) }),
-          /* @__PURE__ */ jsxs(
-            "div",
-            {
-              ref: rulerRef,
-              "data-seq-ruler": true,
-              "aria-hidden": "true",
-              ...rulerPan.handlers,
-              style: {
-                display: "flex",
-                alignItems: "flex-end",
-                gap: 8,
-                height: phoneGrid.phone ? PHONE_RULER_HEIGHT : 12,
-                ...phoneGrid.phone ? { touchAction: "none", cursor: "grab" } : {}
-              },
-              children: [
-                /* @__PURE__ */ jsx("div", { style: { width: 96, flex: "0 0 auto", alignSelf: "stretch", ...pinned } }),
-                /* @__PURE__ */ jsx("div", { style: { display: "flex", gap: 2, flex: 1, minWidth: 0 }, children: Array.from({ length: model.steps }, (_, c) => {
-                  const label = ruler.get(c);
-                  const isBar = label !== void 0 && !label.includes(".");
-                  return /* @__PURE__ */ jsx(
-                    "div",
-                    {
-                      "data-seq-col": `ruler:${c}`,
-                      style: {
-                        flex: `${layout.weight(c)} ${layout.weight(c)} 0`,
-                        minWidth: minPer * layout.weight(c),
-                        maxWidth: maxPer * layout.weight(c),
-                        marginLeft: layout.barStart(c) ? 8 : 0,
-                        position: "relative",
-                        height: "100%"
-                      },
-                      children: label !== void 0 && /* @__PURE__ */ jsx(
-                        "span",
-                        {
-                          "data-seq-ruler-label": c,
-                          "data-ruler-bar": isBar ? "" : void 0,
-                          style: {
-                            position: "absolute",
-                            left: 0,
-                            bottom: 0,
-                            fontSize: 9,
-                            lineHeight: "10px",
-                            whiteSpace: "nowrap",
-                            fontVariantNumeric: "tabular-nums",
-                            fontWeight: isBar ? 600 : 400,
-                            color: isBar ? "var(--foreground, #e6e6ea)" : "var(--foreground-muted, #a0a0aa)"
-                          },
-                          children: label
-                        }
-                      )
-                    },
-                    c
-                  );
-                }) })
-              ]
-            }
-          ),
-          model.lanes.map((lane, laneIndex) => {
-            const voice = sampleVoice(lane.sound);
-            return /* @__PURE__ */ jsxs(
-              "div",
-              {
-                role: "row",
-                style: { display: "flex", alignItems: "center", gap: 8 },
-                children: [
-                  /* @__PURE__ */ jsxs("div", { role: "rowheader", style: { display: "flex", alignItems: "center", gap: 8, flex: "0 0 auto", alignSelf: "stretch", ...pinned }, children: [
-                    /* @__PURE__ */ jsx(
-                      "span",
-                      {
-                        "data-seq-voice": lane.sound,
-                        style: {
-                          width: 72,
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "flex-end",
-                          fontSize: 11,
-                          color: "var(--foreground, #e6e6ea)",
-                          overflow: "hidden",
-                          whiteSpace: "nowrap"
-                        },
-                        title: lane.sound,
-                        children: /* @__PURE__ */ jsx("span", { style: { overflow: "hidden", textOverflow: "ellipsis" }, children: voice.label })
-                      }
-                    ),
-                    lookOnly ? /* @__PURE__ */ jsx("span", { style: { width: 16, flex: "0 0 auto" } }) : /* @__PURE__ */ jsx(
-                      "button",
-                      {
-                        type: "button",
-                        "aria-label": `remove ${lane.sound}`,
-                        "data-seq-remove-voice": lane.sound,
-                        title: `Remove ${lane.sound}`,
-                        onClick: () => removeVoice(lane.sound),
-                        style: {
-                          width: 16,
-                          height: 16,
-                          flex: "0 0 auto",
-                          padding: 0,
-                          lineHeight: "14px",
-                          fontSize: 12,
-                          borderRadius: 3,
-                          border: "1px solid var(--border, #3a3a42)",
-                          background: "transparent",
-                          color: "var(--foreground-muted, #a0a0aa)",
-                          cursor: "pointer"
-                        },
-                        children: "\xD7"
-                      }
-                    )
-                  ] }),
-                  /* @__PURE__ */ jsx("div", { role: "none", style: { display: "flex", gap: 2, flex: 1, minWidth: 0 }, children: (() => {
-                    const cellFor = /* @__PURE__ */ __name(({ start: stepIndex, width: w }, variant, ends = { first: true, last: true }) => {
-                      const cell = lane.cells[stepIndex];
-                      const on = isCellOn(cell);
-                      const cov = coverage?.[laneIndex]?.[stepIndex];
-                      const held2 = cov !== void 0 && cov.start !== stepIndex;
-                      const isTail = cov !== void 0 && coverage?.[laneIndex]?.[stepIndex + w]?.start !== cov.start;
-                      let extent = cov?.extent ?? 0;
-                      if (cov && w > 1) {
-                        extent = 0;
-                        for (let c = stepIndex; c < stepIndex + w; c++) {
-                          const k = coverage?.[laneIndex]?.[c];
-                          if (k && k.start === cov.start) extent += k.extent;
-                        }
-                        extent /= w;
-                      }
-                      const resizeStart = cov !== void 0 && isTail && resizable?.[laneIndex]?.has(cov.start) ? cov.start : null;
-                      const gain = model.gains?.[cov ? cov.start : stepIndex] ?? 1;
-                      const isPlaying = playingStep !== null && playingStep >= stepIndex && playingStep < stepIndex + w;
-                      const canToggle = toggleable?.[laneIndex]?.[stepIndex] ?? true;
-                      const splitAnswer = stepToggles?.[laneIndex]?.[stepIndex];
-                      const splits = !!splitAnswer && splitAnswer.ok && "split" in splitAnswer && !!splitAnswer.split;
-                      const playsNote = on && !held2 && playedNotes ? playedNotes.notes.get(stepNoteKey(lane.sound, stepToCycle(stepIndex, model.steps, span, model.barSteps)))?.join(" / ") ?? null : null;
-                      const inBox = /* @__PURE__ */ __name((c) => c >= stepIndex && c < stepIndex + w, "inBox");
-                      const isCursor = liveCursor?.row === laneIndex && inBox(liveCursor.col);
-                      const isTab = tabCell.row === laneIndex && inBox(tabCell.col);
-                      let weight = 0;
-                      for (let c = stepIndex; c < stepIndex + w; c++) weight += layout.weight(c);
-                      const gaps = 2 * (w - 1);
-                      const stepNo = /* @__PURE__ */ __name((c) => Math.floor(c / w) + 1, "stepNo");
-                      const stepStart = stepIndex > 0 && !layout.barStart(stepIndex) && !!stepStarts?.get(lane.part ?? 0)?.has(stepIndex);
-                      return (
-                        // A gridcell holding one toggle button — `aria-pressed` stays on the
-                        // button, which may carry it; the cursor is the cell's `aria-selected`.
-                        /* @__PURE__ */ jsx(
-                          "div",
-                          {
-                            role: "gridcell",
-                            "aria-selected": isCursor,
-                            "data-seq-step-start": variant === "solo" && stepStart ? "true" : void 0,
-                            style: {
-                              display: "flex",
-                              flex: `${weight} ${weight} ${gaps}px`,
-                              minWidth: minPer * weight + gaps,
-                              maxWidth: maxPer * weight + gaps,
-                              // subtle gap at each bar boundary
-                              marginLeft: variant === "solo" && layout.barStart(stepIndex) ? 8 : 0,
-                              // THREE LINE WEIGHTS (#1841): a bar is the 8px gap above; a written
-                              // step fills the 2px gap before it with a line; a plain column
-                              // leaves that gap empty. Drawn as a shadow INTO the gap rather than
-                              // as extra width, because rows of different parts start steps at
-                              // different columns and a real gap would push their columns apart.
-                              boxShadow: variant === "solo" && stepStart ? "-2px 0 0 0 var(--foreground-muted, #6a6a90)" : void 0
-                            },
-                            children: /* @__PURE__ */ jsxs(
-                              "button",
-                              {
-                                type: "button",
-                                tabIndex: isTab ? 0 : -1,
-                                onFocus: () => {
-                                  if (!isCursor) setCursor({ row: laneIndex, col: stepIndex });
-                                },
-                                "aria-pressed": on,
-                                "aria-label": held2 ? `${lane.sound} step ${stepNo(stepIndex)}, held from step ${stepNo(cov.start)}` : `${lane.sound} step ${stepNo(stepIndex)}${playsNote ? `, plays ${playsNote}` : ""}`,
-                                "data-seq-step-note": playsNote ?? void 0,
-                                "data-seq-cell": `${laneIndex}:${stepIndex}`,
-                                "data-seq-box-width": w > 1 ? w : void 0,
-                                "data-playing": isPlaying ? "true" : void 0,
-                                "data-seq-cell-inert": canToggle ? void 0 : "true",
-                                "data-seq-splits": splits ? "true" : void 0,
-                                "aria-disabled": canToggle ? void 0 : true,
-                                title: lookOnly ? lookOnlyLine(lookOnly) : canToggle ? splits ? `Splits this step: adds ${lane.sound} here` : playsNote ? `${lane.sound} plays ${playsNote}` : void 0 : stepRefusalLine((() => {
-                                  const a = stepToggles?.[laneIndex]?.[stepIndex];
-                                  return a && !a.ok ? a.why : "";
-                                })(), on),
-                                onPointerDown: (e) => {
-                                  e.preventDefault();
-                                  setCursor({ row: laneIndex, col: stepIndex });
-                                  if (resizeStart !== null) {
-                                    const rect = e.currentTarget.getBoundingClientRect();
-                                    const barW = clamp012(extent) * rect.width;
-                                    const zone = Math.min(rect.width * 0.45, Math.max(RESIZE_ZONE_PX2, barW * 0.4));
-                                    if (e.clientX - rect.left >= barW - zone) {
-                                      onResizeDown(laneIndex, resizeStart);
-                                      return;
-                                    }
-                                  }
-                                  if (!canToggle) return;
-                                  onCellDown(laneIndex, stepIndex, on, e);
-                                },
-                                onPointerEnter: () => onCellEnter(laneIndex, stepIndex, w),
-                                style: {
-                                  position: "relative",
-                                  width: "100%",
-                                  // a small box inside a step that holds several, as the design draws it
-                                  height: variant === "inner" ? 14 : 22,
-                                  alignSelf: "center",
-                                  padding: 0,
-                                  overflow: "hidden",
-                                  border: variant === "plain" ? "none" : isPlaying ? "1px solid var(--foreground, #e6e6ea)" : "1px solid var(--border, #3a3a42)",
-                                  borderRadius: variant === "plain" ? `${ends.first ? 3 : 0}px ${ends.last ? 3 : 0}px ${ends.last ? 3 : 0}px ${ends.first ? 3 : 0}px` : variant === "inner" ? 2 : 3,
-                                  background: isPlaying ? "var(--background, #34343c)" : "var(--background-elevated, #26262c)",
-                                  cursor: !canToggle ? "default" : "pointer"
-                                },
-                                children: [
-                                  cov && // Two orthogonal axes on one bar, which is how a DAW draws a
-                                  // note: WIDTH is how much of this column the note sounds for
-                                  // (#1056), and the bar is always full height (velocity is not
-                                  // edited on this grid, #2606). The hue is the voice colour
-                                  // (#471), or the note's level on the velocity ramp when
-                                  // Note Colour = By velocity (#428).
-                                  //
-                                  // A carried column is dimmed rather than drawn solid, the
-                                  // vocabulary the piano roll already ships for the same fact
-                                  // (`opacity: on && !isHead ? 0.7 : 1`) — one held note reads
-                                  // as one note, and never as a second trigger.
-                                  /* @__PURE__ */ jsx(
-                                    "span",
-                                    {
-                                      "data-seq-fill": true,
-                                      "data-seq-sustain": held2 ? "true" : void 0,
-                                      "data-seq-extent": extent !== 1 ? extent.toFixed(4) : void 0,
-                                      style: {
-                                        position: "absolute",
-                                        left: 0,
-                                        bottom: 0,
-                                        // `minWidth` is a floor on the PIXEL, not on the datum: a
-                                        // note whose length rounds to nothing still has to be
-                                        // visible, or the grid would silently lose a trigger it
-                                        // can spell.
-                                        width: `${clamp012(extent) * 100}%`,
-                                        minWidth: held2 ? 0 : 2,
-                                        height: "100%",
-                                        background: colorMode === "velocity" ? velocityColor(clamp012(gain)) : voice.color,
-                                        // one plain step is one note: its columns are not a second trigger
-                                        opacity: held2 && variant !== "plain" ? 0.7 : 1,
-                                        pointerEvents: "none"
-                                      }
-                                    }
-                                  ),
-                                  playsNote && /* @__PURE__ */ jsx(
-                                    "span",
-                                    {
-                                      "data-seq-step-note-label": true,
-                                      style: {
-                                        position: "absolute",
-                                        inset: 0,
-                                        display: "flex",
-                                        alignItems: "center",
-                                        paddingLeft: 3,
-                                        fontSize: 9,
-                                        lineHeight: 1,
-                                        color: "var(--background, #1c1c22)",
-                                        whiteSpace: "nowrap",
-                                        overflow: "hidden",
-                                        textOverflow: "ellipsis",
-                                        pointerEvents: "none"
-                                      },
-                                      children: playsNote
-                                    }
-                                  ),
-                                  variant === "plain" && isPlaying && // A plain step's columns draw no border, so the playing column is marked by
-                                  // a frame drawn over its fill — the note is an absolutely placed child and
-                                  // would paint over the button's own outline.
-                                  /* @__PURE__ */ jsx(
-                                    "span",
-                                    {
-                                      "data-seq-playing-frame": true,
-                                      style: {
-                                        position: "absolute",
-                                        inset: 0,
-                                        border: "1px solid var(--foreground, #e6e6ea)",
-                                        pointerEvents: "none"
-                                      }
-                                    }
-                                  ),
-                                  resizeStart !== null && // THE LENGTH HANDLE (#1053) — the axis #1056 made visible, made
-                                  // settable. Same shape as the roll's, because this is the same
-                                  // gesture on the other surface and the issue asks the two to agree.
-                                  //
-                                  // It sits at the BAR's trailing edge rather than the cell's, so a
-                                  // note that stops mid-column carries its handle on its own end
-                                  // instead of floating in the empty background past it. Width is
-                                  // clamped to the bar for the same reason the roll clamps it: a
-                                  // handle wider than the note would overhang backwards past the
-                                  // note's own start. What that costs a very short note — a very
-                                  // small handle — is paid back by the invisible grab zone above.
-                                  //
-                                  // RENDERED ONLY WHERE A DRAG WOULD DO SOMETHING (`resizable`),
-                                  // which is the panel's standing rule for every affordance it draws
-                                  // (#1064/#1070): a handle on a note whose every length the writer
-                                  // declines is a control the user can press to no effect, and this
-                                  // project ranks that worse than not offering it at all.
-                                  /* @__PURE__ */ jsx(
-                                    "span",
-                                    {
-                                      "data-seq-resize": `${laneIndex}:${resizeStart}`,
-                                      "aria-label": `resize ${lane.sound} step ${stepNo(resizeStart)}`,
-                                      onPointerDown: (e) => {
-                                        e.preventDefault();
-                                        e.stopPropagation();
-                                        onResizeDown(laneIndex, resizeStart);
-                                      },
-                                      style: {
-                                        position: "absolute",
-                                        top: 0,
-                                        bottom: 0,
-                                        right: `${(1 - clamp012(extent)) * 100}%`,
-                                        width: `min(${RESIZE_ZONE_PX2}px, ${clamp012(extent) * 100}%)`,
-                                        cursor: "ew-resize",
-                                        background: "var(--foreground, #e6e6ea)",
-                                        opacity: 0.45,
-                                        borderRadius: "0 2px 2px 0"
-                                      }
-                                    }
-                                  )
-                                ]
-                              }
-                            )
-                          },
-                          stepIndex
-                        )
-                      );
-                    }, "cellFor");
-                    const drawGroup = /* @__PURE__ */ __name((g) => {
-                      const grouped = g.boxes.length > 1 && !g.boxes.slice(1).some((b) => layout.barStart(b.start));
-                      if (!grouped) {
-                        return /* @__PURE__ */ jsx("div", { role: "none", style: { display: "contents" }, children: g.boxes.map((b) => cellFor(b, "solo")) }, `step-${g.from}`);
-                      }
-                      let weight = 0;
-                      for (let c = g.from; c < g.to; c++) weight += layout.weight(c);
-                      const gaps = 2 * (g.to - g.from - 1);
-                      const stepStart = g.from > 0 && !layout.barStart(g.from) && !!stepStarts?.get(lane.part ?? 0)?.has(g.from);
-                      return /* @__PURE__ */ jsx(
-                        "div",
-                        {
-                          role: "none",
-                          "data-seq-step": g.plain ? "plain" : "holds",
-                          "data-seq-depth": 1,
-                          "data-seq-step-start": stepStart ? "true" : void 0,
-                          style: {
-                            display: "flex",
-                            gap: 2,
-                            height: 22,
-                            // exactly the space its boxes take drawn one by one, so its edges and
-                            // its boxes' edges fall on the other rows' columns
-                            flex: `${weight} ${weight} ${gaps}px`,
-                            minWidth: minPer * weight + gaps,
-                            maxWidth: maxPer * weight + gaps,
-                            marginLeft: layout.barStart(g.from) ? 8 : 0,
-                            // an outline takes no space, so it cannot push a column
-                            outline: STEP_OUTLINE,
-                            borderRadius: g.plain ? 3 : 4,
-                            // NOT overflow-hidden: the focus ring is drawn just outside a cell, and
-                            // clipping it here hid the keyboard cursor on a filled column
-                            // plain: the gaps between its columns read as faint halves; a step that
-                            // holds several: a darker well its small boxes sit in
-                            background: g.plain ? "var(--border, #3a3a42)" : "var(--background, #1e1e24)",
-                            boxShadow: stepStart ? "-2px 0 0 0 var(--foreground-muted, #6a6a90)" : void 0
-                          },
-                          children: g.boxes.map(
-                            (b, i) => cellFor(b, g.plain ? "plain" : "inner", { first: i === 0, last: i === g.boxes.length - 1 })
-                          )
-                        },
-                        `step-${g.from}`
-                      );
-                    }, "drawGroup");
-                    return (stepGroups?.[laneIndex] ?? []).map((g) => drawGroup(g));
-                  })() })
-                ]
-              },
-              `${lane.sound}:${lane.part ?? 0}`
-            );
-          })
-        ] }),
-        !lookOnly && /* @__PURE__ */ jsx(ExtendHandle, { length, gridRef, cellAttr: "data-seq-col", cols: model.steps, lastBarCols: layout.lastBarCols }),
-        !isChordChart && !lookOnly && /* @__PURE__ */ jsxs("div", { style: { display: "flex", alignItems: "center", gap: 8, marginTop: 4 }, children: [
-          /* @__PURE__ */ jsx("span", { style: { width: 72, flex: "0 0 auto" } }),
-          /* @__PURE__ */ jsxs(
-            "select",
-            {
-              "data-seq-add-voice": true,
-              "aria-label": "add drum voice",
-              value: "",
-              onChange: (e) => {
-                if (e.target.value) addVoice(e.target.value);
-              },
-              style: {
-                fontSize: 11,
-                padding: "3px 8px",
-                borderRadius: 4,
-                border: "1px dashed var(--border, #3a3a42)",
-                background: "var(--background-elevated, #26262c)",
-                color: "var(--foreground-muted, #a0a0aa)",
-                cursor: "pointer"
-              },
-              children: [
-                /* @__PURE__ */ jsx("option", { value: "", children: "+ add voice\u2026" }),
-                DRUM_SOUNDS.map((s) => /* @__PURE__ */ jsx("option", { value: s.value, children: s.label }, s.value))
-              ]
-            }
-          )
-        ] })
-      ] })
-    }
-  );
-}
-__name(ColumnStepGrid, "ColumnStepGrid");
-var STEP_OUTLINE = "1px solid var(--border, #3a3a42)";
-function listOf2(items) {
-  return items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;
-}
-__name(listOf2, "listOf");
 var parseChords = /* @__PURE__ */ __name((mini) => stepGridCodec.parse(mini, UNREFINED), "parseChords");
 function RhythmChartGrid({ onResolution }) {
   const phone = usePhoneGrid().phone;
@@ -45151,11 +43699,11 @@ function RhythmChartGrid({ onResolution }) {
     source: "seq",
     eligible: opensStepGrid
   });
-  const result = React32.useMemo(
+  const result = React28.useMemo(
     () => chunk?.structRhythm && chunk.miniString !== null ? rhythmChart(chunk.structOver?.miniString ?? null, chunk.miniString, model, parseChords, chunk.structOver?.masks) : { ok: false, reason: null },
     [chunk, model]
   );
-  const toggleable = React32.useMemo(() => {
+  const toggleable = React28.useMemo(() => {
     if (!model || !result.ok || result.chart.lookOnly) return null;
     return Array.from({ length: model.steps }, (_, m) => {
       const on = model.lanes.findIndex((l) => isCellOn(l.cells[m]));
@@ -45163,7 +43711,7 @@ function RhythmChartGrid({ onResolution }) {
     });
   }, [model, result]);
   const chartShown = result.ok;
-  React32.useEffect(() => {
+  React28.useEffect(() => {
     if (chartShown) onResolution?.(null);
   }, [chartShown, onResolution]);
   if (!result.ok) return /* @__PURE__ */ jsx(SequencerGrid, { onResolution, notice: result.reason });
@@ -45330,6 +43878,101 @@ function RhythmChartGrid({ onResolution }) {
   );
 }
 __name(RhythmChartGrid, "RhythmChartGrid");
+function cycleToStep(cycle, steps, bars, cols, barSteps) {
+  if (cycle === null || !Number.isFinite(cycle) || steps <= 0 || cols <= 0) return null;
+  const b = bars > 0 ? bars : 1;
+  const phase = (cycle % b + b) % b;
+  if (barSteps && barSteps.length === b) {
+    const bar2 = Math.min(b - 1, Math.floor(phase));
+    const before2 = barSteps.slice(0, bar2).reduce((a, n) => a + n, 0);
+    const step2 = before2 + Math.floor((phase - bar2) * barSteps[bar2]);
+    return Math.max(0, Math.min(cols - 1, step2));
+  }
+  const step = Math.floor(phase / b * steps);
+  return Math.max(0, Math.min(cols - 1, step));
+}
+__name(cycleToStep, "cycleToStep");
+function stepToCycle(start, steps, bars, barSteps) {
+  const b = bars > 0 ? bars : 1;
+  if (barSteps && barSteps.length === b) {
+    let before2 = 0;
+    for (let bar2 = 0; bar2 < b; bar2++) {
+      if (start < before2 + barSteps[bar2] || bar2 === b - 1) return bar2 + (start - before2) / barSteps[bar2];
+      before2 += barSteps[bar2];
+    }
+  }
+  return steps > 0 ? start / steps * b : 0;
+}
+__name(stepToCycle, "stepToCycle");
+function usePlayingStep(steps, bars, cols, barSteps) {
+  const [step, setStep] = React28.useState(null);
+  const layoutKey = barSteps?.join(",") ?? "";
+  React28.useEffect(() => {
+    let raf = 0;
+    const counts = layoutKey ? layoutKey.split(",").map(Number) : void 0;
+    const tick = /* @__PURE__ */ __name(() => {
+      const next = cycleToStep(readCurrentCycle(), steps, bars, cols, counts);
+      setStep((prev) => prev === next ? prev : next);
+      raf = requestAnimationFrame(tick);
+    }, "tick");
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [steps, bars, cols, layoutKey]);
+  return step;
+}
+__name(usePlayingStep, "usePlayingStep");
+function cycleToColumn(t, steps, bars, barSteps) {
+  const b = bars > 0 ? bars : 1;
+  if (barSteps && barSteps.length === b) {
+    const bar2 = Math.max(0, Math.min(b - 1, Math.floor(t)));
+    const before2 = barSteps.slice(0, bar2).reduce((a, n) => a + n, 0);
+    return before2 + (t - bar2) * barSteps[bar2];
+  }
+  return t / b * steps;
+}
+__name(cycleToColumn, "cycleToColumn");
+
+// src/visualEdit/panels/exactPlayhead.ts
+function patternPhase(cycle, bars) {
+  if (cycle === null || !Number.isFinite(cycle)) return null;
+  const b = bars > 0 ? bars : 1;
+  return (cycle % b + b) % b;
+}
+__name(patternPhase, "patternPhase");
+function useExactPlayhead(box, line, layout, column) {
+  const steps = layout?.steps ?? 0;
+  const bars = layout?.bars ?? 1;
+  const layoutKey = layout?.barSteps?.join(",") ?? "";
+  const columnRef = React28.useRef(column);
+  columnRef.current = column;
+  React28.useEffect(() => {
+    if (steps <= 0) return;
+    const counts = layoutKey ? layoutKey.split(",").map(Number) : void 0;
+    let raf = 0;
+    const tick = /* @__PURE__ */ __name(() => {
+      const el = line.current;
+      const root = box.current;
+      if (el && root) {
+        const t = patternPhase(readCurrentCycle(), bars);
+        const at = t === null ? null : Math.min(steps - 1e-9, Math.max(0, cycleToColumn(t, steps, bars, counts)));
+        const c = at === null ? -1 : Math.floor(at);
+        const col = c >= 0 ? columnRef.current(c) : null;
+        if (!col || at === null) el.style.display = "none";
+        else {
+          const r = col.getBoundingClientRect();
+          const x = r.left - root.getBoundingClientRect().left + (at - c) * r.width;
+          el.style.display = "block";
+          el.style.transform = `translateX(${x}px)`;
+          el.dataset.playheadCol = at.toFixed(4);
+        }
+      }
+      raf = requestAnimationFrame(tick);
+    }, "tick");
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [box, line, steps, bars, layoutKey]);
+}
+__name(useExactPlayhead, "useExactPlayhead");
 
 // src/visualEdit/panels/inspector.ts
 function gainAtStart(model, start) {
@@ -45402,11 +44045,11 @@ function viewportRect() {
 }
 __name(viewportRect, "viewportRect");
 function useAnchorScroll(open, anchorRef, menuRef, place, close) {
-  const placedAt = React32.useRef(null);
-  React32.useLayoutEffect(() => {
+  const placedAt = React28.useRef(null);
+  React28.useLayoutEffect(() => {
     placedAt.current = open ? anchorRef.current?.getBoundingClientRect() ?? null : null;
   }, [open, anchorRef]);
-  React32.useEffect(() => {
+  React28.useEffect(() => {
     if (!open) return;
     const onScroll = /* @__PURE__ */ __name((e) => {
       const t = e.target;
@@ -45487,15 +44130,15 @@ function SoundPickerMenu({
   onAudition,
   renderTrigger
 }) {
-  const [open, setOpen] = React32.useState(false);
-  const [query, setQuery] = React32.useState("");
-  const [category, setCategory] = React32.useState(null);
-  const [pos, setPos] = React32.useState(null);
-  const btnRef = React32.useRef(null);
-  const menuRef = React32.useRef(null);
+  const [open, setOpen] = React28.useState(false);
+  const [query, setQuery] = React28.useState("");
+  const [category, setCategory] = React28.useState(null);
+  const [pos, setPos] = React28.useState(null);
+  const btnRef = React28.useRef(null);
+  const menuRef = React28.useRef(null);
   const lc = label.toLowerCase();
   const currentLabel = summary ?? (groups.flatMap((g) => g.options).find((o) => o.value === value)?.label || value || placeholder);
-  const place = React32.useCallback(() => {
+  const place = React28.useCallback(() => {
     const b = btnRef.current?.getBoundingClientRect();
     if (!b) return;
     const margin = 8;
@@ -45509,17 +44152,17 @@ function SoundPickerMenu({
       maxHeight
     });
   }, []);
-  React32.useLayoutEffect(() => {
+  React28.useLayoutEffect(() => {
     if (open) place();
   }, [open, place]);
-  React32.useEffect(() => {
+  React28.useEffect(() => {
     if (open) {
       ensureCatScrollStyle();
       setQuery("");
       setCategory(null);
     }
   }, [open]);
-  React32.useEffect(() => {
+  React28.useEffect(() => {
     if (!open) return;
     const onDown = /* @__PURE__ */ __name((e) => {
       const t = e.target;
@@ -45539,7 +44182,7 @@ function SoundPickerMenu({
       window.removeEventListener("resize", dismiss);
     };
   }, [open]);
-  const close = React32.useCallback(() => setOpen(false), []);
+  const close = React28.useCallback(() => setOpen(false), []);
   useAnchorScroll(open, btnRef, menuRef, place, close);
   const pick = /* @__PURE__ */ __name((v) => {
     onChange(v);
@@ -46064,7 +44707,7 @@ function createCatalogStore() {
     listeners21.add(listener);
     return () => listeners21.delete(listener);
   }, "subscribe");
-  const useCatalog = /* @__PURE__ */ __name(() => React32.useSyncExternalStore(subscribe11, read5, () => null), "useCatalog");
+  const useCatalog = /* @__PURE__ */ __name(() => React28.useSyncExternalStore(subscribe11, read5, () => null), "useCatalog");
   return { setAccessor, notify: notify7, read: read5, useCatalog };
 }
 __name(createCatalogStore, "createCatalogStore");
@@ -46205,12 +44848,12 @@ function startClipPreview(url, gain = AUDITION_ENVELOPE.gain) {
 }
 __name(startClipPreview, "startClipPreview");
 var ROLL_HINT = "Click a melody to edit its notes.";
-var RESIZE_ZONE_PX3 = 8;
+var RESIZE_ZONE_PX2 = 8;
 var HOLD_RETRIGGER_MS = AUDITION_DUR_S * 1e3;
 var VELOCITY_READ_ONLY = "Shows this pattern\u2019s velocities \u2014 to change them, use the code view.";
 var LANE_HEIGHT = 48;
 var VELOCITY_FULL_PX = 80;
-var clamp013 = /* @__PURE__ */ __name((v) => Math.max(0, Math.min(1, v)), "clamp01");
+var clamp012 = /* @__PURE__ */ __name((v) => Math.max(0, Math.min(1, v)), "clamp01");
 function gainInScope(model) {
   return !model.gainForeign && (model.bars == null || model.bars === model.steps);
 }
@@ -46246,20 +44889,20 @@ function rollRefusalLine(why) {
 __name(rollRefusalLine, "rollRefusalLine");
 function sayRollRefusal(attempted, why, outcome = LEFT_UNCHANGED) {
   const line = why ? rollRefusalLine(why) : void 0;
-  if (!line) return reportRefusal2(attempted, outcome);
+  if (!line) return reportRefusal(attempted, outcome);
   emitLog({ level: "warn", runtime: "stave", message: `${attempted} \u2014 ${line.charAt(0).toLowerCase()}${line.slice(1)}, ${outcome}; change it in the code view.` });
 }
 __name(sayRollRefusal, "sayRollRefusal");
 var NO_PLACE = { ok: false, why: "columns-not-whole" };
 var NO_NOTE = { ok: false, why: "no-note-there" };
-function reportRefusal2(attempted, outcome = LEFT_UNCHANGED) {
+function reportRefusal(attempted, outcome = LEFT_UNCHANGED) {
   emitLog({
     level: "warn",
     runtime: "stave",
     message: `${attempted} \u2014 writing it would change the pattern in ways you didn't ask for, ${outcome}.`
   });
 }
-__name(reportRefusal2, "reportRefusal");
+__name(reportRefusal, "reportRefusal");
 function rollSteps(model, cols) {
   const byPart = writtenStepStarts(model);
   const part = rollPart(model);
@@ -46301,8 +44944,8 @@ function PianoRollGrid({
   division: division2 = DEFAULT_DIVISION,
   onResolution
 } = {}) {
-  const [viewScale, setViewScale] = React32.useState(UNREFINED);
-  const [declinedCell, setDeclinedCell] = React32.useState(null);
+  const [viewScale, setViewScale] = React28.useState(UNREFINED);
+  const [declinedCell, setDeclinedCell] = React28.useState(null);
   const { chunk, model, read: read5, mutate, settle: settle2, writeMini, writeStep, beginGesture, endGesture, patternKey, applyEdit } = useGridModel({
     ...pianoRollCodec,
     source: "roll",
@@ -46311,11 +44954,11 @@ function PianoRollGrid({
     onViewScaleConsumed: /* @__PURE__ */ __name(() => setViewScale(UNREFINED), "onViewScaleConsumed")
   });
   const length = usePatternLength(chunk, model, pianoRollCodec.parse, writeMini);
-  React32.useEffect(() => {
+  React28.useEffect(() => {
     setViewScale(UNREFINED);
   }, [patternKey]);
-  const dragRef = React32.useRef(null);
-  const velRef = React32.useRef(null);
+  const dragRef = React28.useRef(null);
+  const velRef = React28.useRef(null);
   const playingStep = usePlayingStep(
     model?.steps ?? 0,
     model?.bars ?? 1,
@@ -46323,7 +44966,7 @@ function PianoRollGrid({
     model?.barSteps
   );
   const [colorMode] = useNoteColorMode();
-  const sounds = React32.useMemo(() => {
+  const sounds = React28.useMemo(() => {
     if (!chunk || !model) return null;
     const span = model.bars ?? 1;
     const onsets = model.notes.map((n) => stepToCycle(n.start, model.steps, span, model.barSteps));
@@ -46333,8 +44976,8 @@ function PianoRollGrid({
     if (names.length < 2) return null;
     return { names, byNote: new Map(model.notes.map((n, i) => [n, per[i]])) };
   }, [chunk, model]);
-  const lane = React32.useMemo(() => chunk && model ? soundLane(chunk, model.bars ?? 1) : null, [chunk, model]);
-  const laneSegments = React32.useMemo(() => {
+  const lane = React28.useMemo(() => chunk && model ? soundLane(chunk, model.bars ?? 1) : null, [chunk, model]);
+  const laneSegments = React28.useMemo(() => {
     const out = [];
     if (!lane || !model) return out;
     const span = model.bars ?? 1;
@@ -46347,7 +44990,7 @@ function PianoRollGrid({
     });
     return out;
   }, [lane, model]);
-  const laneToggles = React32.useRef(/* @__PURE__ */ new Map());
+  const laneToggles = React28.useRef(/* @__PURE__ */ new Map());
   const instruments = useSoundCatalog();
   const writeBlock = /* @__PURE__ */ __name((block, value) => {
     if (value === "") return;
@@ -46357,21 +45000,21 @@ function PianoRollGrid({
       commit(wb, "edit" in r ? r.edit : null, "roll");
     });
   }, "writeBlock");
-  const [hoveredMidi, setHoveredMidi] = React32.useState(null);
-  const holdMidiRef = React32.useRef(null);
-  const holdTimerRef = React32.useRef(null);
-  const onSelectRef = React32.useRef(onSelect);
+  const [hoveredMidi, setHoveredMidi] = React28.useState(null);
+  const holdMidiRef = React28.useRef(null);
+  const holdTimerRef = React28.useRef(null);
+  const onSelectRef = React28.useRef(onSelect);
   onSelectRef.current = onSelect;
-  const selectedRef = React32.useRef(selected);
+  const selectedRef = React28.useRef(selected);
   selectedRef.current = selected;
   const select = /* @__PURE__ */ __name((sel) => onSelectRef.current?.(sel), "select");
-  const [range2, setRange] = React32.useState(
+  const [range2, setRange] = React28.useState(
     () => rollContentRange({ notes: [] })
   );
-  const stmtIdRef = React32.useRef(null);
-  const scrollRef = React32.useRef(null);
-  const openScrollRef = React32.useRef(false);
-  React32.useEffect(() => {
+  const stmtIdRef = React28.useRef(null);
+  const scrollRef = React28.useRef(null);
+  const openScrollRef = React28.useRef(false);
+  React28.useEffect(() => {
     if (!model) return;
     if (dragRef.current) return;
     const content = rollContentRange(model);
@@ -46407,19 +45050,19 @@ function PianoRollGrid({
     const room = sc.clientHeight - 2 * pad;
     sc.scrollTop = y1 - y0 <= room ? (y0 + y1) / 2 - sc.clientHeight / 2 : y1 + pad - sc.clientHeight;
   });
-  const placesNotes = React32.useMemo(() => model ? viewPlacesNotes(model) : false, [model]);
+  const placesNotes = React28.useMemo(() => model ? viewPlacesNotes(model) : false, [model]);
   const gridMode = useGridMode();
-  const resizable = React32.useMemo(() => {
+  const resizable = React28.useMemo(() => {
     if (!model) return null;
     const base = rollStepText(gridMode, model, chunk?.miniString ?? null);
     return base ? rollResizableNotes(model, base) : resizableNotes(model);
   }, [model, gridMode, chunk?.miniString]);
   const cols = model ? columnCount(model) : 0;
-  const gainWritable2 = React32.useMemo(
+  const gainWritable2 = React28.useMemo(
     () => model ? gainWritable(pianoRollCodec, model) : false,
     [model]
   );
-  const stepTextRef = React32.useRef(null);
+  const stepTextRef = React28.useRef(null);
   stepTextRef.current = rollStepText(gridMode, model, chunk?.miniString ?? null);
   const writeRoll = /* @__PURE__ */ __name((base, r, refusal) => {
     if (!r.ok) {
@@ -46427,7 +45070,7 @@ function PianoRollGrid({
       return false;
     }
     const wrote = writeStep(base.mini, r.edit);
-    if (!wrote) reportRefusal2(refusal);
+    if (!wrote) reportRefusal(refusal);
     return wrote;
   }, "writeRoll");
   const writeFrame = /* @__PURE__ */ __name((d, r) => {
@@ -46439,7 +45082,7 @@ function PianoRollGrid({
     }
     return true;
   }, "writeFrame");
-  React32.useEffect(() => {
+  React28.useEffect(() => {
     const onUp = /* @__PURE__ */ __name(() => {
       const d = dragRef.current;
       if (!d) return;
@@ -46455,7 +45098,7 @@ function PianoRollGrid({
           refused2 = next === prev;
           return next;
         });
-        if (refused2) reportRefusal2("Couldn't delete that note");
+        if (refused2) reportRefusal("Couldn't delete that note");
       }
       if (d.stepBase && d.moved) {
         if (d.dropRefused) {
@@ -46473,7 +45116,7 @@ function PianoRollGrid({
         const refused2 = settled === d.base;
         if (refused2) settle2(d.base);
         else mutate(() => settled);
-        if (refused2) reportRefusal2("Couldn't set that length");
+        if (refused2) reportRefusal("Couldn't set that length");
       }
       if (d.mode === "move" && d.moved && !d.stepBase) {
         let wentHome = false;
@@ -46487,9 +45130,9 @@ function PianoRollGrid({
           if (wentHome) settle2(d.base);
           else mutate(() => settled);
         }
-        if (wentHome) reportRefusal2("Couldn't move that note there");
+        if (wentHome) reportRefusal("Couldn't move that note there");
         else if (d.dropRefused)
-          reportRefusal2(
+          reportRefusal(
             "Couldn't move that note there",
             d.askedPitch != null ? STAYED_AT_LAST_ACCEPTED : LEFT_UNCHANGED
           );
@@ -46500,11 +45143,11 @@ function PianoRollGrid({
     window.addEventListener("pointerup", onUp);
     return () => window.removeEventListener("pointerup", onUp);
   }, [mutate, endGesture]);
-  React32.useEffect(() => {
+  React28.useEffect(() => {
     const onMove = /* @__PURE__ */ __name((e) => {
       const v = velRef.current;
       if (!v) return;
-      const next = clamp013(v.startGain - (e.clientY - v.startY) / VELOCITY_FULL_PX);
+      const next = clamp012(v.startGain - (e.clientY - v.startY) / VELOCITY_FULL_PX);
       mutate((prev) => setGroupGain(prev, v.start, next));
     }, "onMove");
     const onUp = /* @__PURE__ */ __name(() => {
@@ -46568,7 +45211,7 @@ function PianoRollGrid({
       holdTimerRef.current = null;
     }
   }, "stopHold");
-  React32.useEffect(() => {
+  React28.useEffect(() => {
     window.addEventListener("pointerup", stopHold);
     window.addEventListener("pointercancel", stopHold);
     return () => {
@@ -46596,7 +45239,7 @@ function PianoRollGrid({
       const ov = columnOverlap(note2.start, note2.start + note2.duration, step);
       const barEnd = ov ? (ov.offset + ov.extent) * rect.width : rect.width;
       const barW = ov ? ov.extent * rect.width : rect.width;
-      const zone = Math.min(rect.width * 0.45, Math.max(RESIZE_ZONE_PX3, barW * 0.4));
+      const zone = Math.min(rect.width * 0.45, Math.max(RESIZE_ZONE_PX2, barW * 0.4));
       if (isTail && e.clientX - rect.left >= barEnd - zone) {
         if (!resizable?.has(note2)) return;
         onResizeDown(note2);
@@ -46632,7 +45275,7 @@ function PianoRollGrid({
       refused2 = next === prev;
       return next;
     });
-    if (refused2) reportRefusal2("Couldn't add that note");
+    if (refused2) reportRefusal("Couldn't add that note");
   }, "placeAt");
   const onResizeDown = /* @__PURE__ */ __name((note2) => {
     if (!model) return;
@@ -46709,7 +45352,7 @@ function PianoRollGrid({
       refused2 = next === prev;
       return next;
     });
-    if (refused2) reportRefusal2("Couldn't delete that note");
+    if (refused2) reportRefusal("Couldn't delete that note");
   }, "deleteNote");
   const copyNote = /* @__PURE__ */ __name((note2) => {
     setNoteClip({ pitch: note2.pitch, duration: note2.duration, gain: note2.gain ?? 1 });
@@ -46727,7 +45370,7 @@ function PianoRollGrid({
       }
       return setGroupGain(pasted, sel.start, clip2.gain);
     });
-    if (pasteRefused) reportRefusal2("Couldn't paste that note");
+    if (pasteRefused) reportRefusal("Couldn't paste that note");
   }, "pasteClip");
   const canDrawView = useViewProver(chunk?.miniString, pianoRollCodec.parse);
   const scaleToSlots = /* @__PURE__ */ __name((target) => {
@@ -46765,9 +45408,9 @@ function PianoRollGrid({
     }
     return best ?? { row: 0, col: 0 };
   }, "defaultCell");
-  const focusCursorRef = React32.useRef(false);
-  const gridRef = React32.useRef(null);
-  React32.useEffect(() => {
+  const focusCursorRef = React28.useRef(false);
+  const gridRef = React28.useRef(null);
+  React28.useEffect(() => {
     if (!focusCursorRef.current) return;
     const cell = gridRef.current?.querySelector('[role="gridcell"][aria-selected="true"] > [data-roll-cell]');
     if (!cell) return;
@@ -46796,13 +45439,13 @@ function PianoRollGrid({
       if (base2) {
         if (!place) writeRoll(base2, NO_PLACE, "Couldn't set that length");
         else if (end) writeRoll(base2, rollResize(base2.mini, base2.trees, place, midi, end), "Couldn't set that length");
-        else reportRefusal2("Couldn't set that length");
+        else reportRefusal("Couldn't set that length");
         follow(note2.pitch, head);
         return true;
       }
       const settled2 = resizeNote(model, note2.start, note2.pitch, dur, { readback: true });
       if (settled2 === model) {
-        reportRefusal2("Couldn't set that length");
+        reportRefusal("Couldn't set that length");
         return true;
       }
       mutate(() => settled2);
@@ -46846,7 +45489,7 @@ function PianoRollGrid({
     }
     const settled = moveNote(model, note2.pitch, note2.start, toPitch, toStart, { readback: true });
     if (settled === model) {
-      reportRefusal2("Couldn't move that note there");
+      reportRefusal("Couldn't move that note there");
       return true;
     }
     mutate(() => settled);
@@ -46891,31 +45534,31 @@ function PianoRollGrid({
         return true;
     }
   }, "runGesture");
-  const runGestureRef = React32.useRef(runGesture);
+  const runGestureRef = React28.useRef(runGesture);
   runGestureRef.current = runGesture;
-  React32.useEffect(
+  React28.useEffect(
     () => mountGridGestures(GRID_SCOPE.pianoRoll, (action, dryRun) => runGestureRef.current(action, dryRun)),
     []
   );
-  const rulerRef = React32.useRef(null);
+  const rulerRef = React28.useRef(null);
   useRulerFit(rulerRef, "data-roll-ruler-label");
   const phoneGrid = usePhoneGrid();
   const rulerPan = useRulerPan(scrollRef, phoneGrid.phone);
   const stepMin = phoneGrid.phone ? PHONE_STEP_MIN : 12;
-  const trackRef = React32.useRef(null);
+  const trackRef = React28.useRef(null);
   const zoom = useGridZoom(scrollRef, !phoneGrid.phone, !!model, trackRef);
   const zoomed = !phoneGrid.phone;
   const rollMini = chunk?.miniString ?? null;
   const hasModel = !!model;
   const barCount = model?.bars ?? 1;
-  const trees = React32.useMemo(
+  const trees = React28.useMemo(
     () => hasModel && rollMini !== null ? chunkDivisions(rollMini, barCount) : null,
     [hasModel, barCount, rollMini]
   );
   const linesFrom = model ? linesModel(model, read5) : null;
   const parts = linesFrom?.source?.parts ?? null;
   const midiOf = /* @__PURE__ */ __name((token) => model?.numeric ? Number(token) : pitchToMidi(token), "midiOf");
-  const notesByPart = React32.useMemo(() => {
+  const notesByPart = React28.useMemo(() => {
     if (!parts || parts.length < 2) return null;
     const out = /* @__PURE__ */ new Map();
     for (const p of parts) {
@@ -46938,19 +45581,19 @@ function PianoRollGrid({
     }
     return rollPart(linesFrom);
   })();
-  const nodes = React32.useMemo(
+  const nodes = React28.useMemo(
     () => linesFrom && trees ? partSteps(linesFrom, trees, editedPart) : null,
     [linesFrom, trees, editedPart]
   );
   const otherNotes = notesByPart ? (key3) => !notesByPart.get(editedPart)?.has(key3) : null;
   const pinned = phoneGrid.phone ? { position: "sticky", left: 0, zIndex: 2, background: "var(--background, #0f0f12)" } : {};
-  const playheadRef = React32.useRef(null);
+  const playheadRef = React28.useRef(null);
   useExactPlayhead(gridRef, playheadRef, model, (c) => trackRef.current?.children[c] ?? null);
   const rollEligible = !!chunk && opensPianoRoll(chunk);
   const lookTree = useDeferredPerText(!hasModel && rollEligible ? rollMini : null, lookOnlyTreeRoll);
   if (!model) {
     if (lookTree && "roll" in lookTree) return /* @__PURE__ */ jsx(TreeRollGrid, { roll: lookTree.roll, reason: lookTree.reason });
-    return React32.createElement(VisualEditStandby, {
+    return React28.createElement(VisualEditStandby, {
       panel: PIANO_ROLL_TAB_ID,
       hint: chunk && opensPianoRoll(chunk) ? "This melody isn't grid-editable \u2014 edit it as code." : ROLL_HINT,
       icon: "music"
@@ -47387,7 +46030,7 @@ function PianoRollGrid({
                                                     top: 0,
                                                     bottom: 0,
                                                     right: `${(1 - hit.overlap.offset - hit.overlap.extent) * 100}%`,
-                                                    width: `min(${RESIZE_ZONE_PX3}px, ${hit.overlap.extent * 100}%)`,
+                                                    width: `min(${RESIZE_ZONE_PX2}px, ${hit.overlap.extent * 100}%)`,
                                                     cursor: "ew-resize",
                                                     background: "var(--foreground, #e6e6ea)",
                                                     opacity: 0.45,
@@ -47586,7 +46229,7 @@ function PianoRollGrid({
                                       left: `${grp.offset * 100}%`,
                                       width: `${grp.extent * 100}%`,
                                       bottom: 0,
-                                      height: `${clamp013(gg) * 100}%`,
+                                      height: `${clamp012(gg) * 100}%`,
                                       background: colorMode === "velocity" ? velocityColor(gg) : "var(--accent, #6ea8fe)",
                                       borderRadius: 2,
                                       // VISUAL ONLY, and still deliberately so. Every column
@@ -47616,7 +46259,7 @@ function PianoRollGrid({
                                     left: 1,
                                     right: 1,
                                     bottom: 0,
-                                    height: `${clamp013(g) * 100}%`,
+                                    height: `${clamp012(g) * 100}%`,
                                     background: colorMode === "velocity" ? velocityColor(g) : "var(--accent, #6ea8fe)",
                                     borderRadius: 2,
                                     pointerEvents: "none"
@@ -47642,20 +46285,20 @@ function PianoRollGrid({
 __name(PianoRollGrid, "PianoRollGrid");
 
 // src/visualEdit/panels/knobScale.ts
-function clamp014(pos) {
+function clamp013(pos) {
   return Math.min(1, Math.max(0, pos));
 }
-__name(clamp014, "clamp01");
+__name(clamp013, "clamp01");
 function positionOfValue(value, min, max, scale2) {
   if (!Number.isFinite(value) || !(max > min)) return 0;
   if (scale2 === "log" && min > 0 && value > 0) {
-    return clamp014(Math.log(value / min) / Math.log(max / min));
+    return clamp013(Math.log(value / min) / Math.log(max / min));
   }
-  return clamp014((value - min) / (max - min));
+  return clamp013((value - min) / (max - min));
 }
 __name(positionOfValue, "positionOfValue");
 function valueAtPosition(pos, min, max, scale2) {
-  const t = clamp014(Number.isFinite(pos) ? pos : 0);
+  const t = clamp013(Number.isFinite(pos) ? pos : 0);
   if (scale2 === "log" && min > 0 && max > min) return min * Math.pow(max / min, t);
   return min + t * (max - min);
 }
@@ -47686,13 +46329,13 @@ function Knob({
   onGestureStart,
   onGestureEnd
 }) {
-  const dragRef = React32.useRef(null);
-  const [editing, setEditing] = React32.useState(false);
-  const [draftMin, setDraftMin] = React32.useState("");
-  const [draftMax, setDraftMax] = React32.useState("");
-  const [popupPos, setPopupPos] = React32.useState(null);
-  const sliderRef = React32.useRef(null);
-  const popupRef = React32.useRef(null);
+  const dragRef = React28.useRef(null);
+  const [editing, setEditing] = React28.useState(false);
+  const [draftMin, setDraftMin] = React28.useState("");
+  const [draftMax, setDraftMax] = React28.useState("");
+  const [popupPos, setPopupPos] = React28.useState(null);
+  const sliderRef = React28.useRef(null);
+  const popupRef = React28.useRef(null);
   const POPUP_W = 132;
   const openRangeEditor = /* @__PURE__ */ __name(() => {
     if (!onRangeChange) return;
@@ -47708,7 +46351,7 @@ function Knob({
     }
     setEditing(false);
   }, "commitRange");
-  const placePopup = React32.useCallback(() => {
+  const placePopup = React28.useCallback(() => {
     const r = sliderRef.current?.getBoundingClientRect();
     if (!r) return;
     const margin = 8;
@@ -47722,10 +46365,10 @@ function Knob({
       )
     });
   }, []);
-  React32.useLayoutEffect(() => {
+  React28.useLayoutEffect(() => {
     if (editing) placePopup();
   }, [editing, placePopup]);
-  React32.useEffect(() => {
+  React28.useEffect(() => {
     if (!editing) return;
     const onDown = /* @__PURE__ */ __name((e) => {
       const t = e.target;
@@ -47740,7 +46383,7 @@ function Knob({
       window.removeEventListener("resize", dismiss);
     };
   }, [editing]);
-  const closePopup = React32.useCallback(() => setEditing(false), []);
+  const closePopup = React28.useCallback(() => setEditing(false), []);
   useAnchorScroll(editing, sliderRef, popupRef, placePopup, closePopup);
   const pos = toPosition(value, range2);
   const angle = -135 + pos * 270;
@@ -48573,12 +47216,12 @@ function AddEffectMenu({
   present,
   onToggle
 }) {
-  const [open, setOpen] = React32.useState(false);
-  const [query, setQuery] = React32.useState("");
-  const [pos, setPos] = React32.useState(null);
-  const btnRef = React32.useRef(null);
-  const menuRef = React32.useRef(null);
-  const place = React32.useCallback(() => {
+  const [open, setOpen] = React28.useState(false);
+  const [query, setQuery] = React28.useState("");
+  const [pos, setPos] = React28.useState(null);
+  const btnRef = React28.useRef(null);
+  const menuRef = React28.useRef(null);
+  const place = React28.useCallback(() => {
     const b = btnRef.current?.getBoundingClientRect();
     if (!b) return;
     const margin = 8;
@@ -48592,10 +47235,10 @@ function AddEffectMenu({
       maxHeight
     });
   }, []);
-  React32.useLayoutEffect(() => {
+  React28.useLayoutEffect(() => {
     if (open) place();
   }, [open, place]);
-  React32.useEffect(() => {
+  React28.useEffect(() => {
     if (!open) return;
     const onDown = /* @__PURE__ */ __name((e) => {
       const t = e.target;
@@ -48615,7 +47258,7 @@ function AddEffectMenu({
       window.removeEventListener("resize", dismiss);
     };
   }, [open]);
-  const close = React32.useCallback(() => setOpen(false), []);
+  const close = React28.useCallback(() => setOpen(false), []);
   useAnchorScroll(open, btnRef, menuRef, place, close);
   const q = query.trim().toLowerCase();
   const groups = EFFECT_GROUPS.map(
@@ -48860,37 +47503,37 @@ function MixerBody({
   const liveInstruments = useSoundCatalog();
   const liveKits = useDrumKitCatalog();
   const knobs = knobsFromChunk(chunk, showGain);
-  const writeKnob = React32.useCallback(
+  const writeKnob = React28.useCallback(
     (entry, value) => {
       applyEdit((fresh, wb) => commit(wb, knobEdit(fresh, entry, value), "knob"));
     },
     [applyEdit]
   );
-  const writeRange = React32.useCallback(
+  const writeRange = React28.useCallback(
     (entry, min, max) => {
       applyEdit((fresh, wb) => commit(wb, knobRangeEdit(fresh, entry, min, max), "knob"));
     },
     [applyEdit]
   );
-  const resetRange = React32.useCallback(
+  const resetRange = React28.useCallback(
     (entry) => {
       applyEdit((fresh, wb) => commit(wb, knobRangeResetEdit(fresh, entry), "knob"));
     },
     [applyEdit]
   );
-  const toggleEffect = React32.useCallback(
+  const toggleEffect = React28.useCallback(
     (e) => {
       applyEdit((fresh, wb) => commit(wb, toggleCallEdit(fresh, effectNames(e), e.method, e.def), "knob"));
     },
     [applyEdit]
   );
-  const removeMethod = React32.useCallback(
+  const removeMethod = React28.useCallback(
     (method) => {
       applyEdit((fresh, wb) => commit(wb, removeNamedCall(fresh, method), "knob"));
     },
     [applyEdit]
   );
-  const writeChainMethod = React32.useCallback(
+  const writeChainMethod = React28.useCallback(
     (names, canonical, value, noun) => {
       if (value === "") return;
       applyEdit((fresh, wb) => {
@@ -49072,7 +47715,7 @@ var MIXER_HINT = "Click a pattern to adjust its sound with knobs.";
 function Mixer({ division: division2, onDivisionChange, resolution } = {}) {
   const { chunk, applyEdit, beginGesture, endGesture } = useActiveChunk();
   if (!chunk || chunk.chain.length === 0) {
-    return React32.createElement(VisualEditStandby, {
+    return React28.createElement(VisualEditStandby, {
       panel: MIXER_TAB_ID,
       hint: MIXER_HINT,
       icon: "settings"
@@ -49099,13 +47742,13 @@ __name(Mixer, "Mixer");
 var MAX_FADER_GAIN = 10 ** (6 / 20);
 var TAPER = 4;
 function faderPosToGain(pos) {
-  const p = clamp015(pos);
+  const p = clamp014(pos);
   return MAX_FADER_GAIN * p ** TAPER;
 }
 __name(faderPosToGain, "faderPosToGain");
 function gainToFaderPos(gain) {
   if (!(gain > 0)) return 0;
-  return clamp015((gain / MAX_FADER_GAIN) ** (1 / TAPER));
+  return clamp014((gain / MAX_FADER_GAIN) ** (1 / TAPER));
 }
 __name(gainToFaderPos, "gainToFaderPos");
 function gainToDb(gain) {
@@ -49120,10 +47763,10 @@ function formatDb(gain) {
   return (r > 0 ? "+" : "") + r.toFixed(1);
 }
 __name(formatDb, "formatDb");
-function clamp015(v) {
+function clamp014(v) {
   return v < 0 ? 0 : v > 1 ? 1 : v;
 }
-__name(clamp015, "clamp01");
+__name(clamp014, "clamp01");
 
 // src/visualEdit/mixer/meterMath.ts
 var DEFAULT_BALLISTICS = {
@@ -49194,24 +47837,24 @@ __name(levelColor, "levelColor");
 var MIN_FRAME_MS = 1e3 / 60;
 var QUERY_WINDOW_CYCLES = 0.01;
 function useTrackMeters() {
-  const elsRef = React32.useRef(/* @__PURE__ */ new Map());
-  const stateRef = React32.useRef(/* @__PURE__ */ new Map());
-  const schedulersRef = React32.useRef(null);
-  const rafRef = React32.useRef(null);
-  const lastTsRef = React32.useRef(0);
-  const [fileId, setFileId] = React32.useState(() => getActiveFileId());
-  React32.useEffect(() => {
+  const elsRef = React28.useRef(/* @__PURE__ */ new Map());
+  const stateRef = React28.useRef(/* @__PURE__ */ new Map());
+  const schedulersRef = React28.useRef(null);
+  const rafRef = React28.useRef(null);
+  const lastTsRef = React28.useRef(0);
+  const [fileId, setFileId] = React28.useState(() => getActiveFileId());
+  React28.useEffect(() => {
     setFileId(getActiveFileId());
     return onActiveEditorChange(() => setFileId(getActiveFileId()));
   }, []);
-  const register = React32.useCallback((captureId, els) => {
+  const register = React28.useCallback((captureId, els) => {
     if (els) elsRef.current.set(captureId, els);
     else {
       elsRef.current.delete(captureId);
       stateRef.current.delete(captureId);
     }
   }, []);
-  React32.useEffect(() => {
+  React28.useEffect(() => {
     const unsub = fileId ? workspaceAudioBus.subscribe({ kind: "file", fileId }, (payload) => {
       schedulersRef.current = schedulersOf(payload);
     }) : (() => {
@@ -49302,7 +47945,7 @@ function useTrackMeters() {
       stateRef.current.clear();
     };
   }, [fileId]);
-  return React32.useMemo(() => ({ register }), [register]);
+  return React28.useMemo(() => ({ register }), [register]);
 }
 __name(useTrackMeters, "useTrackMeters");
 var EMPTY = /* @__PURE__ */ new Set();
@@ -49342,8 +47985,8 @@ function subscribe8(listener) {
 }
 __name(subscribe8, "subscribe");
 function useActiveFileId() {
-  const [id, setId] = React32.useState(() => getActiveFileId());
-  React32.useEffect(() => {
+  const [id, setId] = React28.useState(() => getActiveFileId());
+  React28.useEffect(() => {
     setId(getActiveFileId());
     return onActiveEditorChange(() => setId(getActiveFileId()));
   }, []);
@@ -49352,7 +47995,7 @@ function useActiveFileId() {
 __name(useActiveFileId, "useActiveFileId");
 function useSoloedIds() {
   const fileId = useActiveFileId();
-  return React32.useSyncExternalStore(
+  return React28.useSyncExternalStore(
     subscribe8,
     () => read2(fileId),
     () => EMPTY
@@ -49362,7 +48005,7 @@ __name(useSoloedIds, "useSoloedIds");
 function useSoloStrips() {
   const fileId = useActiveFileId();
   const soloed = useSoloedIds();
-  const toggle = React32.useCallback(
+  const toggle = React28.useCallback(
     (id) => {
       if (fileId) toggleSolo(fileId, id);
     },
@@ -49375,7 +48018,7 @@ __name(useSoloStrips, "useSoloStrips");
 // src/visualEdit/mixer/soloMuteSync.ts
 function useSoloMuteSync() {
   const { soloed, toggle: toggleSet } = useSoloStrips();
-  const toggle = React32.useCallback(
+  const toggle = React28.useCallback(
     (id) => {
       const fileId = getActiveFileId();
       const editor = getActiveEditor();
@@ -49403,9 +48046,9 @@ function StripMeter({
   controller,
   horizontal = false
 }) {
-  const fillRef = React32.useRef(null);
-  const peakRef = React32.useRef(null);
-  React32.useEffect(() => {
+  const fillRef = React28.useRef(null);
+  const peakRef = React28.useRef(null);
+  React28.useEffect(() => {
     const fill = fillRef.current;
     const peak = peakRef.current;
     if (!fill || !peak) return;
@@ -49468,7 +48111,7 @@ function panLabel(pan) {
   return `R${Math.round((pan - 0.5) * 200)}`;
 }
 __name(panLabel, "panLabel");
-var clamp016 = /* @__PURE__ */ __name((v) => v < 0 ? 0 : v > 1 ? 1 : v, "clamp01");
+var clamp015 = /* @__PURE__ */ __name((v) => v < 0 ? 0 : v > 1 ? 1 : v, "clamp01");
 function compactBtn(bg3, color, enabled) {
   return {
     flexShrink: 0,
@@ -49511,14 +48154,14 @@ function ChannelStrip({
   orientation = "vertical"
 }) {
   const horizontal = orientation === "horizontal";
-  const [colorAnchor, setColorAnchor] = React32.useState(null);
+  const [colorAnchor, setColorAnchor] = React28.useState(null);
   const colorPickEnabled = onPickColor !== void 0;
   const muteEnabled = strip.muteable && onMuteToggle !== void 0;
-  const [renaming, setRenaming] = React32.useState(false);
+  const [renaming, setRenaming] = React28.useState(false);
   const bareLabel = strip.label ?? "";
   const renameSeed = bareLabel !== "" && bareLabel !== "$" ? bareLabel : "";
   const renameEnabled = onRename !== void 0;
-  const settledRef = React32.useRef(false);
+  const settledRef = React28.useRef(false);
   const openRename = /* @__PURE__ */ __name(() => {
     settledRef.current = false;
     setRenaming(true);
@@ -49539,8 +48182,8 @@ function ChannelStrip({
   const faderEnabled = gain !== null && onGainChange !== void 0;
   const panEnabled = !strip.panForeign && onPanChange !== void 0;
   const panValue = strip.pan ?? 0.5;
-  const faderDrag = React32.useRef(null);
-  const panDrag = React32.useRef(null);
+  const faderDrag = React28.useRef(null);
+  const panDrag = React28.useRef(null);
   const onFaderDown = /* @__PURE__ */ __name((e) => {
     if (!faderEnabled) return;
     e.preventDefault();
@@ -49552,7 +48195,7 @@ function ChannelStrip({
     const d = faderDrag.current;
     if (!d) return;
     const delta = horizontal ? e.clientX - d.start : d.start - e.clientY;
-    const next = faderPosToGain(clamp016(d.startPos + delta / DRAG_SPAN_PX2));
+    const next = faderPosToGain(clamp015(d.startPos + delta / DRAG_SPAN_PX2));
     onGainChange?.(Math.round(next * 1e3) / 1e3);
   }, "onFaderMove");
   const endFader = /* @__PURE__ */ __name((e) => {
@@ -49574,7 +48217,7 @@ function ChannelStrip({
   const onPanMove = /* @__PURE__ */ __name((e) => {
     const d = panDrag.current;
     if (!d) return;
-    const next = clamp016(d.startPan + (e.clientX - d.startX) / DRAG_SPAN_PX2);
+    const next = clamp015(d.startPan + (e.clientX - d.startX) / DRAG_SPAN_PX2);
     onPanChange?.(Math.round(next * 100) / 100);
   }, "onPanMove");
   const endPan = /* @__PURE__ */ __name((e) => {
@@ -50145,17 +48788,17 @@ function PatternPanel() {
   const phone = usePhone();
   const sideShown = usePatternSideShown();
   const gridAlone = phone || !sideShown;
-  const [selected, setSelected] = React32.useState(null);
+  const [selected, setSelected] = React28.useState(null);
   const stmtId = chunk ? chunk.statementRange[0] : null;
-  const stmtRef = React32.useRef(stmtId);
-  React32.useEffect(() => {
+  const stmtRef = React28.useRef(stmtId);
+  React28.useEffect(() => {
     if (stmtRef.current !== stmtId) {
       stmtRef.current = stmtId;
       setSelected(null);
     }
   }, [stmtId]);
-  const [division2, setDivision] = React32.useState(DEFAULT_DIVISION);
-  const [resolution, setResolution] = React32.useState(null);
+  const [division2, setDivision] = React28.useState(DEFAULT_DIVISION);
+  const [resolution, setResolution] = React28.useState(null);
   const grid = kind === "step" ? (
     // a `.struct` rhythm line draws the chords it times (#2120)
     chunk?.structRhythm ? /* @__PURE__ */ jsx(RhythmChartGrid, { onResolution: setResolution }) : /* @__PURE__ */ jsx(SequencerGrid, { onResolution: setResolution })
@@ -50268,8 +48911,8 @@ function subscribe9(listener) {
 }
 __name(subscribe9, "subscribe");
 function useActiveFileId2() {
-  const [id, setId] = React32.useState(() => getActiveFileId());
-  React32.useEffect(() => {
+  const [id, setId] = React28.useState(() => getActiveFileId());
+  React28.useEffect(() => {
     setId(getActiveFileId());
     return onActiveEditorChange(() => setId(getActiveFileId()));
   }, []);
@@ -50278,12 +48921,12 @@ function useActiveFileId2() {
 __name(useActiveFileId2, "useActiveFileId");
 function useExpandedStrips() {
   const fileId = useActiveFileId2();
-  const expanded = React32.useSyncExternalStore(
+  const expanded = React28.useSyncExternalStore(
     subscribe9,
     () => read3(fileId),
     () => EMPTY2
   );
-  const toggle = React32.useCallback(
+  const toggle = React28.useCallback(
     (id) => {
       if (fileId) toggleExpanded(fileId, id);
     },
@@ -50362,12 +49005,12 @@ function subscribe10(listener) {
 }
 __name(subscribe10, "subscribe");
 function useMixerZoom() {
-  const zoom = React32.useSyncExternalStore(subscribe10, read4, () => MIXER_ZOOM_DEFAULT);
+  const zoom = React28.useSyncExternalStore(subscribe10, read4, () => MIXER_ZOOM_DEFAULT);
   return {
     zoom,
     percent: Math.round(zoom * 100),
-    zoomIn: React32.useCallback(() => nudgeMixerZoom(1), []),
-    zoomOut: React32.useCallback(() => nudgeMixerZoom(-1), []),
+    zoomIn: React28.useCallback(() => nudgeMixerZoom(1), []),
+    zoomOut: React28.useCallback(() => nudgeMixerZoom(-1), []),
     canZoomIn: zoom < MIXER_ZOOM_MAX,
     canZoomOut: zoom > MIXER_ZOOM_MIN
   };
@@ -50441,22 +49084,22 @@ function levelColor2(frac2) {
 }
 __name(levelColor2, "levelColor");
 function useMasterMeter() {
-  const elsRef = React32.useRef(null);
-  const stateRef = React32.useRef(ZERO_METER);
-  const analyserRef = React32.useRef(null);
-  const bufRef = React32.useRef(null);
-  const rafRef = React32.useRef(null);
-  const lastTsRef = React32.useRef(0);
-  const [fileId, setFileId] = React32.useState(() => getActiveFileId());
-  React32.useEffect(() => {
+  const elsRef = React28.useRef(null);
+  const stateRef = React28.useRef(ZERO_METER);
+  const analyserRef = React28.useRef(null);
+  const bufRef = React28.useRef(null);
+  const rafRef = React28.useRef(null);
+  const lastTsRef = React28.useRef(0);
+  const [fileId, setFileId] = React28.useState(() => getActiveFileId());
+  React28.useEffect(() => {
     setFileId(getActiveFileId());
     return onActiveEditorChange(() => setFileId(getActiveFileId()));
   }, []);
-  const register = React32.useCallback((els) => {
+  const register = React28.useCallback((els) => {
     elsRef.current = els;
     if (!els) stateRef.current = ZERO_METER;
   }, []);
-  React32.useEffect(() => {
+  React28.useEffect(() => {
     const unsub = fileId ? workspaceAudioBus.subscribe({ kind: "file", fileId }, (payload) => {
       analyserRef.current = analyserOf(payload);
     }) : (() => {
@@ -50530,12 +49173,12 @@ function useMasterMeter() {
       stateRef.current = ZERO_METER;
     };
   }, [fileId]);
-  return React32.useMemo(() => ({ register }), [register]);
+  return React28.useMemo(() => ({ register }), [register]);
 }
 __name(useMasterMeter, "useMasterMeter");
 var FADER_HEIGHT2 = 80;
 var DRAG_SPAN_PX3 = 160;
-var clamp017 = /* @__PURE__ */ __name((v) => v < 0 ? 0 : v > 1 ? 1 : v, "clamp01");
+var clamp016 = /* @__PURE__ */ __name((v) => v < 0 ? 0 : v > 1 ? 1 : v, "clamp01");
 function MasterStrip({
   zoom = 1,
   gain,
@@ -50549,9 +49192,9 @@ function MasterStrip({
   onGestureEnd
 }) {
   const meter = useMasterMeter();
-  const fillRef = React32.useRef(null);
-  const peakRef = React32.useRef(null);
-  React32.useEffect(() => {
+  const fillRef = React28.useRef(null);
+  const peakRef = React28.useRef(null);
+  React28.useEffect(() => {
     const fill = fillRef.current;
     const peak = peakRef.current;
     if (!fill || !peak) return;
@@ -50559,7 +49202,7 @@ function MasterStrip({
     return () => meter.register(null);
   }, [meter]);
   const pos = gainToFaderPos(gain);
-  const drag = React32.useRef(null);
+  const drag = React28.useRef(null);
   const onDown = /* @__PURE__ */ __name((e) => {
     if (foreign) return;
     e.preventDefault();
@@ -50570,7 +49213,7 @@ function MasterStrip({
   const onMove = /* @__PURE__ */ __name((e) => {
     const d = drag.current;
     if (!d) return;
-    const next = faderPosToGain(clamp017(d.startPos + (d.startY - e.clientY) / DRAG_SPAN_PX3));
+    const next = faderPosToGain(clamp016(d.startPos + (d.startY - e.clientY) / DRAG_SPAN_PX3));
     onGainChange(Math.round(next * 1e3) / 1e3);
   }, "onMove");
   const onUp = /* @__PURE__ */ __name((e) => {
@@ -50840,8 +49483,8 @@ function MixerStrips({
     selectTrack
   } = useMixerModel();
   const meters = useTrackMeters();
-  const [fileId, setFileId] = React32.useState(() => getActiveFileId());
-  React32.useEffect(() => onActiveEditorChange(() => setFileId(getActiveFileId())), []);
+  const [fileId, setFileId] = React28.useState(() => getActiveFileId());
+  React28.useEffect(() => onActiveEditorChange(() => setFileId(getActiveFileId())), []);
   const trackMeta = useTrackMetaMap(fileId ?? void 0);
   const { expanded, toggle } = useExpandedStrips();
   const masterExpanded = expanded.has(MASTER_EXPAND_ID);
@@ -51134,9 +49777,9 @@ function seedVisualEditTabs() {
       id: tab.id,
       title: tab.title,
       icon: tab.icon,
-      content: React32.createElement(Panel),
+      content: React28.createElement(Panel),
       // the Pattern tab's button for its right side panel (#2044)
-      headerActions: tab.id === PATTERN_TAB_ID ? React32.createElement(PatternSideToggle) : void 0
+      headerActions: tab.id === PATTERN_TAB_ID ? React28.createElement(PatternSideToggle) : void 0
     });
   }
 }
@@ -51177,24 +49820,24 @@ function computeNewHeight(startY, currentY, startHeight) {
 }
 __name(computeNewHeight, "computeNewHeight");
 function useDragResize(opts) {
-  const [value, setValueState] = React32.useState(opts.initial);
-  const [dragging, setDragging] = React32.useState(false);
-  const startYRef = React32.useRef(0);
-  const startValueRef = React32.useRef(opts.initial);
-  const pointerIdRef = React32.useRef(null);
-  const draggingRef = React32.useRef(false);
-  const minRef = React32.useRef(opts.min);
-  const maxRef = React32.useRef(opts.max);
-  React32.useEffect(() => {
+  const [value, setValueState] = React28.useState(opts.initial);
+  const [dragging, setDragging] = React28.useState(false);
+  const startYRef = React28.useRef(0);
+  const startValueRef = React28.useRef(opts.initial);
+  const pointerIdRef = React28.useRef(null);
+  const draggingRef = React28.useRef(false);
+  const minRef = React28.useRef(opts.min);
+  const maxRef = React28.useRef(opts.max);
+  React28.useEffect(() => {
     minRef.current = opts.min;
     maxRef.current = opts.max;
   }, [opts.min, opts.max]);
-  const setValue = React32.useCallback((v) => {
+  const setValue = React28.useCallback((v) => {
     const clamped = clampHeight(v);
     startValueRef.current = clamped;
     setValueState(clamped);
   }, []);
-  const onPointerDown = React32.useCallback(
+  const onPointerDown = React28.useCallback(
     (e) => {
       e.preventDefault();
       pointerIdRef.current = e.pointerId;
@@ -51209,7 +49852,7 @@ function useDragResize(opts) {
     },
     [value]
   );
-  const endDrag = React32.useCallback(
+  const endDrag = React28.useCallback(
     (e, commit3) => {
       if (!draggingRef.current) return;
       draggingRef.current = false;
@@ -51224,7 +49867,7 @@ function useDragResize(opts) {
     },
     [opts, value]
   );
-  const onPointerMove = React32.useCallback(
+  const onPointerMove = React28.useCallback(
     (e) => {
       if (!draggingRef.current) return;
       const next = computeNewHeight(
@@ -51240,13 +49883,13 @@ function useDragResize(opts) {
     },
     []
   );
-  const onPointerUp = React32.useCallback(
+  const onPointerUp = React28.useCallback(
     (e) => {
       endDrag(e, true);
     },
     [endDrag]
   );
-  const onPointerCancel = React32.useCallback(
+  const onPointerCancel = React28.useCallback(
     (e) => {
       endDrag(e, false);
     },
@@ -51273,18 +49916,18 @@ function pickActiveTabId(tabs2, chosen) {
 }
 __name(pickActiveTabId, "pickActiveTabId");
 function BottomPanel({ hidden = false } = {}) {
-  const [tabs2, setTabs] = React32.useState(
+  const [tabs2, setTabs] = React28.useState(
     () => listBottomPanelTabs()
   );
   const { open, activeTabId: chosenTabId } = useBottomPanelState();
   const setOpen = setBottomPanelOpen;
   const setActiveTabId = setBottomPanelActiveTab;
-  const [height, setHeight] = React32.useState(readPersistedHeight);
+  const [height, setHeight] = React28.useState(readPersistedHeight);
   const activeTabId = pickActiveTabId(tabs2, chosenTabId);
-  React32.useEffect(() => {
+  React28.useEffect(() => {
     return subscribeToBottomPanelTabs(() => setTabs(listBottomPanelTabs()));
   }, []);
-  React32.useEffect(() => {
+  React28.useEffect(() => {
     if (activeTabId !== chosenTabId) setBottomPanelActiveTab(activeTabId);
   }, [activeTabId, chosenTabId]);
   const drag = useDragResize({
@@ -51299,12 +49942,12 @@ function BottomPanel({ hidden = false } = {}) {
   const layout = usePhoneLayout();
   const sheet = layout === "upright";
   const wholeView = layout === "sideways";
-  const [sheetRest, setSheetRest] = React32.useState("half");
+  const [sheetRest, setSheetRest] = React28.useState("half");
   const stop = !open ? "closed" : typeof sheetRest === "number" ? "free" : sheetRest;
-  const [pulled, setPulled] = React32.useState(null);
-  const [room, setRoom] = React32.useState(null);
-  const spaceRef = React32.useRef(null);
-  const measureRoom = React32.useCallback(() => {
+  const [pulled, setPulled] = React28.useState(null);
+  const [room, setRoom] = React28.useState(null);
+  const spaceRef = React28.useRef(null);
+  const measureRoom = React28.useCallback(() => {
     const parent = spaceRef.current?.parentElement;
     if (!parent) return null;
     const box = parent.getBoundingClientRect();
@@ -51315,7 +49958,7 @@ function BottomPanel({ hidden = false } = {}) {
     return next;
   }, []);
   const drawn = tabs2.length > 0 && !hidden;
-  React32.useLayoutEffect(() => {
+  React28.useLayoutEffect(() => {
     if (!(sheet || wholeView) || !drawn) return;
     measureRoom();
     const parent = spaceRef.current?.parentElement;
@@ -51327,7 +49970,7 @@ function BottomPanel({ hidden = false } = {}) {
       observer?.disconnect();
     };
   }, [sheet, wholeView, drawn, open, measureRoom]);
-  const goToRest = React32.useCallback((next) => {
+  const goToRest = React28.useCallback((next) => {
     if (next === "closed") {
       setBottomPanelOpen(false);
       return;
@@ -51335,13 +49978,13 @@ function BottomPanel({ hidden = false } = {}) {
     setSheetRest(next);
     setBottomPanelOpen(true);
   }, []);
-  const pullRef = React32.useRef(null);
-  const swallowClickRef = React32.useRef(false);
-  const restRef = React32.useRef(open ? sheetRest : "closed");
+  const pullRef = React28.useRef(null);
+  const swallowClickRef = React28.useRef(false);
+  const restRef = React28.useRef(open ? sheetRest : "closed");
   restRef.current = open ? sheetRest : "closed";
-  const endPullRef = React32.useRef(null);
-  React32.useEffect(() => () => endPullRef.current?.(), []);
-  const onStripPointerDown = React32.useCallback(
+  const endPullRef = React28.useRef(null);
+  React28.useEffect(() => () => endPullRef.current?.(), []);
+  const onStripPointerDown = React28.useCallback(
     (e) => {
       swallowClickRef.current = false;
       if (!sheet || pullRef.current) return;
@@ -51388,25 +50031,25 @@ function BottomPanel({ hidden = false } = {}) {
     },
     [sheet, measureRoom, goToRest]
   );
-  React32.useEffect(() => {
+  React28.useEffect(() => {
     const flush = /* @__PURE__ */ __name(() => writePersistedHeight(height), "flush");
     window.addEventListener("pagehide", flush);
     return () => window.removeEventListener("pagehide", flush);
   }, [height]);
-  const wasOpenOnTabPressRef = React32.useRef(open);
-  const tabButtonRefs = React32.useRef(/* @__PURE__ */ new Map());
-  const setTabButtonRef = React32.useCallback(
+  const wasOpenOnTabPressRef = React28.useRef(open);
+  const tabButtonRefs = React28.useRef(/* @__PURE__ */ new Map());
+  const setTabButtonRef = React28.useCallback(
     (id) => (el) => {
       if (el) tabButtonRefs.current.set(id, el);
       else tabButtonRefs.current.delete(id);
     },
     []
   );
-  const focusTab = React32.useCallback((id) => {
+  const focusTab = React28.useCallback((id) => {
     const el = tabButtonRefs.current.get(id);
     if (el) el.focus();
   }, []);
-  const onTabsKeyDown = React32.useCallback(
+  const onTabsKeyDown = React28.useCallback(
     (e) => {
       if (tabs2.length === 0) return;
       const idx = tabs2.findIndex((t) => t.id === activeTabId);
@@ -51433,8 +50076,8 @@ function BottomPanel({ hidden = false } = {}) {
     [tabs2, activeTabId, focusTab]
   );
   const keyboardUp = useKeyboardUp();
-  const [, refocused] = React32.useReducer((n) => n + 1, 0);
-  React32.useEffect(() => {
+  const [, refocused] = React28.useReducer((n) => n + 1, 0);
+  React28.useEffect(() => {
     if (!keyboardUp) return;
     document.addEventListener("focusin", refocused);
     return () => document.removeEventListener("focusin", refocused);
@@ -51740,8 +50383,8 @@ __name(typeSymbol, "typeSymbol");
 function SymbolRow() {
   const upright = usePhoneLayout() === "upright";
   const keyboardUp = useKeyboardUp();
-  const [, focusMoved] = React32.useReducer((n) => n + 1, 0);
-  React32.useEffect(() => {
+  const [, focusMoved] = React28.useReducer((n) => n + 1, 0);
+  React28.useEffect(() => {
     if (!keyboardUp) return;
     document.addEventListener("focusin", focusMoved);
     document.addEventListener("focusout", focusMoved);
@@ -54216,7 +52859,7 @@ var WorkspaceShell = forwardRef(/* @__PURE__ */ __name(function WorkspaceShell2(
                   })() : /* @__PURE__ */ jsx(SplitPane, { direction: "horizontal", children: layout.map((column, colIdx) => {
                     if (column.length === 1) {
                       const g = groups.get(column[0]);
-                      return /* @__PURE__ */ jsx(React32__default.Fragment, { children: g ? renderGroup(g) : null }, `col-${colIdx}-${column[0]}`);
+                      return /* @__PURE__ */ jsx(React28__default.Fragment, { children: g ? renderGroup(g) : null }, `col-${colIdx}-${column[0]}`);
                     }
                     return /* @__PURE__ */ jsx(
                       SplitPane,
@@ -54224,7 +52867,7 @@ var WorkspaceShell = forwardRef(/* @__PURE__ */ __name(function WorkspaceShell2(
                         direction: "vertical",
                         children: column.map((gid) => {
                           const g = groups.get(gid);
-                          return /* @__PURE__ */ jsx(React32__default.Fragment, { children: g ? renderGroup(g) : null }, gid);
+                          return /* @__PURE__ */ jsx(React28__default.Fragment, { children: g ? renderGroup(g) : null }, gid);
                         })
                       },
                       `col-${colIdx}-${column.join("+")}`
@@ -57088,7 +55731,7 @@ function runThreeSketch(compiled, loaded, host) {
     };
     return el;
   }, "stubElement");
-  const createElement8 = /* @__PURE__ */ __name((tag) => String(tag).toLowerCase() === "canvas" ? host.createCanvas() : stubElement(), "createElement");
+  const createElement7 = /* @__PURE__ */ __name((tag) => String(tag).toLowerCase() === "canvas" ? host.createCanvas() : stubElement(), "createElement");
   const body = {
     style: {},
     appendChild: /* @__PURE__ */ __name((c) => c, "appendChild"),
@@ -57099,8 +55742,8 @@ function runThreeSketch(compiled, loaded, host) {
   const documentShim = {
     body,
     documentElement: body,
-    createElement: createElement8,
-    createElementNS: /* @__PURE__ */ __name((_ns, tag) => createElement8(tag), "createElementNS"),
+    createElement: createElement7,
+    createElementNS: /* @__PURE__ */ __name((_ns, tag) => createElement7(tag), "createElementNS"),
     getElementById: /* @__PURE__ */ __name(() => null, "getElementById"),
     querySelector: /* @__PURE__ */ __name(() => null, "querySelector"),
     addEventListener: addListener,
@@ -58578,10 +57221,10 @@ function GraphGutter({
 }
 __name(GraphGutter, "GraphGutter");
 function HistoryPanel({ onOpenHistoryTab } = {}) {
-  const [, force] = React32.useReducer((x) => x + 1, 0);
-  React32.useEffect(() => subscribeToHistory(force), []);
-  React32.useEffect(() => subscribeToRuntimeView(force), []);
-  React32.useEffect(() => {
+  const [, force] = React28.useReducer((x) => x + 1, 0);
+  React28.useEffect(() => subscribeToHistory(force), []);
+  React28.useEffect(() => subscribeToRuntimeView(force), []);
+  React28.useEffect(() => {
     let t = null;
     const off = subscribeToDocUpdate(
       () => {
@@ -58598,17 +57241,17 @@ function HistoryPanel({ onOpenHistoryTab } = {}) {
   const viewedCommit = getViewedCommit();
   const viewing = viewedCommit !== null;
   const lockMsg = "Exit time-travel to edit";
-  const [forking, setForking] = React32.useState(null);
-  const [forkName, setForkName] = React32.useState("");
-  const [committing, setCommitting] = React32.useState(false);
-  const [commitLabel, setCommitLabel] = React32.useState("");
-  const [expanded, setExpanded] = React32.useState(null);
-  const [hovered, setHovered] = React32.useState(null);
-  const [nudgeDismissed, setNudgeDismissed] = React32.useState(false);
-  const [uncommittedCollapsed, setUncommittedCollapsed] = React32.useState(false);
-  const [uncheckedFiles, setUncheckedFiles] = React32.useState(/* @__PURE__ */ new Set());
+  const [forking, setForking] = React28.useState(null);
+  const [forkName, setForkName] = React28.useState("");
+  const [committing, setCommitting] = React28.useState(false);
+  const [commitLabel, setCommitLabel] = React28.useState("");
+  const [expanded, setExpanded] = React28.useState(null);
+  const [hovered, setHovered] = React28.useState(null);
+  const [nudgeDismissed, setNudgeDismissed] = React28.useState(false);
+  const [uncommittedCollapsed, setUncommittedCollapsed] = React28.useState(false);
+  const [uncheckedFiles, setUncheckedFiles] = React28.useState(/* @__PURE__ */ new Set());
   const dirtyPruneKey = getFileHistoryTarget() ? "" : [...getModifiedFileIdsSinceHead()].sort().join(",");
-  React32.useEffect(() => {
+  React28.useEffect(() => {
     setUncheckedFiles((prev) => {
       if (prev.size === 0) return prev;
       const live = new Set(dirtyPruneKey ? dirtyPruneKey.split(",") : []);
@@ -60691,13 +59334,13 @@ function silencedNamesFrom(strips, soloed) {
 __name(silencedNamesFrom, "silencedNamesFrom");
 function useSilencedTrackNames() {
   const soloed = useSoloedIds();
-  const [editor, setEditor] = React32.useState(() => getActiveEditor());
-  const [strips, setStrips] = React32.useState([]);
-  React32.useEffect(() => {
+  const [editor, setEditor] = React28.useState(() => getActiveEditor());
+  const [strips, setStrips] = React28.useState([]);
+  React28.useEffect(() => {
     setEditor(getActiveEditor());
     return onActiveEditorChange(() => setEditor(getActiveEditor()));
   }, []);
-  React32.useEffect(() => {
+  React28.useEffect(() => {
     if (!editor) {
       setStrips([]);
       return;
@@ -60721,7 +59364,7 @@ function useSilencedTrackNames() {
     const sub2 = model?.onDidChangeContent?.(rederive);
     return () => sub2?.dispose?.();
   }, [editor]);
-  return React32.useMemo(() => silencedNamesFrom(strips, soloed), [strips, soloed]);
+  return React28.useMemo(() => silencedNamesFrom(strips, soloed), [strips, soloed]);
 }
 __name(useSilencedTrackNames, "useSilencedTrackNames");
 

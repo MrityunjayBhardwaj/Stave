@@ -13911,39 +13911,23 @@ interface MixerProps {
 declare function Mixer({ division, onDivisionChange, resolution }?: MixerProps): React.ReactElement;
 
 /**
- * Sequencer — drum/step grid (#382, per-column velocity #409).
+ * Sequencer — the drum/step grid (#382), in the view Settings › Grid chooses.
  *
- * Parses the mini-notation of the `s(...)` / `sound(...)` statement under the
- * cursor into a `StepGridModel` and renders lanes × steps. Toggling a cell
- * re-serializes the model and writes it back over the mini-notation range
- * (`'seq'`); a drag paints multiple cells as ONE undo step. Anything outside
- * the editable grid subset (`{}`, `/`, …) → standby, code-only — the
- * conservatism rule.
+ * Both views are drawn and edited from the bar's own tree (`ExactStepGrid`, #2458, #2295):
  *
- * Length: a note is drawn across the columns it covers (#1056) and its trailing
- * edge carries a handle that sets how long it sounds, in whole columns (#1053) —
- * the roll's gesture on the other surface. The handle is drawn only where the
- * writer would take the drag, so it never promises an edit the document refuses.
+ *   - **Exact** draws each `,` part at its own divisions, with no equal columns;
+ *   - **LCM** lines every row of the stack up on one set of columns, the finest split any row
+ *     needs (#2296). There is no step cap: zoom handles width.
  *
- * Velocity is read, not edited (#2606): a lit cell is drawn full height, tinted by
- * its level when Note Colour is By velocity; how loud a note plays is set in the
- * piano roll's velocity lane or in the code.
- *
- * The model lives in component state, not derived per-render from the chunk, so
- * a lane the user clears completely keeps its row. The model is reseeded only
- * on EXTERNAL edits — see `useGridModel`.
+ * A click in either goes through the same step writer, so the two views write the same code:
+ * `~` rests, `*k` for even hits and `@k` for holds (#2432). Velocity is read, not edited (#2606).
  */
 
 interface SequencerGridProps {
-    /** lift the grid-resolution ("Slots") control to the Pattern inspector (#601) */
     onResolution?: (r: ResolutionControlProps | null) => void;
     /** a sentence shown over the grid: why a rhythm line is drawn without its chords (#2120) */
     notice?: string | null;
 }
-/**
- * The step grid: Settings › Grid chooses it. Exact draws and edits from the bar's tree
- * (`ExactStepGrid`), with no equal columns; LCM is the column grid below (#2458).
- */
 declare function SequencerGrid(props?: SequencerGridProps): React.ReactElement;
 
 /**

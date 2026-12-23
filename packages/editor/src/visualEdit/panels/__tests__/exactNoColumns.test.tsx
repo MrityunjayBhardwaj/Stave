@@ -1,11 +1,11 @@
 /**
- * Exact builds no column model (#2295).
+ * Neither step grid builds the column model (#2295 for Exact, #2296 for LCM).
  *
- * The Exact step grid draws and writes from the bar's tree. The column model
- * (`parseStepGrid`, capped at 64 a bar) belongs to the shared-column view only. This mounts
- * the real `SequencerGrid` on a real chunk in each mode and counts the column parser's calls,
- * spied at its own module so every importer (the codec, the router, the length handle) is
- * counted. LCM is the control: the same pattern must reach the parser there.
+ * Both views draw and write from the bar's tree; the column model (`parseStepGrid`, capped at
+ * 64 a bar) is built by neither. This mounts the real `SequencerGrid` on a real chunk in each
+ * mode and counts the column parser's calls, spied at its own module so every importer (the
+ * codec, the router, the length handle) is counted. The control is a call through the codec,
+ * another module: it must be counted, or a zero here would mean nothing.
  */
 import * as React from 'react'
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
@@ -38,6 +38,7 @@ vi.mock('../useActiveChunk', async () => {
 })
 
 import { SequencerGrid } from '../SequencerGrid'
+import { stepGridCodec, UNREFINED } from '../../../codeView'
 import { setGridMode, type GridMode } from '../gridMode'
 
 beforeAll(() => {
@@ -77,17 +78,25 @@ function mount(mode: GridMode, code: string): { calls: number; root: HTMLElement
   return { calls: calls.n, root: container }
 }
 
-describe('Exact builds no column model (#2295)', () => {
-  // the third is past the column cap (a step 1/96 of the bar, #2289): Exact draws it all the same
+describe('neither step grid builds the column model (#2295, #2296)', () => {
+  it('CONTROL: a call through another module is counted', () => {
+    calls.n = 0
+    stepGridCodec.parse('bd ~ sd ~', UNREFINED)
+    expect(calls.n).toBeGreaterThan(0)
+  })
+
+  // the third is past the old column cap (a step 1/96 of the bar, #2289): both views draw it
   for (const code of ['$: s("bd ~ sd ~")', '$: s("hh*8, bd ~ sd ~")', '$: s("bd [hh [hh [hh*3 [cp]]]] sd [~ cp]")']) {
-    it(`${code}: Exact never asks the column parser; LCM does`, () => {
+    it(`${code}: Exact and LCM never ask the column parser`, () => {
       const exact = mount('exact', code)
-      // CONTROL: the Exact grid really drew the pattern
+      // CONTROL: each grid really drew the pattern, with cells to click
       expect(exact.root.querySelector('[data-exact-grid]')).not.toBeNull()
       expect(exact.calls).toBe(0)
       cleanup()
       const lcm = mount('lcm', code)
-      expect(lcm.calls).toBeGreaterThan(0)
+      expect(lcm.root.querySelector('[data-lcm-grid]')).not.toBeNull()
+      expect(lcm.root.querySelectorAll('[data-seq-cell]').length).toBeGreaterThan(0)
+      expect(lcm.calls).toBe(0)
     })
   }
 })
