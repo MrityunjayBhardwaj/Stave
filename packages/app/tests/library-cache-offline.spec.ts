@@ -120,9 +120,10 @@ for (const browserName of ['chromium', 'firefox', 'webkit'] as const) {
     test.describe.configure({ timeout: 300_000 })
     for (const mode of ['worker', 'main'] as const) {
       test(`second load asks the network for nothing; blocked network still renders (${mode})`, async () => {
-        // #2646 — Spark sometimes never gets a frame in Firefox's sketch worker
-        // (handled as three-libraries.spec.ts does).
-        test.fixme(browserName === 'firefox' && mode === 'worker', "#2646: Spark sometimes stalls in Firefox's sketch worker")
+        // #2646 — Spark sometimes never gets a frame in Firefox's sketch worker (~3/10);
+        // Stave now detects that stall and falls back to the main thread, so it still draws
+        // (on `main` for the runs that stalled, on `worker` otherwise). Other engines never stall.
+        const mayFallBack = browserName === 'firefox' && mode === 'worker'
         test.skip(!fs.existsSync(ENGINES[browserName].executablePath()), `${browserName} is not installed for Playwright`)
         const baseURL = test.info().project.use.baseURL!
         const origin = new URL(baseURL).origin
@@ -171,13 +172,19 @@ for (const browserName of ['chromium', 'firefox', 'webkit'] as const) {
           console.log(`[#2640] ${browserName} ${mode} ${JSON.stringify(loads)}`)
 
           const lit = (n: number | null) => n !== null && n > 0
+          // Realm is asserted separately below: a Firefox-worker stall falls back to main,
+          // and the cache (keyed by URL, not realm) must still hit and render offline either way.
           expect(
-            loads.map((l) => ({ load: l.load, drew: lit(l.red), realm: l.realm, libRequests: l.libRequests, blocked: l.blocked, errors: l.errors })),
+            loads.map((l) => ({ load: l.load, drew: lit(l.red), libRequests: l.libRequests, blocked: l.blocked, errors: l.errors })),
           ).toEqual([
-            { load: 'first', drew: true, realm: mode, libRequests: 1, blocked: 0, errors: [] },
-            { load: 'second', drew: true, realm: mode, libRequests: 0, blocked: 0, errors: [] },
-            { load: 'offline', drew: true, realm: mode, libRequests: 0, blocked: 0, errors: [] },
+            { load: 'first', drew: true, libRequests: 1, blocked: 0, errors: [] },
+            { load: 'second', drew: true, libRequests: 0, blocked: 0, errors: [] },
+            { load: 'offline', drew: true, libRequests: 0, blocked: 0, errors: [] },
           ])
+          for (const l of loads) {
+            if (mayFallBack) expect(['worker', 'main']).toContain(l.realm)
+            else expect(l.realm, `${l.load} ran on the ${mode} path`).toBe(mode)
+          }
         } finally {
           await browser.close()
         }
