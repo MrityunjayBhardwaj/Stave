@@ -545,6 +545,21 @@ export function StaveApp({ initialProject }: StaveAppProps) {
     return true;
   }, []);
 
+  // A share link's Import and the gallery's Open as new project (#2473) run as a
+  // project switch (the editor unmounts while the file store switches under it, as
+  // File → New does; otherwise the open editor writes into the new project).
+  const openAsNewProject = useCallback(async (load: () => Promise<ProjectMeta>) => {
+    setSwitching(true);
+    try {
+      const meta = await load();
+      setProjects(await listProjects());
+      setActiveProject(meta);
+      return meta;
+    } finally {
+      setSwitching(false);
+    }
+  }, []);
+
   const handleImportZip = useCallback(async (file: File) => {
     if (unsavedBlocksLeaving()) return;
     try {
@@ -644,10 +659,7 @@ export function StaveApp({ initialProject }: StaveAppProps) {
           showToast(`Imported ${manifest.project.name} into ${placed.folder}`, "info");
         } else {
           if (unsavedBlocksLeaving()) return;
-          const meta = await applyShareManifest(manifest);
-          const list = await listProjects();
-          setProjects(list);
-          setActiveProject(meta);
+          const meta = await openAsNewProject(() => applyShareManifest(manifest));
           showToast(`Imported ${meta.name}`, "info");
         }
       } catch (err) {
@@ -752,21 +764,7 @@ export function StaveApp({ initialProject }: StaveAppProps) {
   //   file in the tree.
   const shellRef = useRef<WorkspaceShellHandle | null>(null);
 
-  // #2473 — the community gallery: Open as new project runs as a project switch
-  // (the editor unmounts while the file store switches under it, as File → New
-  // does; otherwise the open editor writes into the new project).
-  const openGalleryProject = useCallback(async (load: () => Promise<ProjectMeta>) => {
-    setSwitching(true);
-    try {
-      const meta = await load();
-      setProjects(await listProjects());
-      setActiveProject(meta);
-      return meta;
-    } finally {
-      setSwitching(false);
-    }
-  }, []);
-  const galleryActions = useGalleryEntryActions({ unsavedBlocksLeaving, openProject: openGalleryProject });
+  const galleryActions = useGalleryEntryActions({ unsavedBlocksLeaving, openProject: openAsNewProject });
   const openPublish = useCallback(() => setPublishOpen(true), []);
   // #2473 — the workspace tabs that show no file, from one table (appTabs.ts).
   // #2511 — and one page per listed extension (`extension:<id>`).
