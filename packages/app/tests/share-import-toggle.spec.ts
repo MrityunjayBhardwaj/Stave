@@ -38,6 +38,15 @@ function shareLink(): string {
 const paths = (page: Page): Promise<string[]> =>
   page.evaluate(() => [...document.querySelectorAll('[data-file-tree-item]')].map((r) => r.textContent ?? ''))
 
+/** the same without `preset/`, the visualisers the app puts in every project, so what is left is the project's own */
+const ownPaths = (page: Page): Promise<string[]> =>
+  page.evaluate(() => {
+    const bundled = document.querySelector('[data-folder-path="preset"]')?.parentElement
+    return [...document.querySelectorAll('[data-file-tree-item]')]
+      .filter((r) => !bundled?.contains(r))
+      .map((r) => r.textContent ?? '')
+  })
+
 /** open the link as a fresh page load — changing only the `#` does not reload */
 async function openLink(page: Page): Promise<void> {
   await page.goto('about:blank')
@@ -95,11 +104,21 @@ test.describe('share import — "Add to this project" toggle (#2671)', () => {
     await page.goto('/', { waitUntil: 'domcontentloaded' })
     await waitForEditorLoaded(page)
 
+    const shared = FILES.map((f) => f.path)
+    // The project we come from shows files the share does not have, so one left behind can be told apart.
+    const before = await ownPaths(page)
+    expect(before.filter((name) => !shared.includes(name)).length).toBeGreaterThan(0)
+
     await importLink(page, { intoProject: false })
-    // A new project: its files sit at the root, and there is no shared/ folder.
-    await expect(page.locator('[data-folder-path^="shared"]')).toHaveCount(0, { timeout: 20_000 })
-    await expect.poll(() => paths(page)).toContain('first.strudel')
-    await expect(page.locator('[data-testid="toast"]', { hasText: 'Imported Three files (shared)' }).last()).toBeVisible()
+    // The toast comes after the switch and the editor settles after that; read the tree only then,
+    // or it could be caught before the previous project's files show up in it.
+    await expect(page.locator('[data-testid="toast"]', { hasText: 'Imported Three files (shared)' }).last()).toBeVisible({ timeout: 20_000 })
+    await expect(async () => {
+      expect(FILES.map((f) => f.content)).toContain(await editorValue(page))
+    }).toPass({ timeout: 20_000 })
+    // A new project: exactly the shared files, at the root, and there is no shared/ folder.
+    await expect.poll(async () => (await ownPaths(page)).sort()).toEqual([...shared].sort())
+    await expect(page.locator('[data-folder-path^="shared"]')).toHaveCount(0)
   })
 
   test('cancel changes nothing', async ({ page }) => {
