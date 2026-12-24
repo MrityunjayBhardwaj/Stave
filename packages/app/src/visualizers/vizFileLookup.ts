@@ -72,6 +72,20 @@ export function qualifiedVizName(
   return p5Basenames.has(base) ? `${base}:${renderer}` : null;
 }
 
+/**
+ * The name a viz file registers under: its qualified name beside a p5 twin in
+ * `files`, else `presetName` — a stored preset's name can differ from the
+ * file's basename. Every registration of a file goes through this, so none of
+ * them takes the bare name over from the p5 sketch.
+ */
+export function registeredVizName(
+  file: NamedVizFile,
+  files: readonly NamedVizFile[],
+  presetName: string,
+): string {
+  return qualifiedVizName(file, p5VizBasenames(files)) ?? presetName;
+}
+
 /** The viz file whose preset id is `presetId`, if it is in `files`. */
 export function findVizFileByPresetId(
   files: readonly WorkspaceFile[],

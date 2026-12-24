@@ -26,7 +26,7 @@ import {
   getActiveProjectId,
 } from "@stave/editor";
 import { mayEvaluateQuietly } from "./gallery/runGate";
-import { findVizFileByName, presetIdForVizFile } from "./visualizers/vizFileLookup";
+import { findVizFileByName, presetIdForVizFile, registeredVizName } from "./visualizers/vizFileLookup";
 
 const VIZ_REF_RE = /\.viz\(\s*["']([^"']+)["']\s*\)/g;
 
@@ -56,7 +56,11 @@ function recompileAndRegister(vizFileId: string, presetId: string): void {
   if (projectId && !mayEvaluateQuietly(projectId, vizFileId)) return;
   flushToPreset(vizFileId, presetId)
     .then(() => VizPresetStore.get(presetId))
-    .then((preset) => { if (preset) registerPresetAsNamedViz(preset); })
+    .then((preset) => {
+      const file = getFile(vizFileId);
+      if (!file || !preset) return;
+      registerPresetAsNamedViz(preset, registeredVizName(file, listWorkspaceFiles(), preset.name));
+    })
     .catch(() => { /* compile error — stale descriptor stays */ });
 }
 
