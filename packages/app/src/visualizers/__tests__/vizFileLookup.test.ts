@@ -10,6 +10,7 @@ import {
   p5VizBasenames,
   presetIdForVizFile,
   qualifiedVizName,
+  registeredVizName,
   resolveVizFile,
 } from "../vizFileLookup";
 
@@ -68,6 +69,14 @@ describe("hydra / glsl twins of a p5 sketch", () => {
     expect(qualifiedVizName(glsl, p5s)).toBe("scope:glsl");
     expect(qualifiedVizName(p5, p5s)).toBeNull();
     expect(qualifiedVizName(file("w", "wave.hydra", "hydra"), p5s)).toBeNull();
+  });
+
+  it("registers a twin under its qualified name, any other viz file under its preset's name", () => {
+    expect(registeredVizName(hydra, files, "My Preset")).toBe("scope:hydra");
+    expect(registeredVizName(glsl, files, "My Preset")).toBe("scope:glsl");
+    expect(registeredVizName(p5, files, "My Preset")).toBe("My Preset");
+    const lone = file("w", "wave.hydra", "hydra");
+    expect(registeredVizName(lone, [...files, lone], "My Preset")).toBe("My Preset");
   });
 
   it("gives a lone hydra file its bare name", () => {

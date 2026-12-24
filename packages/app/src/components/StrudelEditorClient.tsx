@@ -32,9 +32,8 @@ import {
 import { PopoutPreviewController } from "./PopoutPreviewController";
 import { registerVizWorker } from "../visualizers/registerVizWorker";
 import {
-  p5VizBasenames,
   presetIdForVizFile,
-  qualifiedVizName,
+  registeredVizName,
 } from "../visualizers/vizFileLookup";
 import {
   WorkspaceShell,
@@ -1081,17 +1080,15 @@ export default function StrudelEditorClient({
     const viewing = isViewing();
     const allFiles = listWorkspaceFiles();
     const vizFiles = allFiles.filter((f) => isVizLanguage(f.language));
-    // Basename (sans extension) of every p5 viz file. When a hydra file
-    // shares a basename with a p5 file (e.g. scope.p5 + scope.hydra), the
-    // bare mode name belongs to the p5 default renderer — register the
-    // hydra one as "<name>:hydra" so inline `.viz("scope")` deterministically
-    // resolves to the p5 preset instead of last-write-wins (#181). This
-    // also keeps inline `.viz("scope")` in lockstep with the `.scope()`
-    // backdrop, which always prefers the p5 file.
+    // When a hydra file shares a basename with a p5 file (e.g. scope.p5 +
+    // scope.hydra), the bare mode name belongs to the p5 default renderer —
+    // register the hydra one as "<name>:hydra" so inline `.viz("scope")`
+    // deterministically resolves to the p5 preset instead of last-write-wins
+    // (#181). This also keeps inline `.viz("scope")` in lockstep with the
+    // `.scope()` backdrop, which always prefers the p5 file.
     //
-    // The preset id and the qualified name come from vizFileLookup — the
+    // The preset id and the registered name come from vizFileLookup — the
     // same rules ✎ / crop use to find the file a zone draws (#2322).
-    const p5Basenames = p5VizBasenames(vizFiles);
     for (const f of vizFiles) {
       // #2344 — a gallery viz file nobody has agreed to run is not registered:
       // otherwise `.viz("<its name>")` in your own code would mount it unasked.
@@ -1123,7 +1120,7 @@ export default function StrudelEditorClient({
       // A non-p5 file sharing a basename with a p5 file registers under a
       // renderer-qualified name (`<name>:hydra` / `<name>:glsl`) so bare
       // `.viz("<name>")` deterministically resolves to the p5 preset (#181).
-      const name = qualifiedVizName(f, p5Basenames) ?? preset.name;
+      const name = registeredVizName(f, vizFiles, preset.name);
       registerPresetAsNamedViz(effective, name);
     }
   }, []);
@@ -2052,9 +2049,10 @@ export default function StrudelEditorClient({
       flushToPreset(file.id, presetId)
         .then(() => VizPresetStore.get(presetId))
         .then((preset) => {
+          const saved = getFile(file.id);
           // #2344 — saving is not agreeing to run: an untrusted gallery file stays unregistered.
-          if (preset && mayEvaluate(getActiveProjectId() ?? projectIdRef.current, file.id)) {
-            registerPresetAsNamedViz(preset);
+          if (saved && preset && mayEvaluate(getActiveProjectId() ?? projectIdRef.current, file.id)) {
+            registerPresetAsNamedViz(preset, registeredVizName(saved, listWorkspaceFiles(), preset.name));
           }
         })
         .catch((err) => {

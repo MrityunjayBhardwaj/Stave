@@ -177,7 +177,7 @@ describe("no evaluate of project code goes around the gate", () => {
     expect(client).toMatch(/gatePreviewProvider\(provider, storeProjectId, askToRun\)/);
     expect(client).toMatch(/askBeforeRunning\([^;]*?\)\.then\(\(ok\) => \{\s*if \(ok\) setPopout\(\{ fileId, descriptor: compilePreset\(/);
     expect(client).toMatch(/const registerAllVizFiles[\s\S]*?mayEvaluateQuietly\([\s\S]*?registerPresetAsNamedViz\(effective, name\)/);
-    expect(client).toMatch(/mayEvaluate\([^;]*?file\.id\)\) \{\s*registerPresetAsNamedViz\(preset\)/);
+    expect(client).toMatch(/mayEvaluate\([^;]*?file\.id\)\) \{\s*registerPresetAsNamedViz\(preset, registeredVizName\(saved, listWorkspaceFiles\(\), preset\.name\)\)/);
     expect(client).toMatch(/onGalleryRunnableChange\(\(\) => \{ void registerAllVizFiles\(\); \}\)/);
     expect(read("useVizRefWatcher.ts")).toMatch(/mayEvaluateQuietly\(projectId, vizFileId\)\) return;/);
     expect(read("components/CropPopup.tsx")).toMatch(/!mayEvaluate\(projectId, fileId\)\) return null;/);

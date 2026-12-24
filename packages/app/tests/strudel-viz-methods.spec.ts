@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test'
+import { bootApp, waitForEditorLoaded } from './_appBoot'
 import { vizPixelStats } from './_vizFrames'
 
 // Strudel-official viz methods (#174). Pasted Strudel viz code must work
@@ -338,6 +339,78 @@ test('inline crop resolves the preset by name AND renderer — scope.p5 not scop
   await expect
     .poll(() => page.locator('[data-viz-actions]').getAttribute('data-preset-id'), { timeout: 6000 })
     .toMatch(/scope_p5__$/)
+})
+
+/** The preset the `.viz("scope")` zone resolved, read off the action bar a hover fills in. */
+async function scopeZonePreset(page: Page): Promise<string | null> {
+  const box = await page.locator('[data-viz-zone-id="scope"]').boundingBox()
+  if (!box) return null
+  await page.mouse.move(box.x + 20, box.y + 10)
+  await page.mouse.move(box.x + box.width - 40, box.y + 12)
+  return page.locator('[data-viz-actions]').getAttribute('data-preset-id')
+}
+
+/**
+ * Mark the playing pattern's zones. Every named-viz registration remounts them,
+ * so the marks going away shows that one has happened. Returns once the marks
+ * last a second: the registrations of the app's own startup are over by then.
+ */
+async function markSettledZones(page: Page, zones: number): Promise<void> {
+  await expect(async () => {
+    await page.locator('[data-viz-zone-track]').evaluateAll((els) =>
+      els.forEach((el) => el.setAttribute('data-spec-mark', '')))
+    await page.waitForTimeout(1000)
+    expect(await page.locator('[data-spec-mark]').count()).toBe(zones)
+  }).toPass({ timeout: 15_000 })
+}
+
+test('saving scope.hydra leaves `.viz("scope")` on the p5 sketch', async ({ page }) => {
+  test.setTimeout(90_000)
+  await bootApp(page, { e2eHooks: true })
+  await setCode(page, `$: note("c4 e3 g4").s("sawtooth").viz("scope")`)
+  await runCode(page)
+  await markSettledZones(page, 1)
+  await expect.poll(() => scopeZonePreset(page), { timeout: 6000 }).toMatch(/scope_p5__$/)
+
+  const saved = await page.evaluate(() => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const w = window as any
+    return w.__staveSaveVizFileById(w.__staveFileIdByPath('preset/viz/scope.hydra'))
+  })
+  expect(saved, 'preset/viz/scope.hydra was saved').toBe(true)
+  await expect(page.locator('[data-spec-mark]'), 'the save registered the file').toHaveCount(0, { timeout: 10_000 })
+  await expect.poll(() => scopeZonePreset(page), { timeout: 6000 }).toMatch(/scope_p5__$/)
+})
+
+test('editing scope.hydra beside a pattern using `scope:hydra` leaves `scope` on the p5 sketch', async ({ page }) => {
+  test.setTimeout(90_000)
+  await waitForEditorLoaded(page)
+  await setCode(page, `$: note("c4 e3 g4").s("sawtooth").viz("scope")\n$: note("c3 e3").s("sine").viz("scope:hydra")`)
+
+  // The edit counts only while the pattern is the active file, so scope.hydra
+  // is open in a second pane and the pattern's pane is the focused one.
+  const panes = page.locator('[data-workspace-group]')
+  await page.locator('[data-testid^="group-split-"]').first().click()
+  await expect(panes).toHaveCount(2)
+  await panes.nth(1).click({ position: { x: 40, y: 200 } })
+  await page.locator('[data-sidebar]').getByText('scope.hydra', { exact: true }).click()
+  const editHydra = (code: string | null) => page.evaluate((c) => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const editors: any[] = (window as any).monaco.editor.getEditors()
+    const model = editors.map((e) => e.getModel()).find((m) => m?.getLanguageId() === 'hydra')
+    if (c !== null) model?.setValue(c)
+    return model?.getValue() ?? ''
+  }, code)
+  await expect.poll(() => editHydra(null), { timeout: 10_000 }).toContain('Hydra Scope')
+  await panes.nth(0).locator('.monaco-editor .view-line').first().click()
+  await expect(panes.nth(0)).toHaveAttribute('data-active-group', 'true')
+  await runCode(page)
+  await markSettledZones(page, 2)
+  await expect.poll(() => scopeZonePreset(page), { timeout: 6000 }).toMatch(/scope_p5__$/)
+
+  await editHydra('s.osc(30, 0.1, 0).out()')
+  await expect(page.locator('[data-spec-mark]'), 'the edit registered the file').toHaveCount(0, { timeout: 10_000 })
+  await expect.poll(() => scopeZonePreset(page), { timeout: 6000 }).toMatch(/scope_p5__$/)
 })
 
 test('.viz("name", { opts }) threads options to the sketch — not just ._pianoroll (#215)', async ({ page }) => {
