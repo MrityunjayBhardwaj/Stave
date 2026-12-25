@@ -6,7 +6,8 @@
  * slider failed to evaluate at all. The unit suites hold the vendored half to the
  * installed transpiler and the write to the number; this covers what only the running
  * editor shows: the slider sits on its number and stays there as the text moves, a drag
- * is heard before the drag ends (no re-evaluation), and the whole drag is one undo step.
+ * is heard before the drag ends (no re-evaluation), the whole drag is one undo step, and
+ * the undo keys reach it from where the drag leaves the keyboard (#2162).
  *
  * What is heard is read from Strudel itself: `.onTrigger(…, false)` records each hap
  * that triggers, beside the normal output.
@@ -19,7 +20,6 @@ type Ed = {
   getModel: () => { getLanguageId?: () => string; getValue: () => string; setValue: (s: string) => void } | null
   focus: () => void
   setPosition: (p: { lineNumber: number; column: number }) => void
-  trigger: (source: string, id: string, payload: unknown) => void
 }
 
 async function boot(page: Page): Promise<void> {
@@ -56,6 +56,14 @@ async function play(page: Page, doc: string): Promise<void> {
   await page.locator('[data-stave-slider]').first().waitFor({ timeout: 20_000 })
 }
 
+/** stop playing: the sliders stay drawn, and no evaluation after a drag replaces them */
+async function stop(page: Page): Promise<void> {
+  const transport = page.getByTestId('strudel-chrome-transport')
+  await expect(transport).toContainText('Stop')
+  await page.keyboard.press(`${MOD}+Period`)
+  await expect(transport).toContainText('Play')
+}
+
 /** drag the `nth` slider to `frac` of its width; returns what was heard before letting go */
 async function drag(page: Page, nth: number, frac: number, during: () => Promise<unknown>): Promise<unknown> {
   const box = (await page.locator('[data-stave-slider] input').nth(nth).boundingBox())!
@@ -66,6 +74,16 @@ async function drag(page: Page, nth: number, frac: number, during: () => Promise
   const heard = await during()
   await page.mouse.up()
   return heard
+}
+
+/** mark the sliders drawn now, so that `redrawn` can tell the next evaluation's from them */
+const markDrawn = (page: Page) =>
+  page.evaluate(() => document.querySelectorAll('[data-stave-slider]').forEach((s) => s.setAttribute('data-spec-drawn', '')))
+
+/** the evaluation that follows a drag has replaced every marked slider with its own */
+async function redrawn(page: Page): Promise<void> {
+  await expect(page.locator('[data-spec-drawn]')).toHaveCount(0)
+  await expect(page.locator('[data-stave-slider]')).toHaveCount(1)
 }
 
 /**
@@ -92,6 +110,7 @@ test.describe('slider(…) in the code (#345)', () => {
     await expect(page.locator('[data-stave-slider]')).toHaveCount(1)
     await expect.poll(() => page.evaluate(() => (window as unknown as { __heard?: number }).__heard)).toBe(0.5)
 
+    await markDrawn(page)
     const heard = await drag(page, 0, 0.3, async () => ({
       code: await line(page, 1),
       gain: await page.evaluate(() => (window as unknown as { __heard?: number }).__heard),
@@ -103,9 +122,39 @@ test.describe('slider(…) in the code (#345)', () => {
     // heard while the pointer is still down: the pattern read the new value without an evaluate
     expect(gain).toBe(written)
 
-    await editor(page, 'ed.focus(); ed.trigger("spec", "undo", null)')
+    // the real keys, from wherever the drag and the redraw after it left the keyboard
+    await redrawn(page)
+    await page.keyboard.press(`${MOD}+z`)
     expect(await line(page, 1)).toContain('slider(0.5, 0, 1)')
     expect(errors).toEqual([])
+  })
+
+  test('let go outside the slider, with nothing playing to redraw it, one undo still takes the drag back', async ({ page }) => {
+    await boot(page)
+    await play(page, `setcps(1)\n$: s("bd*8").gain(slider(0.5, 0, 1))`)
+    await stop(page)
+
+    const box = (await page.locator('[data-stave-slider] input').boundingBox())!
+    await drag(page, 0, 0.3, () => page.mouse.move(box.x + box.width * 0.3, box.y + 150))
+    expect(await line(page, 1)).not.toContain('slider(0.5, 0, 1)')
+    await page.keyboard.press(`${MOD}+z`)
+    expect(await line(page, 1)).toContain('slider(0.5, 0, 1)')
+  })
+
+  test('a drag leaves the keyboard with something else that took it meanwhile', async ({ page }) => {
+    await boot(page)
+    await play(page, `setcps(1)\n$: s("bd*8").gain(slider(0.5, 0, 1))`)
+
+    await markDrawn(page)
+    await drag(page, 0, 0.3, () =>
+      page.evaluate(() => {
+        const box = document.body.appendChild(document.createElement('input'))
+        box.id = 'spec-elsewhere'
+        box.focus()
+      }),
+    )
+    await redrawn(page)
+    expect(await page.evaluate(() => document.activeElement?.id)).toBe('spec-elsewhere')
   })
 
   test('stays on its number as the text moves, and each slider on a line writes its own number', async ({ page }) => {
@@ -118,6 +167,8 @@ test.describe('slider(…) in the code (#345)', () => {
     await page.keyboard.type('xx')
     await expect.poll(() => offRoom(page)).toBeLessThan(1)
 
+    // stopped, or an evaluation redraws the sliders in the middle of a drag
+    await stop(page)
     // the first number gets a digit longer; the second slider must still write over its own
     await drag(page, 0, 0.85, async () => null)
     await expect.poll(() => line(page, 1)).toMatch(/slider\(\d{4}, 0, 4000, 1\), slider\(2427, 0, 4000, 1\)/)
