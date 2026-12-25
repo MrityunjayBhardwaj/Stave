@@ -1,6 +1,7 @@
 import type * as Monaco from 'monaco-editor'
 import { closeGesture, commit, createWriter, openGesture, sliderEdit } from '../codeView'
 import { sliderId, sliderValues, type SliderWidgetConfig } from '../engine/vendored/slider'
+import { revealTakesFocus } from '../workspace/editorRegistry'
 
 /**
  * #345 — Strudel's `slider(…)`, drawn in the code the way strudel.cc draws it: a
@@ -18,7 +19,9 @@ import { sliderId, sliderValues, type SliderWidgetConfig } from '../engine/vendo
  *    (CodeMirror's `decorations.map(tr.changes)`);
  *  - the write: a drag moves the number through `sliderEdit` and `commit`, as one
  *    gesture — one undo step, one re-evaluation on release — and sets the value the
- *    pattern reads, so the sound follows the drag before any re-evaluation.
+ *    pattern reads, so the sound follows the drag before any re-evaluation;
+ *  - the keyboard: a drag takes focus from the code, and the re-evaluation after it
+ *    removes the slider that has it, so the end of a drag hands it back (#2162).
  */
 
 /** the input's width plus its right margin — strudel.cc's `width:64px;margin-right:4px` */
@@ -74,6 +77,23 @@ export function addInlineSliders(
   })
   const spans = editor.createDecorationsCollection(placed.map((w) => decoration(rangeOf(w.from, w.to))))
 
+  /** the press being dragged: where it began, whether it wrote, and if the code had the keyboard */
+  let press: { input: HTMLInputElement; x: number; wrote: boolean; hadFocus: boolean } | null = null
+  const endDrag = (e?: PointerEvent) => {
+    if (!press) return
+    const { input, x, wrote, hadFocus } = press
+    press = null
+    closeGesture(writer)
+    // a press that neither moved nor wrote only picked the slider up, for the arrow keys
+    if (!wrote && e?.clientX === x) return
+    // focus is still on the slider, or on what is around it in a browser that gives a
+    // clicked slider none; anywhere else, something took it on purpose
+    const focused = document.activeElement
+    if (focused && !focused.contains(input)) return
+    // on a touch device only code that had the keyboard gets it back: it opens one on screen
+    if (hadFocus || revealTakesFocus()) editor.focus()
+  }
+
   const widgets = placed.map((w, i): Monaco.editor.IContentWidget => {
     // the id the transpiler gave this call when it was evaluated — it stays this
     // id however the text moves until the next evaluation, as in strudel.cc
@@ -91,14 +111,8 @@ export function addInlineSliders(
     dom.dataset.staveSlider = id
     dom.appendChild(input)
 
-    let dragging = false
-    const endDrag = () => {
-      if (!dragging) return
-      dragging = false
-      closeGesture(writer)
-    }
-    input.addEventListener('pointerdown', () => {
-      dragging = true
+    input.addEventListener('pointerdown', (e) => {
+      press = { input, x: e.clientX, wrote: false, hadFocus: editor.hasTextFocus() }
       openGesture(writer)
       window.addEventListener('pointerup', endDrag, { once: true })
       window.addEventListener('pointercancel', endDrag, { once: true })
@@ -109,6 +123,7 @@ export function addInlineSliders(
       const span: [number, number] = [model.getOffsetAt(range.getStartPosition()), model.getOffsetAt(range.getEndPosition())]
       const edit = sliderEdit(model.getValue(), span, Number(input.value))
       if (!edit || commit(writer, edit, 'slider') !== 'written') return
+      if (press) press.wrote = true
       // the decoration spans exactly the new number, whatever its length
       const ranges = spans.getRanges()
       ranges[i] = rangeOf(span[0], span[0] + edit.text.length)
@@ -136,7 +151,7 @@ export function addInlineSliders(
   return {
     cleanup() {
       relayout.dispose()
-      closeGesture(writer)
+      endDrag() // before the slider goes, while focus can still be seen to be on it
       for (const widget of widgets) editor.removeContentWidget(widget)
       spans.clear()
     },
